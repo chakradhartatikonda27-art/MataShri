@@ -1,3 +1,3 @@
-# MataShri
+# MataShri Foods
 
-Amma's Jaadi — Homemade Pickles, Powders, Sweets & Gift Boxes storefront.
+MataShri Foods — Homemade Pickles, Powders, Sweets & Gift Boxes storefront.

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Amma's Jaadi — Homemade Pickles, Powders, Sweets &amp; Gift Boxes</title>
+<title>MataShri Foods — Homemade Pickles, Powders, Sweets &amp; Gift Boxes</title>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -272,7 +272,7 @@ footer li a:hover,footer li button:hover{color:#fff;text-decoration:underline}
         </svg>
       </span>
       <span class="brand-text">
-        <strong>Amma's Jaadi</strong>
+        <strong>MataShri Foods</strong>
         <span>Pickles, Powders &amp; Homemade Sweets</span>
       </span>
     </a>
@@ -312,7 +312,7 @@ footer li a:hover,footer li button:hover{color:#fff;text-decoration:underline}
 <footer>
   <div class="wrap ftr-grid">
     <div>
-      <strong style="font-family:var(--serif);font-size:24px;color:#fff">Amma's Jaadi</strong>
+      <strong style="font-family:var(--serif);font-size:24px;color:#fff">MataShri Foods</strong>
       <p style="color:#E7C37B;font-size:14px;margin-top:6px">Pure Homemade Taste, Delivered Safely to Every Home.</p>
       <p style="font-size:13px;color:#CBBFB0;margin-top:12px">Delivering across cities, towns, and remote PIN codes via leak-proof packaging.</p>
     </div>
@@ -345,8 +345,8 @@ footer li a:hover,footer li button:hover{color:#fff;text-decoration:underline}
     </div>
   </div>
   <div class="wrap ftr-base">
-    <span>&copy; 2026 Amma's Jaadi &middot; Working Storefront Demo</span>
-    <span>Sample demo catalogue, prices &amp; coupon codes (AMMA10 / SWEET50)</span>
+    <span>&copy; 2026 MataShri Foods &middot; Working Storefront Demo</span>
+    <span>Sample demo catalogue, prices &amp; coupon codes (MATASHRI10 / SWEET50)</span>
   </div>
 </footer>
 
@@ -619,12 +619,13 @@ const PRODUCTS = [
 ];
 
 const COUPONS = {
+  MATASHRI10: {type:'pct', value:10, min:499, label:'10% off (₹499+)'},
   AMMA10: {type:'pct', value:10, min:499, label:'10% off (₹499+)'},
   SWEET50: {type:'flat', value:50, min:399, label:'₹50 off (₹399+)'}
 };
 
 /* ---------- State & Storage ---------- */
-const STORAGE_KEY = 'ammas_jaadi_v2';
+const STORAGE_KEY = 'matashri_foods_v1';
 const defaultState = () => ({
   cart: [
     {key:'avakai|250g', id:'avakai', size:'250g', price:230, qty:1},
@@ -641,7 +642,7 @@ const defaultState = () => ({
   ],
   orders: [
     {
-      id:'AJ-1048',
+      id:'MS-1048',
       date:'15 Dec 2026',
       statusIndex:2,
       payment:'Cash on Delivery',
@@ -858,7 +859,7 @@ function viewHome(){
         </div>
         <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:16px;flex-wrap:wrap">
           <div>
-            <strong style="font-size:16px">Special Offer: Code <span style="color:var(--pri)">AMMA10</span></strong>
+            <strong style="font-size:16px">Special Offer: Code <span style="color:var(--pri)">MATASHRI10</span></strong>
             <p class="mute" style="font-size:13.5px">10% off orders above ₹499 &middot; Free delivery ₹799+</p>
           </div>
           <a class="btn sm" href="#shop">Order Now</a>
@@ -1295,10 +1296,10 @@ function viewCart(){
         <aside class="summary-box">
           <h2 class="h3">Bill Summary</h2>
           <form id="couponForm" style="display:flex;gap:8px">
-            <input class="field" name="code" value="${esc(state.coupon)}" placeholder="Enter coupon (AMMA10)">
+            <input class="field" name="code" value="${esc(state.coupon)}" placeholder="Enter coupon (MATASHRI10)">
             <button class="btn sm" type="submit">Apply</button>
           </form>
-          <div class="note-box">${t.couponMsg ? esc(t.couponMsg) : 'Demo Coupons: <strong>AMMA10</strong> (10% off ₹499+) or <strong>SWEET50</strong> (₹50 off ₹399+).'}</div>
+          <div class="note-box">${t.couponMsg ? esc(t.couponMsg) : 'Demo Coupons: <strong>MATASHRI10</strong> (10% off ₹499+) or <strong>SWEET50</strong> (₹50 off ₹399+).'}</div>
           <dl class="tot-list">
             <div><dt>Items Total</dt><dd>${rs(t.subtotal)}</dd></div>
             ${t.discount ? `<div><dt>Coupon Savings</dt><dd style="color:var(--green)">&minus; ${rs(t.discount)}</dd></div>` : ''}
@@ -1631,7 +1632,7 @@ document.addEventListener('submit', e => {
     e.preventDefault();
     state.coupon = e.target.code.value.trim().toUpperCase();
     saveState(); render();
-    if(state.coupon && !COUPONS[state.coupon]) toast('Try AMMA10 or SWEET50');
+    if(state.coupon && !COUPONS[state.coupon]) toast('Try MATASHRI10 or SWEET50');
   } else if(e.target.id === 'checkoutForm'){
     e.preventDefault();
     const f = e.target;
@@ -1647,7 +1648,7 @@ document.addEventListener('submit', e => {
     }
     const tot = cartTotals();
     const order = {
-      id:'AJ-' + Math.floor(1100 + Math.random() * 8800),
+      id:'MS-' + Math.floor(1100 + Math.random() * 8800),
       date:'17 Dec 2026',
       statusIndex:0,
       payment:vals.pay,
