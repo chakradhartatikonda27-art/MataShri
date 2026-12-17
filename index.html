@@ -2,7 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#7A1F2B">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="format-detection" content="telephone=no">
 <title>MataShri Foods — Homemade Pickles, Powders, Sweets &amp; Gift Boxes</title>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -28,12 +33,14 @@
   --serif:'Fraunces',Georgia,serif;
   --sans:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;
 }
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:132px}
-body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--bg);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
-a{color:inherit;text-decoration:none}
+*{box-sizing:border-box;-webkit-tap-highlight-color:rgba(122,31,43,.12)}
+html{scroll-behavior:smooth;scroll-padding-top:132px;overflow-x:clip;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--bg);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit;text-decoration:none;touch-action:manipulation}
 button,input,select,textarea{font:inherit;color:inherit}
-button{cursor:pointer}
+button{cursor:pointer;touch-action:manipulation;-webkit-appearance:none;appearance:none}
+input:not([type="checkbox"]):not([type="radio"]),select,textarea{-webkit-appearance:none;appearance:none}
+select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%235D544E' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:36px!important}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 h1,h2,h3,h4{margin:0;font-family:var(--serif);font-weight:600;line-height:1.14;letter-spacing:-.01em}
 p{margin:0}
@@ -75,7 +82,7 @@ header{position:sticky;top:0;z-index:30;background:rgba(253,251,247,.97);backdro
 .cart-pill .cnt{background:#FFF9F2;color:var(--pri)}
 
 .cat-nav{border-top:1px solid #EFE7DA;background:var(--surface)}
-.cat-nav-in{display:flex;align-items:center;gap:6px;overflow-x:auto;padding-block:8px;scrollbar-width:none}
+.cat-nav-in{display:flex;align-items:center;gap:6px;overflow-x:auto;padding-block:8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .cat-nav-in::-webkit-scrollbar{display:none}
 .nav-pill{min-height:38px;padding:0 15px;border-radius:999px;font-size:13.5px;font-weight:600;white-space:nowrap;display:inline-flex;align-items:center;gap:6px;border:1px solid transparent;color:var(--mute);background:none}
 .nav-pill:hover{background:var(--soft);color:var(--ink)}
@@ -222,6 +229,8 @@ footer li a:hover,footer li button:hover{color:#fff;text-decoration:underline}
 /* Floating helpers & mobile bottom bar */
 .wa-fab{position:fixed;right:18px;bottom:20px;z-index:35;min-height:48px;padding:0 18px;border-radius:999px;background:var(--green);color:#fff;border:0;font-size:14px;font-weight:700;display:inline-flex;align-items:center;gap:8px;box-shadow:0 6px 18px rgba(31,107,67,.32)}
 .bnav{display:none}
+.mob-filter-toggle{display:none}
+.mob-pbar{display:none}
 #toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,16px);background:var(--ink);color:#fff;padding:12px 20px;border-radius:10px;font-size:14px;font-weight:500;opacity:0;pointer-events:none;transition:.22s;z-index:60;max-width:90vw;text-align:center;box-shadow:var(--shadow-lg)}
 #toast.show{opacity:1;transform:translate(-50%,0)}
 
@@ -232,31 +241,62 @@ footer li a:hover,footer li button:hover{color:#fff;text-decoration:underline}
   .grid-3,.steps-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:680px){
-  .hdr-main{flex-wrap:wrap;gap:10px}
+  html{scroll-padding-top:164px}
+  .topbar{font-size:12px;padding:7px 12px}
+  .topbar .hide-m{display:none}
+  .hdr-main{flex-wrap:wrap;gap:8px;padding-block:10px}
+  .brand-mark{width:36px;height:36px}
+  .brand-text strong{font-size:20px}
+  .brand-text span{font-size:11px}
   .search-wrap{order:3;flex:1 0 100%;max-width:none}
+  .search-box{min-height:42px;padding:0 14px}
+  .search-box input,.field{font-size:16px}
+  .icon-btn{min-height:40px;padding:0 12px}
   .hide-m{display:none}
   .grid-4,.grid-3,.grid-2,.steps-grid{grid-template-columns:1fr}
-  .grid-4.cards-2{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-  .cards-2 .pcard-vis{height:155px}
-  .cards-2 .pcard-body{padding:12px}
-  .cards-2 .pcard-title{font-size:17px}
-  .bnav{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:35;background:var(--surface);border-top:1px solid var(--line)}
-  .bnav a{min-height:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11.5px;font-weight:600;gap:3px;color:var(--mute)}
+  .grid-4.cards-2,.grid-3.cards-2{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .cards-2 .pcard-vis{height:145px}
+  .cards-2 .pcard-body{padding:12px;gap:8px}
+  .cards-2 .pcard-title{font-size:16.5px}
+  .cards-2 .pcard-desc{display:none}
+  .cards-2 .pack-btn{min-height:34px;padding:0 8px;font-size:12px}
+  .cards-2 .price-big{font-size:17px}
+  .cards-2 .pcard-foot{gap:6px;padding-top:10px}
+  .cards-2 .btn.sm{min-height:38px;padding:0 11px;font-size:13px}
+  .cards-2 .stepper button{width:32px;height:36px}
+  .cards-2 .stepper span{min-width:22px;font-size:13.5px}
+  .mob-filter-toggle{display:inline-flex}
+  .filter-box{display:none;margin-bottom:8px}
+  .filter-box.open{display:flex}
+  .pdp-stage{min-height:240px}
+  .panel,.summary-box{padding:18px}
+  .cart-line{flex-wrap:wrap;gap:12px}
+  .cart-thumb{width:72px;height:72px}
+  .trackr li{font-size:11px}
+  .tab-list{flex-direction:row;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .tab-list::-webkit-scrollbar{display:none}
+  .tab-btn{white-space:nowrap;flex-shrink:0}
+  .bnav{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:35;background:rgba(255,255,255,.98);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+  .bnav a{min-height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11.5px;font-weight:600;gap:3px;color:var(--mute);position:relative}
   .bnav a.on{color:var(--pri)}
-  body{padding-bottom:62px}
-  .wa-fab{bottom:74px;right:14px;padding:0 14px;min-height:44px;font-size:13px}
-  #toast{bottom:80px}
+  .bnav-badge{position:absolute;top:6px;right:calc(50% - 20px);min-width:17px;height:17px;border-radius:999px;background:var(--pri);color:#fff;font-size:10.5px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;padding:0 4px}
+  .mob-pbar{display:flex;align-items:center;justify-content:space-between;gap:12px;position:fixed;left:0;right:0;bottom:calc(58px + env(safe-area-inset-bottom));z-index:34;background:var(--surface);border-top:1px solid var(--line);padding:10px 16px;box-shadow:0 -4px 16px rgba(30,24,21,.08)}
+  body{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
+  body.has-pbar{padding-bottom:calc(132px + env(safe-area-inset-bottom))}
+  body.has-pbar .wa-fab{display:none}
+  .wa-fab{bottom:calc(72px + env(safe-area-inset-bottom));right:14px;padding:0 14px;min-height:44px;font-size:13px}
+  #toast{bottom:calc(82px + env(safe-area-inset-bottom))}
 }
 </style>
 </head>
 <body>
 <div class="topbar">
   <div class="wrap topbar-in">
-    <span>Free Home Delivery above ₹799</span>
+    <span>Free Delivery above ₹799</span>
     <span class="dot">&bull;</span>
-    <span>Cash on Delivery &amp; UPI Available</span>
-    <span class="dot">&bull;</span>
-    <span>100% Vegetarian Homemade Batches</span>
+    <span>COD &amp; UPI</span>
+    <span class="dot hide-m">&bull;</span>
+    <span class="hide-m">100% Vegetarian Homemade Batches</span>
   </div>
 </div>
 
@@ -657,6 +697,7 @@ const defaultState = () => ({
 
 let state = loadState();
 let pdpState = {id:'', sizeIdx:0, qty:1, tabIdx:0};
+let filtersOpen = false;
 
 function loadState(){
   try {
@@ -689,6 +730,8 @@ function updateBadges(){
   const wEl = $('#wcount');
   wEl.textContent = wc;
   wEl.hidden = wc === 0;
+  const bBadge = $('#bnav-ccount');
+  if(bBadge){ bBadge.textContent = cc; bBadge.hidden = cc === 0; }
 }
 
 function cartTotals(){
@@ -821,6 +864,7 @@ function renderChrome(route){
   $('#bnav').innerHTML = bnav.map(b => `
     <a href="${b.href}" class="${route===b.match?'on':''}">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="${b.ic}"/></svg>
+      ${b.match==='cart'?'<span class="bnav-badge" id="bnav-ccount" hidden>0</span>':''}
       <span>${b.label}</span>
     </a>`).join('');
 
@@ -988,7 +1032,7 @@ function viewShop(){
       </div>
 
       <div class="shop-layout">
-        <aside class="filter-box" aria-label="Filters">
+        <aside class="filter-box ${filtersOpen?'open':''}" aria-label="Filters">
           <div>
             <h3>Category</h3>
             ${cats.map(c => {
@@ -1011,6 +1055,7 @@ function viewShop(){
         <div>
           <div class="toolbar">
             <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+              <button class="btn soft sm mob-filter-toggle" data-a="toggle-filters">${filtersOpen?'Hide Filters':'Filters'}</button>
               <strong>Showing ${list.length} ${list.length===1?'item':'items'}</strong>
               ${q ? `<span class="pill pri">Search: "${esc(s.q)}" <button data-a="clearq" style="border:0;background:none;font-weight:700;padding:0 2px">&times;</button></span>` : ''}
             </div>
@@ -1110,7 +1155,15 @@ function viewProduct(id){
       </div>
       <div class="grid-4 cards-2">${related.map(productCard).join('')}</div>
     </div>
-  </section>`;
+  </section>
+
+  <div class="mob-pbar">
+    <div>
+      <strong style="font-size:18px;color:var(--pri)">${rs(sz.price * pdpState.qty)}</strong>
+      <div class="mute" style="font-size:12px">${esc(sz.label)} &times; ${pdpState.qty}</div>
+    </div>
+    <button class="btn sm" style="flex:1;max-width:220px" data-a="pdp-add">Add to Cart</button>
+  </div>`;
 }
 
 function viewGiftBox(){
@@ -1332,15 +1385,15 @@ function viewCheckout(){
           <div>
             <h2 class="h3" style="margin-bottom:14px">1. Where should we deliver?</h2>
             <div style="display:grid;gap:14px">
-              <label class="fld">Full Name <input class="field" name="name" required value="${esc(c.name)}" placeholder="e.g., Padma Devi"></label>
+              <label class="fld">Full Name <input class="field" name="name" autocomplete="name" required value="${esc(c.name)}" placeholder="e.g., Padma Devi"></label>
               <div style="display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">
-                <label class="fld">Mobile Number <input class="field" name="phone" required value="${esc(c.phone)}" placeholder="10-digit mobile"></label>
-                <label class="fld">Email (Optional) <input class="field" type="email" name="email" value="${esc(c.email)}"></label>
+                <label class="fld">Mobile Number <input class="field" type="tel" inputmode="tel" autocomplete="tel" name="phone" required value="${esc(c.phone)}" placeholder="10-digit mobile"></label>
+                <label class="fld">Email (Optional) <input class="field" type="email" inputmode="email" autocomplete="email" name="email" value="${esc(c.email)}"></label>
               </div>
-              <label class="fld">House No., Street, Landmark / Village <input class="field" name="address" required value="${esc(c.address)}" placeholder="House No., Street, Landmark"></label>
+              <label class="fld">House No., Street, Landmark / Village <input class="field" name="address" autocomplete="street-address" required value="${esc(c.address)}" placeholder="House No., Street, Landmark"></label>
               <div style="display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">
-                <label class="fld">Town / City <input class="field" name="city" required value="${esc(c.city)}"></label>
-                <label class="fld">6-Digit PIN Code <input class="field" name="pin" required maxlength="6" value="${esc(c.pin)}" placeholder="e.g., 522201"></label>
+                <label class="fld">Town / City <input class="field" name="city" autocomplete="address-level2" required value="${esc(c.city)}"></label>
+                <label class="fld">6-Digit PIN Code <input class="field" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="postal-code" name="pin" required maxlength="6" value="${esc(c.pin)}" placeholder="e.g., 522201"></label>
               </div>
             </div>
           </div>
@@ -1434,8 +1487,8 @@ function viewAccount(){
         <label class="fld">Label <input class="field" name="label" placeholder="Home / Parents House" required></label>
         <label class="fld">House No., Street, Landmark <input class="field" name="line" required></label>
         <div style="display:grid;gap:12px;grid-template-columns:1fr 1fr">
-          <label class="fld">Town / City <input class="field" name="city" required></label>
-          <label class="fld">PIN Code <input class="field" name="pin" maxlength="6" required></label>
+          <label class="fld">Town / City <input class="field" name="city" autocomplete="address-level2" required></label>
+          <label class="fld">PIN Code <input class="field" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="postal-code" name="pin" maxlength="6" required></label>
         </div>
         <button class="btn sm" type="submit">Save Address</button>
       </form>`;
@@ -1443,9 +1496,9 @@ function viewAccount(){
     content = `
       <form id="profileForm" class="panel" style="display:grid;gap:14px;max-width:520px">
         <h3 class="h3">Your Details</h3>
-        <label class="fld">Full Name <input class="field" name="name" value="${esc(state.profile.name)}" required></label>
-        <label class="fld">Mobile Number <input class="field" name="phone" value="${esc(state.profile.phone)}" required></label>
-        <label class="fld">Email <input class="field" name="email" type="email" value="${esc(state.profile.email)}"></label>
+        <label class="fld">Full Name <input class="field" name="name" autocomplete="name" value="${esc(state.profile.name)}" required></label>
+        <label class="fld">Mobile Number <input class="field" type="tel" inputmode="tel" autocomplete="tel" name="phone" value="${esc(state.profile.phone)}" required></label>
+        <label class="fld">Email <input class="field" name="email" type="email" inputmode="email" autocomplete="email" value="${esc(state.profile.email)}"></label>
         <div style="display:flex;gap:10px;flex-wrap:wrap">
           <button class="btn sm" type="submit">Save Changes</button>
           <button class="btn soft sm" type="button" data-a="reset-demo">Reset Demo</button>
@@ -1479,6 +1532,7 @@ function parseHash(){
 
 function render(){
   const {route, id} = parseHash();
+  document.body.classList.toggle('has-pbar', route === 'product');
   renderChrome(route);
   const app = $('#app');
   if(route === 'home') app.innerHTML = viewHome();
@@ -1535,8 +1589,9 @@ document.addEventListener('click', e => {
     changeItemQty(p.id, sz.label, sz.price, Number(el.dataset.d));
     render();
   }
-  else if(a === 'fcat'){ state.shop.cat = el.dataset.v; saveState(); render(); }
-  else if(a === 'fspice'){ state.shop.spice = el.dataset.v; saveState(); render(); }
+  else if(a === 'fcat'){ state.shop.cat = el.dataset.v; filtersOpen = false; saveState(); render(); }
+  else if(a === 'fspice'){ state.shop.spice = el.dataset.v; filtersOpen = false; saveState(); render(); }
+  else if(a === 'toggle-filters'){ filtersOpen = !filtersOpen; render(); }
   else if(a === 'freset'){
     state.shop = defaultState().shop;
     const inp = $('#hsearch input'); if(inp) inp.value = '';
