@@ -1,0 +1,1682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Amma's Jaadi — Homemade Pickles, Powders, Sweets &amp; Gift Boxes</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FDFBF7;
+  --surface:#FFFFFF;
+  --soft:#F5EFE6;
+  --soft-2:#ECE2D3;
+  --pri:#7A1F2B;
+  --pri-hover:#621721;
+  --pri-tint:#F9EDEF;
+  --gold:#C68928;
+  --gold-tint:#FCF5E6;
+  --green:#1F6B43;
+  --green-tint:#E9F5EE;
+  --ink:#1E1815;
+  --mute:#5D544E;
+  --line:#E4DACB;
+  --shadow:0 2px 10px rgba(30,24,21,.05);
+  --shadow-lg:0 12px 30px rgba(30,24,21,.09);
+  --radius:14px;
+  --radius-sm:10px;
+  --serif:'Fraunces',Georgia,serif;
+  --sans:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:132px}
+body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--bg);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+h1,h2,h3,h4{margin:0;font-family:var(--serif);font-weight:600;line-height:1.14;letter-spacing:-.01em}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:clamp(16px,4vw,40px)}
+.eyebrow{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--pri)}
+.h1{font-size:clamp(32px,4.4vw,54px)}
+.h2{font-size:clamp(26px,3.2vw,38px)}
+.h3{font-size:21px}
+.mute{color:var(--mute)}
+.sec{padding-block:clamp(40px,6vw,72px)}
+.sec-sm{padding-block:clamp(28px,4vw,48px)}
+.band{background:var(--soft);border-block:1px solid var(--line)}
+
+/* Top info bar (calm, readable, no fast marquee) */
+.topbar{background:var(--pri);color:#FFF9F2;font-size:13px;font-weight:500;padding:9px 16px;text-align:center}
+.topbar-in{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 18px}
+.topbar .dot{opacity:.55}
+
+/* Header */
+header{position:sticky;top:0;z-index:30;background:rgba(253,251,247,.97);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hdr-main{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:12px}
+.brand{display:flex;align-items:center;gap:12px;flex-shrink:0}
+.brand-mark{width:42px;height:42px;border-radius:11px;background:var(--pri-tint);border:1px solid #E8CBD0;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.brand-text strong{display:block;font-family:var(--serif);font-size:23px;font-weight:700;line-height:1.05;color:var(--pri)}
+.brand-text span{display:block;font-size:11.5px;color:var(--mute);font-weight:500}
+
+.search-wrap{flex:1;max-width:460px;position:relative}
+.search-box{display:flex;align-items:center;gap:10px;background:var(--surface);border:1.5px solid var(--line);border-radius:999px;padding:0 16px;min-height:46px;transition:border-color .15s}
+.search-box:focus-within{border-color:var(--pri)}
+.search-box input{border:0;background:none;outline:none;width:100%;font-size:14.5px}
+.search-box button{border:0;background:none;padding:4px;color:var(--mute);display:flex;align-items:center}
+
+.hdr-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.icon-btn{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 13px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-size:13.5px;font-weight:600;color:var(--ink);transition:all .15s}
+.icon-btn:hover{border-color:var(--pri);color:var(--pri)}
+.cart-pill{background:var(--pri);border-color:var(--pri);color:#FFF9F2}
+.cart-pill:hover{background:var(--pri-hover);color:#FFF9F2}
+.cnt{min-width:21px;height:21px;border-radius:999px;background:var(--gold);color:#1E1815;font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;padding:0 6px}
+.cart-pill .cnt{background:#FFF9F2;color:var(--pri)}
+
+.cat-nav{border-top:1px solid #EFE7DA;background:var(--surface)}
+.cat-nav-in{display:flex;align-items:center;gap:6px;overflow-x:auto;padding-block:8px;scrollbar-width:none}
+.cat-nav-in::-webkit-scrollbar{display:none}
+.nav-pill{min-height:38px;padding:0 15px;border-radius:999px;font-size:13.5px;font-weight:600;white-space:nowrap;display:inline-flex;align-items:center;gap:6px;border:1px solid transparent;color:var(--mute);background:none}
+.nav-pill:hover{background:var(--soft);color:var(--ink)}
+.nav-pill.on{background:var(--pri-tint);color:var(--pri);border-color:#E8CBD0}
+
+/* Buttons & Badges */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:10px;background:var(--pri);color:#FFF9F2;border:1.5px solid var(--pri);font-size:14.5px;font-weight:600;transition:all .15s;text-align:center}
+.btn:hover{background:var(--pri-hover);border-color:var(--pri-hover)}
+.btn.ghost{background:var(--surface);color:var(--pri);border-color:var(--pri)}
+.btn.ghost:hover{background:var(--pri-tint)}
+.btn.soft{background:var(--soft);color:var(--ink);border-color:var(--line)}
+.btn.soft:hover{background:var(--soft-2)}
+.btn.green{background:var(--green);border-color:var(--green);color:#fff}
+.btn.green:hover{opacity:.92}
+.btn.sm{min-height:40px;padding:0 15px;font-size:13.5px;border-radius:8px}
+.btn.full{width:100%}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+
+.veg{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border:1.5px solid var(--green);border-radius:3px;flex-shrink:0;background:#fff}
+.veg::after{content:'';width:8px;height:8px;border-radius:50%;background:var(--green)}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;font-size:12px;font-weight:600;background:var(--soft);color:var(--ink);border:1px solid var(--line)}
+.pill.gold{background:var(--gold-tint);color:#754C0B;border-color:#EAD4A6}
+.pill.green{background:var(--green-tint);color:var(--green);border-color:#BEE0CB}
+.pill.pri{background:var(--pri-tint);color:var(--pri);border-color:#E8CBD0}
+
+/* Hero */
+.hero{background:linear-gradient(135deg,#FFFDF9 0%,#F7EFE2 100%);border-bottom:1px solid var(--line);padding-block:clamp(32px,5vw,58px)}
+.hero-grid{display:grid;gap:clamp(24px,4vw,48px);grid-template-columns:1.15fr .85fr;align-items:center}
+.trust-row{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 26px}
+.fit-img{width:100%;height:100%;object-fit:cover;display:block}
+.hero-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow-lg)}
+.hero-collage{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hero-tile{position:relative;border-radius:12px;overflow:hidden;aspect-ratio:4/3;background:var(--soft);border:1px solid var(--line)}
+.hero-tile img{width:100%;height:100%;object-fit:cover;display:block}
+.hero-tile span{position:absolute;left:8px;bottom:8px;background:rgba(30,24,21,.78);color:#FFF9F2;font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:999px;backdrop-filter:blur(4px)}
+
+/* Grids & Cards */
+.sec-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:28px}
+.grid-4{display:grid;gap:20px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.grid-3{display:grid;gap:22px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid-2{display:grid;gap:22px;grid-template-columns:repeat(2,minmax(0,1fr))}
+
+.cat-card{background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius);padding:16px;display:flex;flex-direction:column;gap:12px;text-align:left;transition:transform .15s,border-color .15s,box-shadow .15s;box-shadow:var(--shadow)}
+.cat-card:hover{transform:translateY(-2px);border-color:var(--pri);box-shadow:var(--shadow-lg)}
+.cat-art{height:156px;border-radius:10px;background:var(--soft);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.cat-art img{width:100%;height:100%;object-fit:cover;display:block}
+
+.pcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);display:flex;flex-direction:column;overflow:hidden;box-shadow:var(--shadow);position:relative;transition:box-shadow .15s,border-color .15s}
+.pcard:hover{border-color:#CFC1AC;box-shadow:var(--shadow-lg)}
+.pcard-vis{background:var(--soft);height:210px;display:flex;align-items:center;justify-content:center;position:relative;border-bottom:1px solid #EFE7DA;overflow:hidden}
+.pcard-vis img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s ease}
+.pcard:hover .pcard-vis img{transform:scale(1.03)}
+.pcard-top{position:absolute;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}
+.pcard-top>*{pointer-events:auto}
+.wish-btn{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.95);display:flex;align-items:center;justify-content:center;color:var(--pri)}
+.pcard-body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.pcard-title{font-family:var(--serif);font-size:21px;font-weight:600;line-height:1.2}
+.pcard-desc{font-size:13.5px;color:var(--mute);line-height:1.45}
+.pack-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.pack-btn{min-height:32px;padding:0 10px;border-radius:7px;border:1px solid var(--line);background:var(--bg);font-size:12.5px;font-weight:600;color:var(--mute)}
+.pack-btn.on{background:var(--pri-tint);border-color:var(--pri);color:var(--pri)}
+.pcard-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:12px;margin-top:auto;border-top:1px solid #F0E8DC}
+.price-big{font-size:20px;font-weight:700;color:var(--ink)}
+
+/* Inline qty stepper */
+.stepper{display:inline-flex;align-items:center;border:1.5px solid var(--pri);border-radius:8px;overflow:hidden;background:var(--pri-tint)}
+.stepper button{width:34px;height:38px;border:0;background:none;font-size:18px;font-weight:700;color:var(--pri)}
+.stepper span{min-width:26px;text-align:center;font-weight:700;font-size:14px;color:var(--pri)}
+
+/* Steps / Trust */
+.steps-grid{display:grid;gap:20px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.step-box{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)}
+.step-num{width:36px;height:36px;border-radius:50%;background:var(--pri);color:#fff;font-weight:700;display:inline-flex;align-items:center;justify-content:center;margin-bottom:14px;font-size:15px}
+
+/* Shop layout */
+.shop-layout{display:grid;gap:28px;grid-template-columns:260px 1fr;align-items:start}
+.filter-box{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;display:flex;flex-direction:column;gap:22px;position:sticky;top:124px}
+.filter-box h3{font-family:var(--sans);font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin-bottom:10px}
+.f-btn{width:100%;min-height:40px;padding:0 12px;border-radius:8px;border:0;background:none;display:flex;justify-content:space-between;align-items:center;font-size:14.5px;font-weight:500;text-align:left}
+.f-btn:hover{background:var(--soft)}
+.f-btn.on{background:var(--pri-tint);color:var(--pri);font-weight:700}
+.chk{display:flex;align-items:center;gap:10px;min-height:38px;font-size:14.5px;cursor:pointer}
+.chk input{width:18px;height:18px;accent-color:var(--pri)}
+.toolbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:20px}
+.field{min-height:46px;border:1.5px solid var(--line);border-radius:9px;background:var(--surface);padding:0 14px;width:100%;font-size:15px}
+.field:focus{border-color:var(--pri);outline:none}
+label.fld{display:flex;flex-direction:column;gap:6px;font-size:13.5px;font-weight:600;color:var(--ink)}
+
+/* Product Detail */
+.pdp-grid{display:grid;gap:36px;grid-template-columns:1fr 1.05fr;align-items:start}
+.pdp-stage{background:var(--soft);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;align-items:center;justify-content:center;aspect-ratio:4/3}
+.pdp-stage img{width:100%;height:100%;object-fit:cover;display:block}
+.thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.thumb-btn{border:1.5px solid var(--line);border-radius:10px;background:var(--surface);padding:8px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:var(--mute)}
+.thumb-btn img{width:100%;height:56px;object-fit:cover;border-radius:6px;display:block}
+.thumb-btn.on{border-color:var(--pri);background:var(--pri-tint);color:var(--pri)}
+.chip-group{display:flex;flex-wrap:wrap;gap:10px}
+.chip{min-height:44px;padding:0 16px;border-radius:9px;border:1.5px solid var(--line);background:var(--surface);font-size:14px;font-weight:600}
+.chip.on{border-color:var(--pri);background:var(--pri);color:#fff}
+details{border-top:1px solid var(--line)}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{min-height:52px;display:flex;align-items:center;justify-content:space-between;font-weight:700;font-size:15.5px;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:'+';font-size:20px;font-weight:400;color:var(--pri)}
+details[open] summary::after{content:'−'}
+details p{padding-bottom:16px;font-size:14.5px;color:var(--mute)}
+
+/* Cart, Gift Box & Checkout */
+.split-2{display:grid;gap:32px;grid-template-columns:1.2fr .8fr;align-items:start}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)}
+.summary-box{background:var(--soft);border:1px solid var(--line);border-radius:var(--radius);padding:24px;display:flex;flex-direction:column;gap:16px;position:sticky;top:124px}
+.cart-line{display:flex;gap:16px;padding:18px 0;border-top:1px solid var(--line);align-items:center}
+.cart-line:first-child{border-top:0;padding-top:0}
+.cart-thumb{width:84px;height:84px;border-radius:10px;background:var(--soft);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0}
+.cart-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.tot-list{display:flex;flex-direction:column;gap:10px;border-top:1px solid #D8CBB7;padding-top:14px;margin:0;font-size:14.5px}
+.tot-list div{display:flex;justify-content:space-between;gap:12px}
+.tot-list dd{margin:0;font-weight:600}
+.tot-list .grand{border-top:1px solid #D8CBB7;padding-top:12px;font-size:18px;font-weight:700;color:var(--ink)}
+.pay-opt{display:flex;align-items:flex-start;gap:12px;padding:14px 16px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);cursor:pointer}
+.pay-opt.on{border-color:var(--pri);background:var(--pri-tint)}
+.pay-opt input{margin-top:4px;width:18px;height:18px;accent-color:var(--pri)}
+.note-box{background:var(--gold-tint);border:1px solid #EAD4A6;border-radius:10px;padding:12px 14px;font-size:13.5px;color:#62410B}
+.err-box{background:#FCEAE8;border:1px solid #D97E73;border-radius:10px;padding:12px 14px;font-size:14px;color:#7D1D13;font-weight:500}
+
+/* Account & Order Tracker */
+.acc-grid{display:grid;gap:24px;grid-template-columns:240px 1fr;align-items:start}
+.tab-list{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:8px;display:flex;flex-direction:column;gap:4px}
+.tab-btn{min-height:44px;padding:0 14px;border-radius:8px;border:0;background:none;text-align:left;font-size:14.5px;font-weight:600;color:var(--mute)}
+.tab-btn.on{background:var(--pri-tint);color:var(--pri)}
+.trackr{list-style:none;margin:16px 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.trackr li{border-top:4px solid var(--line);padding-top:8px;font-size:12.5px;color:var(--mute);font-weight:600}
+.trackr li.done{border-color:var(--green);color:var(--green)}
+
+/* Footer */
+footer{background:#231815;color:#F7EFE4;margin-top:48px}
+.ftr-grid{display:grid;gap:32px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));padding-block:48px 36px}
+footer h3{font-family:var(--sans);font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#E7C37B;margin-bottom:14px}
+footer ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+footer li a,footer li button{background:none;border:0;padding:4px 0;color:#EAE0D3;font-size:14px;text-align:left}
+footer li a:hover,footer li button:hover{color:#fff;text-decoration:underline}
+.ftr-base{border-top:1px solid #3E2E28;padding-block:18px;font-size:13px;color:#CBBFB0;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+
+/* Floating helpers & mobile bottom bar */
+.wa-fab{position:fixed;right:18px;bottom:20px;z-index:35;min-height:48px;padding:0 18px;border-radius:999px;background:var(--green);color:#fff;border:0;font-size:14px;font-weight:700;display:inline-flex;align-items:center;gap:8px;box-shadow:0 6px 18px rgba(31,107,67,.32)}
+.bnav{display:none}
+#toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,16px);background:var(--ink);color:#fff;padding:12px 20px;border-radius:10px;font-size:14px;font-weight:500;opacity:0;pointer-events:none;transition:.22s;z-index:60;max-width:90vw;text-align:center;box-shadow:var(--shadow-lg)}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:980px){
+  .hero-grid,.pdp-grid,.split-2,.shop-layout,.acc-grid{grid-template-columns:1fr}
+  .filter-box,.summary-box{position:static}
+  .grid-4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid-3,.steps-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:680px){
+  .hdr-main{flex-wrap:wrap;gap:10px}
+  .search-wrap{order:3;flex:1 0 100%;max-width:none}
+  .hide-m{display:none}
+  .grid-4,.grid-3,.grid-2,.steps-grid{grid-template-columns:1fr}
+  .grid-4.cards-2{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .cards-2 .pcard-vis{height:155px}
+  .cards-2 .pcard-body{padding:12px}
+  .cards-2 .pcard-title{font-size:17px}
+  .bnav{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:35;background:var(--surface);border-top:1px solid var(--line)}
+  .bnav a{min-height:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11.5px;font-weight:600;gap:3px;color:var(--mute)}
+  .bnav a.on{color:var(--pri)}
+  body{padding-bottom:62px}
+  .wa-fab{bottom:74px;right:14px;padding:0 14px;min-height:44px;font-size:13px}
+  #toast{bottom:80px}
+}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap topbar-in">
+    <span>Free Home Delivery above ₹799</span>
+    <span class="dot">&bull;</span>
+    <span>Cash on Delivery &amp; UPI Available</span>
+    <span class="dot">&bull;</span>
+    <span>100% Vegetarian Homemade Batches</span>
+  </div>
+</div>
+
+<header>
+  <div class="wrap hdr-main">
+    <a class="brand" href="#home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 32 32" fill="none">
+          <path d="M9 11c0-2 3-3 7-3s7 1 7 3l2 5c1 4-1 11-9 11S6 20 7 16l2-5Z" fill="#B84B2A" stroke="#7A1F2B" stroke-width="1.6"/>
+          <path d="M10 8h12v3H10z" fill="#E6C999" stroke="#7A1F2B" stroke-width="1.4"/>
+          <path d="M12 6c0-1.2 1.8-2 4-2s4 .8 4 2" stroke="#7A1F2B" stroke-width="1.5"/>
+          <path d="M9 16h14" stroke="#F8E7CE" stroke-width="1.4" stroke-dasharray="2 2"/>
+        </svg>
+      </span>
+      <span class="brand-text">
+        <strong>Amma's Jaadi</strong>
+        <span>Pickles, Powders &amp; Homemade Sweets</span>
+      </span>
+    </a>
+
+    <form class="search-wrap" id="hsearch" role="search">
+      <label class="search-box">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input type="search" name="q" placeholder="Search mango pickle, laddu, podi, gift box...">
+        <button type="submit" aria-label="Search">Go</button>
+      </label>
+    </form>
+
+    <div class="hdr-actions">
+      <button class="icon-btn hide-m" data-a="tab" data-v="orders">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7h13v10H3zM16 10h4l2 3v4h-6z"/><circle cx="7.5" cy="17.5" r="2"/><circle cx="18.5" cy="17.5" r="2"/></svg>
+        <span>Orders</span>
+      </button>
+      <button class="icon-btn hide-m" data-a="tab" data-v="wishlist">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10Z"/></svg>
+        <span>Saved</span>
+        <span class="cnt" id="wcount" hidden>0</span>
+      </button>
+      <a class="icon-btn cart-pill" href="#cart">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+        <span>Cart</span>
+        <span class="cnt" id="ccount">0</span>
+      </a>
+    </div>
+  </div>
+  <nav class="cat-nav" aria-label="Categories">
+    <div class="wrap cat-nav-in" id="nav"></div>
+  </nav>
+</header>
+
+<main id="app"></main>
+
+<footer>
+  <div class="wrap ftr-grid">
+    <div>
+      <strong style="font-family:var(--serif);font-size:24px;color:#fff">Amma's Jaadi</strong>
+      <p style="color:#E7C37B;font-size:14px;margin-top:6px">Pure Homemade Taste, Delivered Safely to Every Home.</p>
+      <p style="font-size:13px;color:#CBBFB0;margin-top:12px">Delivering across cities, towns, and remote PIN codes via leak-proof packaging.</p>
+    </div>
+    <div>
+      <h3>Shop Homemade</h3>
+      <ul>
+        <li><a href="#shop">All Homemade Items</a></li>
+        <li><button data-a="cat" data-v="Pickles">Homemade Pickles</button></li>
+        <li><button data-a="cat" data-v="Podis">Powders &amp; Podis</button></li>
+        <li><button data-a="cat" data-v="Sweets">Homemade Sweets</button></li>
+        <li><a href="#gift-box">Gifting Boxes</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Easy Help</h3>
+      <ul>
+        <li><a href="#help">How to Order</a></li>
+        <li><button data-a="tab" data-v="orders">Track Your Order</button></li>
+        <li><button data-a="wa">Order on WhatsApp</button></li>
+        <li><button data-a="info" data-v="Call Helpline: +91 98765 43210 (9 AM – 8 PM)">Customer Helpline</button></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Delivery &amp; Care</h3>
+      <ul>
+        <li><button data-a="info" data-v="Free delivery above ₹799. ₹60 flat delivery for smaller orders.">Shipping Information</button></li>
+        <li><button data-a="info" data-v="Cash on Delivery, UPI (GPay/PhonePe) and Cards accepted.">Payment Options</button></li>
+        <li><button data-a="info" data-v="100% Vegetarian kitchen. No artificial preservatives or colours.">Quality Promise</button></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap ftr-base">
+    <span>&copy; 2026 Amma's Jaadi &middot; Working Storefront Demo</span>
+    <span>Sample demo catalogue, prices &amp; coupon codes (AMMA10 / SWEET50)</span>
+  </div>
+</footer>
+
+<nav class="bnav" aria-label="Quick navigation" id="bnav"></nav>
+<button class="wa-fab" data-a="wa" aria-label="Order via WhatsApp">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.4 14.2c-.2.6-1.3 1.1-1.8 1.2-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.7-3-1.3-4.9-4.3-5-4.5-.2-.2-1.2-1.6-1.2-3 0-1.4.7-2.1 1-2.4.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5.2.6.8 1.9.8 2.1.1.1.1.3 0 .5l-.4.6c-.1.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l.8-.9c.2-.3.4-.2.7-.1l2 .9c.3.1.5.2.5.4.1.2.1.8-.1 1.4Z"/></svg>
+  <span>WhatsApp Order</span>
+</button>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ---------- Bespoke Vector Artwork (Zero external photos/videos, fast on slow networks) ---------- */
+function artSvg(kind, accent='#B63426', size='100%'){
+  if(kind === 'pickle'){
+    return `<svg viewBox="0 0 180 150" width="${size}" height="100%" style="max-height:155px" aria-hidden="true">
+      <ellipse cx="90" cy="133" rx="52" ry="9" fill="#E1D2BC"/>
+      <path d="M52 54c0-9 14-14 38-14s38 5 38 14l9 28c4 22-6 49-47 49s-51-27-47-49l9-28Z" fill="#FDF9F2" stroke="#7A1F2B" stroke-width="2.5"/>
+      <path d="M50 76c16 5 64 5 80 0l4 16c-3 22-12 34-44 34s-41-12-44-34l4-16Z" fill="${accent}" opacity=".9"/>
+      <circle cx="72" cy="96" r="8" fill="#E6A124"/><circle cx="96" cy="102" r="9" fill="#7C1B15"/><circle cx="110" cy="89" r="6" fill="#E6A124"/>
+      <path d="M55 42h70v13H55z" fill="#F3E4CE" stroke="#7A1F2B" stroke-width="2"/>
+      <path d="M58 29c0-5 14-8 32-8s32 3 32 8v13H58V29Z" fill="#D95D43" stroke="#7A1F2B" stroke-width="2"/>
+      <path d="M55 47h70" stroke="#C68928" stroke-width="3"/>
+      <rect x="66" y="76" width="48" height="24" rx="4" fill="#FFFDF8" opacity=".92" stroke="#C68928" stroke-width="1.2"/>
+      <text x="90" y="92" text-anchor="middle" font-family="Fraunces,serif" font-size="11" font-weight="700" fill="#7A1F2B">JAADI</text>
+    </svg>`;
+  }
+  if(kind === 'podi'){
+    return `<svg viewBox="0 0 180 150" width="${size}" height="100%" style="max-height:155px" aria-hidden="true">
+      <ellipse cx="90" cy="132" rx="56" ry="9" fill="#E1D2BC"/>
+      <path d="M40 78c10-26 30-38 50-38s40 12 50 38Z" fill="${accent}"/>
+      <circle cx="75" cy="64" r="4" fill="#FCE7A2"/><circle cx="95" cy="57" r="3.5" fill="#FCE7A2"/><circle cx="106" cy="68" r="4" fill="#7A1F2B"/>
+      <path d="M32 78h116c-3 30-24 50-58 50s-55-20-58-50Z" fill="#B5653B" stroke="#6B341B" stroke-width="2.5"/>
+      <ellipse cx="90" cy="78" rx="58" ry="8" fill="none" stroke="#6B341B" stroke-width="2.2"/>
+      <path d="M120 40c12-10 26-8 32 4-10 10-22 10-32-4Z" fill="#2E7D49"/>
+      <path d="M124 41l20 1" stroke="#1B522D" stroke-width="1.5"/>
+    </svg>`;
+  }
+  if(kind === 'sweet'){
+    return `<svg viewBox="0 0 180 150" width="${size}" height="100%" style="max-height:155px" aria-hidden="true">
+      <ellipse cx="90" cy="132" rx="64" ry="10" fill="#E1D2BC"/>
+      <ellipse cx="90" cy="116" rx="64" ry="14" fill="#E6B964" stroke="#9D6A1A" stroke-width="2.2"/>
+      <ellipse cx="90" cy="113" rx="52" ry="9" fill="#F8E2AF"/>
+      <circle cx="64" cy="100" r="19" fill="${accent}" stroke="#A66912" stroke-width="1.8"/>
+      <circle cx="116" cy="100" r="19" fill="${accent}" stroke="#A66912" stroke-width="1.8"/>
+      <circle cx="90" cy="94" r="20" fill="${accent}" stroke="#A66912" stroke-width="1.8"/>
+      <circle cx="90" cy="69" r="18" fill="${accent}" stroke="#A66912" stroke-width="1.8"/>
+      <circle cx="85" cy="64" r="3" fill="#FFF2C6"/><circle cx="96" cy="68" r="2.5" fill="#4E7A38"/>
+      <circle cx="60" cy="95" r="2.5" fill="#FFF2C6"/><circle cx="114" cy="95" r="2.5" fill="#4E7A38"/>
+    </svg>`;
+  }
+  if(kind === 'gift'){
+    return `<svg viewBox="0 0 180 150" width="${size}" height="100%" style="max-height:155px" aria-hidden="true">
+      <ellipse cx="90" cy="134" rx="62" ry="9" fill="#E1D2BC"/>
+      <rect x="34" y="56" width="112" height="72" rx="8" fill="#7A1F2B" stroke="#4F1119" stroke-width="2.2"/>
+      <rect x="28" y="42" width="124" height="20" rx="5" fill="#922634" stroke="#4F1119" stroke-width="2.2"/>
+      <rect x="81" y="42" width="18" height="86" fill="#E8B95B"/>
+      <rect x="34" y="84" width="112" height="14" fill="#E8B95B"/>
+      <path d="M90 42c-16-20-34-12-26 0h26Zm0 0c16-20 34-12 26 0H90Z" fill="#F2CA74" stroke="#9D6A1A" stroke-width="1.8"/>
+      <circle cx="90" cy="42" r="5" fill="#D5952A"/>
+      <rect x="98" y="102" width="38" height="18" rx="3" fill="#FFF9F0"/>
+      <text x="117" y="114" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="8.5" font-weight="700" fill="#7A1F2B">GIFT</text>
+    </svg>`;
+  }
+  // Hero spread
+  return `<svg viewBox="0 0 360 230" width="100%" aria-hidden="true">
+    <ellipse cx="180" cy="204" rx="150" ry="16" fill="#E2D3BC"/>
+    <!-- Gift box left -->
+    <rect x="34" y="106" width="96" height="84" rx="8" fill="#7A1F2B" stroke="#4F1119" stroke-width="2"/>
+    <rect x="28" y="92" width="108" height="18" rx="5" fill="#922634" stroke="#4F1119" stroke-width="2"/>
+    <rect x="74" y="92" width="16" height="98" fill="#E8B95B"/>
+    <path d="M82 92c-14-18-30-10-22 0h22Zm0 0c14-18 30-10 22 0H82Z" fill="#F2CA74" stroke="#9D6A1A" stroke-width="1.5"/>
+    <!-- Ceramic Jaadi center -->
+    <path d="M148 76c0-10 15-15 36-15s36 5 36 15l8 30c4 24-6 82-44 82s-48-58-44-82l8-30Z" fill="#FFFDF8" stroke="#7A1F2B" stroke-width="2.5"/>
+    <path d="M144 106c18 6 62 6 80 0l4 24c-3 30-14 48-44 48s-41-18-44-48l4-24Z" fill="#C23A27"/>
+    <path d="M150 64h68v13h-68z" fill="#F3E4CE" stroke="#7A1F2B" stroke-width="2"/>
+    <path d="M154 50c0-5 14-8 30-8s30 3 30 8v14h-60V50Z" fill="#D95D43" stroke="#7A1F2B" stroke-width="2"/>
+    <rect x="160" y="114" width="48" height="24" rx="4" fill="#FFFDF8" stroke="#C68928" stroke-width="1.4"/>
+    <text x="184" y="130" text-anchor="middle" font-family="Fraunces,serif" font-size="11" font-weight="700" fill="#7A1F2B">AVAKAI</text>
+    <!-- Sweet plate right -->
+    <ellipse cx="288" cy="182" rx="54" ry="12" fill="#E6B964" stroke="#9D6A1A" stroke-width="2"/>
+    <circle cx="268" cy="166" r="16" fill="#E5A22E" stroke="#A66912" stroke-width="1.6"/>
+    <circle cx="308" cy="166" r="16" fill="#E5A22E" stroke="#A66912" stroke-width="1.6"/>
+    <circle cx="288" cy="162" r="17" fill="#E5A22E" stroke="#A66912" stroke-width="1.6"/>
+    <circle cx="288" cy="140" r="15" fill="#E5A22E" stroke="#A66912" stroke-width="1.6"/>
+    <!-- Spice bowl front -->
+    <path d="M222 162c6-16 18-24 32-24s26 8 32 24Z" fill="#9E2A22"/>
+    <path d="M216 162h76c-2 20-16 32-38 32s-36-12-38-32Z" fill="#B5653B" stroke="#6B341B" stroke-width="2"/>
+  </svg>`;
+}
+
+/* ---------- Real-Time Online Food Photos (with SVG Fallback) ---------- */
+const PHOTOS = {
+  avakai: 'https://upload.wikimedia.org/wikipedia/commons/6/6a/Famous_Mango_Pickle_of_India.jpg',
+  gongura: 'https://upload.wikimedia.org/wikipedia/commons/d/d0/Gongura_Pickle_with_Garlic.jpg',
+  nimbu: 'https://upload.wikimedia.org/wikipedia/commons/e/e2/Lemon_Pickle_Homemade_Telangana-001.jpg',
+  tomato: 'https://upload.wikimedia.org/wikipedia/commons/7/7f/Tomato_Chutney_-_Kolkata_2011-03-17_2010.JPG',
+  curryLeafPodi: 'https://images.unsplash.com/photo-1716816211590-c15a328a5ff0?auto=format&fit=crop&w=1000&q=80',
+  kandiPodi: 'https://images.unsplash.com/photo-1768729340164-7d83fe18384d?auto=format&fit=crop&w=1000&q=80',
+  idliKaram: 'https://images.unsplash.com/photo-1702041295471-01b73fd39907?auto=format&fit=crop&w=1000&q=80',
+  sambarPowder: 'https://images.unsplash.com/photo-1784382265423-d5b445f04405?auto=format&fit=crop&w=1000&q=80',
+  sunnunda: 'https://images.unsplash.com/photo-1695568181747-f54dff1d4654?auto=format&fit=crop&w=1000&q=80',
+  mysorePak: 'https://upload.wikimedia.org/wikipedia/commons/c/c2/Ghee_Mysore_Pak.jpg',
+  besanLaddu: 'https://upload.wikimedia.org/wikipedia/commons/6/69/Besan_ke_laddoo_Indian_festivals_hero.JPG',
+  ravaLaddu: 'https://upload.wikimedia.org/wikipedia/commons/2/21/Rava_Laddu.jpg',
+  coconutLaddu: 'https://upload.wikimedia.org/wikipedia/commons/e/e8/Coconut_Laddu_2.jpg',
+  giftFestive: 'https://images.unsplash.com/photo-1716972525891-66600001e470?auto=format&fit=crop&w=1000&q=80',
+  giftTwine: 'https://images.unsplash.com/photo-1764764138818-0b22ab4d4023?fm=jpg&q=60&w=1200&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D'
+};
+
+window.imgFallback = function(img, kind, accent){
+  const wrap = img.parentElement;
+  if(wrap) wrap.innerHTML = artSvg(kind, accent);
+};
+
+function photoTag(src, alt, kind='pickle', accent='#B63426'){
+  return `<img class="fit-img" src="${esc(src)}" alt="${esc(alt)}" loading="lazy" onerror="window.imgFallback(this,'${esc(kind)}','${esc(accent)}')">`;
+}
+
+/* ---------- Product Catalogue (Pickles, Powders, Homemade Sweets & Ready Gift Boxes) ---------- */
+const CATEGORIES = [
+  {id:'Pickles', title:'Homemade Pickles', sub:'Mango, Gongura, Lime & Tomato cured in gingelly oil', img:PHOTOS.avakai, art:'pickle', accent:'#B63426'},
+  {id:'Podis', title:'Powders & Podis', sub:'Roasted curry leaf, dal, sambar & idli spice powders', img:PHOTOS.sambarPowder, art:'podi', accent:'#8B3A24'},
+  {id:'Sweets', title:'Homemade Sweets', sub:'Pure ghee laddus, Mysore Pak & festive traditional sweets', img:PHOTOS.besanLaddu, art:'sweet', accent:'#E09A27'},
+  {id:'Gift Boxes', title:'Gifting Boxes', sub:'Mix pickles, powders & sweets in festive gift boxes', img:PHOTOS.giftFestive, art:'gift', accent:'#7A1F2B'}
+];
+
+const PRODUCTS = [
+  // PICKLES
+  {
+    id:'avakai', name:'Classic Mango Avakai', cat:'Pickles', img:PHOTOS.avakai, art:'pickle', accent:'#B63426',
+    tag:'Bestseller', spice:'Spicy', noGarlic:false, inStock:true, bestseller:true,
+    note:'Raw mango pieces mixed with Guntur chilli, mustard & cold-pressed gingelly oil.',
+    sizes:[{label:'250g', price:230},{label:'500g', price:420},{label:'1kg', price:790}],
+    ingredients:'Raw Jalna mangoes, Guntur red chilli powder, mustard powder, garlic pods, cold-pressed gingelly oil, crystal sea salt, fenugreek.',
+    storage:'Use a dry spoon only. Stays fresh up to 12 months in a cool pantry.',
+    pairing:'Hot steamed rice with pure ghee or curd rice.'
+  },
+  {
+    id:'gongura', name:'Guntur Gongura Pickle', cat:'Pickles', img:PHOTOS.gongura, art:'pickle', accent:'#6E261C',
+    tag:'Popular', spice:'Spicy', noGarlic:false, inStock:true, bestseller:true,
+    note:'Fresh red sorrel leaves sun-wilted and tempered with whole spices & sesame oil.',
+    sizes:[{label:'250g', price:215},{label:'500g', price:395},{label:'1kg', price:740}],
+    ingredients:'Red gongura leaves, dried red chillies, coriander, cumin, garlic, cold-pressed sesame oil, rock salt.',
+    storage:'Keep lid closed tightly. Shelf life 9 months.',
+    pairing:'Plain dal (mudda pappu) and rice, or millet rotis.'
+  },
+  {
+    id:'nimbu', name:'Aged Lime (Nimmakaya)', cat:'Pickles', img:PHOTOS.nimbu, art:'pickle', accent:'#C97A1E',
+    tag:'No Garlic', spice:'Mild', noGarlic:true, inStock:true, bestseller:true,
+    note:'Thin-skinned yellow limes cured 90 days in lime juice and mild spices — oil-light.',
+    sizes:[{label:'250g', price:200},{label:'500g', price:370},{label:'1kg', price:690}],
+    ingredients:'Country yellow limes, fresh lime juice, sea salt, mild chilli blend, turmeric, fenugreek.',
+    storage:'Naturally preserved in lime juice & salt. Lasts 14 months.',
+    pairing:'Curd rice, khichdi, travel tiffins, and pooris.'
+  },
+  {
+    id:'tomato-pickle', name:'Sun-Ripe Tomato Pickle', cat:'Pickles', img:PHOTOS.tomato, art:'pickle', accent:'#C43527',
+    tag:'Home Favourite', spice:'Medium', noGarlic:true, inStock:true, bestseller:false,
+    note:'Slow-cooked country tomatoes with tamarind, mustard, and hing — loved by kids & elders.',
+    sizes:[{label:'250g', price:210},{label:'500g', price:385}],
+    ingredients:'Country tomatoes, tamarind, red chilli, mustard, fenugreek, asafoetida, gingelly oil.',
+    storage:'Keep refrigerated after opening for up to 6 months.',
+    pairing:'Dosa, chapati, idli, and warm steamed rice.'
+  },
+
+  // POWDERS & PODIS
+  {
+    id:'karivepaku-podi', name:'Karivepaku (Curry Leaf) Podi', cat:'Podis', img:PHOTOS.curryLeafPodi, art:'podi', accent:'#3F6B36',
+    tag:'Bestseller', spice:'Mild', noGarlic:false, inStock:true, bestseller:true,
+    note:'Shade-dried curry leaves roasted with urad dal, tamarind & aromatic spices.',
+    sizes:[{label:'200g', price:170},{label:'400g', price:315}],
+    ingredients:'Fresh curry leaves, black urad dal, chana dal, red chillies, tamarind, garlic, cumin, sea salt.',
+    storage:'Store airtight. Best within 6 months.',
+    pairing:'Sprinkle over hot idlis with ghee or mix into first-bite rice.'
+  },
+  {
+    id:'kandi-podi', name:'Toor Dal Kandi Podi', cat:'Podis', img:PHOTOS.kandiPodi, art:'podi', accent:'#C68526',
+    tag:'Kids Favourite', spice:'Mild', noGarlic:true, inStock:true, bestseller:true,
+    note:'Golden roasted toor & chana dal powder with gentle pepper warmth — great for all ages.',
+    sizes:[{label:'200g', price:160},{label:'400g', price:295}],
+    ingredients:'Toor dal, chana dal, moong dal, cumin, black pepper, mild red chilli, hing, sea salt.',
+    storage:'Keep in a dry jar. Best within 6 months.',
+    pairing:'Warm rice + melted cow ghee + papad.'
+  },
+  {
+    id:'idli-karam', name:'Idli Karam Podi', cat:'Podis', img:PHOTOS.idliKaram, art:'podi', accent:'#9E2A22',
+    tag:'Tiffin Classic', spice:'Spicy', noGarlic:false, inStock:true, bestseller:false,
+    note:'Coarse roasted lentil & sesame powder with Guntur chillies for crisp dosas and soft idlis.',
+    sizes:[{label:'200g', price:175},{label:'400g', price:325}],
+    ingredients:'Guntur red chillies, roasted chana dal, urad dal, white sesame seeds, garlic, sea salt.',
+    storage:'Store in a cool, dry cabinet for 6 months.',
+    pairing:'Idli, dosa, uttapam with sesame oil or ghee.'
+  },
+  {
+    id:'sambar-powder', name:'Homemade Sambar Powder', cat:'Podis', img:PHOTOS.sambarPowder, art:'podi', accent:'#B34720',
+    tag:'Kitchen Essential', spice:'Medium', noGarlic:true, inStock:true, bestseller:false,
+    note:'Freshly roasted coriander, fenugreek & lentils stone-ground in small weekly batches.',
+    sizes:[{label:'200g', price:185},{label:'400g', price:345}],
+    ingredients:'Coriander seeds, Guntur chillies, toor dal, fenugreek, turmeric, cumin, black pepper, curry leaves.',
+    storage:'Keep tightly sealed away from steam. Best within 6 months.',
+    pairing:'Everyday tiffin sambar, drumstick sambar & vegetable stews.'
+  },
+
+  // HOMEMADE SWEETS
+  {
+    id:'sunnunda', name:'Bellam Sunnunda (Urad Laddu)', cat:'Sweets', img:PHOTOS.sunnunda, art:'sweet', accent:'#C48832',
+    tag:'Pure Ghee', spice:'Sweet', noGarlic:true, inStock:true, bestseller:true,
+    note:'Slow-roasted whole black urad dal blended with organic jaggery and pure cow ghee.',
+    sizes:[{label:'250g (6 pcs)', price:260},{label:'500g (12 pcs)', price:490}],
+    ingredients:'Roasted urad dal, organic palm/cane jaggery, pure cow ghee, green cardamom.',
+    storage:'Keeps fresh at room temperature in an airtight box for 30 days.',
+    pairing:'Nutritious evening snack for children, new mothers & festive pooja.'
+  },
+  {
+    id:'mysore-pak', name:'Soft Ghee Mysore Pak', cat:'Sweets', img:PHOTOS.mysorePak, art:'sweet', accent:'#E3A634',
+    tag:'Bestseller', spice:'Sweet', noGarlic:true, inStock:true, bestseller:true,
+    note:'Melt-in-mouth gram flour fudge cooked patiently in generous pure cow ghee.',
+    sizes:[{label:'250g', price:280},{label:'500g', price:530}],
+    ingredients:'Fine besan (chickpea flour), pure cow ghee, cane sugar, pinch of cardamom.',
+    storage:'Store airtight in a cool place; enjoy within 20 days.',
+    pairing:'Festive celebrations, tea-time treat, and family visits.'
+  },
+  {
+    id:'besan-laddu', name:'Homemade Besan Laddu', cat:'Sweets', img:PHOTOS.besanLaddu, art:'sweet', accent:'#DEA02C',
+    tag:'Festive Hit', spice:'Sweet', noGarlic:true, inStock:true, bestseller:false,
+    note:'Coarse besan roasted slowly till nutty, hand-rolled with ghee, sugar & cashews.',
+    sizes:[{label:'250g (6 pcs)', price:250},{label:'500g (12 pcs)', price:475}],
+    ingredients:'Coarse besan, pure cow ghee, powdered sugar, roasted cashews, cardamom.',
+    storage:'Stays fresh for 30 days in an airtight container.',
+    pairing:'Festival boxes, school tiffins & housewarming gifts.'
+  },
+  {
+    id:'rava-laddu', name:'Cashew Rava Laddu', cat:'Sweets', img:PHOTOS.ravaLaddu, art:'sweet', accent:'#E8BC66',
+    tag:'Fresh Batch', spice:'Sweet', noGarlic:true, inStock:true, bestseller:false,
+    note:'Fragrant roasted Bombay rava, milk & ghee-fried cashews and raisins.',
+    sizes:[{label:'250g (6 pcs)', price:235},{label:'500g (12 pcs)', price:440}],
+    ingredients:'Semolina (rava), cane sugar, pure ghee, cashews, raisins, green cardamom.',
+    storage:'Best enjoyed within 14 days; keep refrigerated for longer freshness.',
+    pairing:'Evening prasad, festivals & wedding trays.'
+  },
+  {
+    id:'coconut-laddu', name:'Fresh Coconut Laddu', cat:'Sweets', img:PHOTOS.coconutLaddu, art:'sweet', accent:'#B87424',
+    tag:'Soft & Sweet', spice:'Sweet', noGarlic:true, inStock:true, bestseller:false,
+    note:'Tender grated coconut simmered gently with cardamom, milk khoya & pure ghee.',
+    sizes:[{label:'250g (6 pcs)', price:220},{label:'500g (12 pcs)', price:410}],
+    ingredients:'Fresh grated coconut, cane sugar, milk solids, pure cow ghee, cardamom.',
+    storage:'Keep refrigerated; enjoy within 12 days.',
+    pairing:'Festival poojas, guests & family celebrations.'
+  },
+
+  // READY GIFT BOXES
+  {
+    id:'box-trio', name:'Taste of Home Gift Box (3 Items)', cat:'Gift Boxes', img:PHOTOS.giftTwine, art:'gift', accent:'#7A1F2B',
+    tag:'Gift Ready', spice:'Mixed', noGarlic:false, inStock:true, bestseller:true,
+    note:'Includes Mango Avakai (250g), Karivepaku Podi (200g) & Bellam Sunnunda (250g) in a ribbon box.',
+    sizes:[{label:'3-Item Box', price:610}],
+    ingredients:'1 Jar Classic Mango Avakai (250g) + 1 Pack Karivepaku Podi (200g) + 1 Box Bellam Sunnunda (250g) with greeting card.',
+    storage:'Individually sealed jars & sweet box inside a sturdy gift carton.',
+    pairing:'Ideal for sending home-cooked warmth to relatives or hostel students.'
+  },
+  {
+    id:'box-festive', name:'Sweets & Pantry Festive Box (4 Items)', cat:'Gift Boxes', img:PHOTOS.giftFestive, art:'gift', accent:'#7A1F2B',
+    tag:'Save 12%', spice:'Mixed', noGarlic:true, inStock:true, bestseller:false,
+    note:'No-garlic festive hamper: Aged Lime Pickle, Kandi Podi, Soft Mysore Pak & Besan Laddu.',
+    sizes:[{label:'4-Item Festive Box', price:790}],
+    ingredients:'Aged Lime Pickle (250g) + Kandi Podi (200g) + Soft Ghee Mysore Pak (250g) + Besan Laddu (250g).',
+    storage:'Packed in a gold-ribbon festive hamper with bubble-cushioned dividers.',
+    pairing:'Diwali, Sankranti, housewarmings, and family weddings.'
+  }
+];
+
+const COUPONS = {
+  AMMA10: {type:'pct', value:10, min:499, label:'10% off (₹499+)'},
+  SWEET50: {type:'flat', value:50, min:399, label:'₹50 off (₹399+)'}
+};
+
+/* ---------- State & Storage ---------- */
+const STORAGE_KEY = 'ammas_jaadi_v2';
+const defaultState = () => ({
+  cart: [
+    {key:'avakai|250g', id:'avakai', size:'250g', price:230, qty:1},
+    {key:'sunnunda|250g (6 pcs)', id:'sunnunda', size:'250g (6 pcs)', price:260, qty:1}
+  ],
+  wishlist: ['avakai', 'mysore-pak'],
+  selectedSize: {},
+  coupon: '',
+  shop: {cat:'All', spice:'All', noGarlic:false, sort:'featured', q:''},
+  accountTab: 'orders',
+  profile: {name:'Padma Devi', phone:'+91 98480 54321', email:'padma@example.com'},
+  addresses: [
+    {id:'a1', label:'Home', line:'Door No. 4-55, Gandhi Nagar, Near Post Office', city:'Tenali', pin:'522201', def:true}
+  ],
+  orders: [
+    {
+      id:'AJ-1048',
+      date:'15 Dec 2026',
+      statusIndex:2,
+      payment:'Cash on Delivery',
+      address:'Door No. 4-55, Gandhi Nagar, Tenali - 522201',
+      items:[{name:'Classic Mango Avakai (500g)', qty:1, price:420}, {name:'Soft Ghee Mysore Pak (250g)', qty:1, price:280}],
+      total:760
+    }
+  ],
+  giftBox: {size:3, items:['avakai', 'karivepaku-podi', 'sunnunda'], wrap:'Festive Maroon & Gold Box', note:''},
+  checkout: {name:'Padma Devi', phone:'+91 98480 54321', email:'padma@example.com', address:'Door No. 4-55, Gandhi Nagar, Near Post Office', city:'Tenali', pin:'522201', pay:'Cash on Delivery', err:''}
+});
+
+let state = loadState();
+let pdpState = {id:'', sizeIdx:0, qty:1, tabIdx:0};
+
+function loadState(){
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    return raw ? Object.assign(defaultState(), JSON.parse(raw)) : defaultState();
+  } catch(e){ return defaultState(); }
+}
+function saveState(){
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch(e){}
+}
+
+const $ = (s, r=document) => r.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const rs = n => '₹' + Number(n || 0).toLocaleString('en-IN');
+const getProduct = id => PRODUCTS.find(p => p.id === id);
+
+let toastTimer;
+function toast(msg){
+  const el = $('#toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 3200);
+}
+
+function updateBadges(){
+  const cc = state.cart.reduce((a,b) => a + b.qty, 0);
+  const wc = state.wishlist.length;
+  $('#ccount').textContent = cc;
+  const wEl = $('#wcount');
+  wEl.textContent = wc;
+  wEl.hidden = wc === 0;
+}
+
+function cartTotals(){
+  const subtotal = state.cart.reduce((s, i) => s + i.price * i.qty, 0);
+  let discount = 0, couponMsg = '';
+  const code = (state.coupon || '').toUpperCase().trim();
+  const c = COUPONS[code];
+  if(c){
+    if(subtotal >= c.min){
+      discount = c.type === 'pct' ? Math.round(subtotal * c.value / 100) : c.value;
+      couponMsg = `${code} applied — ${c.label}`;
+    } else {
+      couponMsg = `Add ${rs(c.min - subtotal)} more to use ${code}`;
+    }
+  }
+  const after = Math.max(0, subtotal - discount);
+  const shipping = subtotal === 0 ? 0 : (after >= 799 ? 0 : 60);
+  return {subtotal, discount, shipping, total: after + shipping, code, couponMsg};
+}
+
+function getCartQty(key){
+  const it = state.cart.find(i => i.key === key);
+  return it ? it.qty : 0;
+}
+
+function changeItemQty(id, sizeLabel, price, delta){
+  const p = getProduct(id);
+  if(!p) return;
+  const key = `${id}|${sizeLabel}`;
+  const idx = state.cart.findIndex(i => i.key === key);
+  if(idx === -1 && delta > 0){
+    state.cart.push({key, id, size:sizeLabel, price, qty:delta});
+    toast(`Added ${p.name} (${sizeLabel}) to cart`);
+  } else if(idx > -1){
+    state.cart[idx].qty += delta;
+    if(state.cart[idx].qty <= 0){
+      state.cart.splice(idx, 1);
+      toast(`Removed ${p.name} (${sizeLabel})`);
+    }
+  }
+  saveState();
+  updateBadges();
+}
+
+function toggleWish(id){
+  const p = getProduct(id);
+  if(!p) return;
+  const i = state.wishlist.indexOf(id);
+  if(i > -1){ state.wishlist.splice(i, 1); toast(`Removed ${p.name} from Saved`); }
+  else { state.wishlist.push(id); toast(`Saved ${p.name}`); }
+  saveState();
+  updateBadges();
+}
+
+function productCard(p){
+  const sIdx = state.selectedSize[p.id] || 0;
+  const sz = p.sizes[sIdx] || p.sizes[0];
+  const key = `${p.id}|${sz.label}`;
+  const qty = getCartQty(key);
+  const wished = state.wishlist.includes(p.id);
+
+  return `
+  <article class="pcard">
+    <div class="pcard-vis">
+      <div class="pcard-top">
+        <span class="pill ${p.cat==='Sweets'?'gold':(p.noGarlic?'green':'pri')}">${esc(p.tag)}</span>
+        <button class="wish-btn" data-a="wish" data-id="${esc(p.id)}" aria-label="Save ${esc(p.name)}">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="${wished?'currentColor':'none'}" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10Z"/></svg>
+        </button>
+      </div>
+      <a href="#p/${esc(p.id)}" style="display:block;width:100%;height:100%">
+        ${photoTag(p.img, p.name, p.art, p.accent)}
+      </a>
+    </div>
+    <div class="pcard-body">
+      <div style="display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;color:var(--mute)">
+        <span class="veg" title="100% Vegetarian"></span>
+        <span>${esc(p.cat)}</span>
+        <span>&middot;</span>
+        <span>${esc(p.spice)}</span>
+      </div>
+      <h3 class="pcard-title"><a href="#p/${esc(p.id)}">${esc(p.name)}</a></h3>
+      <p class="pcard-desc">${esc(p.note)}</p>
+
+      <div class="pack-row">
+        ${p.sizes.map((s, idx) => `
+          <button class="pack-btn ${idx===sIdx?'on':''}" data-a="card-size" data-id="${esc(p.id)}" data-i="${idx}">${esc(s.label)}</button>`).join('')}
+      </div>
+
+      <div class="pcard-foot">
+        <span class="price-big">${rs(sz.price)}</span>
+        ${qty > 0 ? `
+          <div class="stepper">
+            <button data-a="card-qty" data-id="${esc(p.id)}" data-d="-1" aria-label="Decrease quantity">&minus;</button>
+            <span>${qty}</span>
+            <button data-a="card-qty" data-id="${esc(p.id)}" data-d="1" aria-label="Increase quantity">+</button>
+          </div>` : `
+          <button class="btn sm" data-a="card-qty" data-id="${esc(p.id)}" data-d="1">+ Add</button>`}
+      </div>
+    </div>
+  </article>`;
+}
+
+/* ---------- Chrome ---------- */
+function renderChrome(route){
+  const navItems = [
+    {label:'Home', href:'#home', match:'home'},
+    {label:'All Items', a:'cat', v:'All', match:'shop-All'},
+    {label:'Homemade Pickles', a:'cat', v:'Pickles', match:'shop-Pickles'},
+    {label:'Powders & Podis', a:'cat', v:'Podis', match:'shop-Podis'},
+    {label:'Homemade Sweets', a:'cat', v:'Sweets', match:'shop-Sweets'},
+    {label:'Gifting Boxes', href:'#gift-box', match:'gift-box'},
+    {label:'How to Order', href:'#help', match:'help'},
+    {label:'Track Order', a:'tab', v:'orders', match:'account'}
+  ];
+
+  const activeKey = route === 'shop' ? `shop-${state.shop.cat}` : route;
+  $('#nav').innerHTML = navItems.map(n => {
+    const cls = `nav-pill ${activeKey===n.match?'on':''}`;
+    if(n.href) return `<a class="${cls}" href="${n.href}">${n.label}</a>`;
+    return `<button class="${cls}" data-a="${n.a}" data-v="${n.v}">${n.label}</button>`;
+  }).join('');
+
+  const bnav = [
+    {label:'Home', href:'#home', match:'home', ic:'M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z'},
+    {label:'Shop', href:'#shop', match:'shop', ic:'M4 6h16M4 12h16M4 18h10'},
+    {label:'Gift Box', href:'#gift-box', match:'gift-box', ic:'M20 12v8H4v-8M2 7h20v5H2zM12 22V7'},
+    {label:'Cart', href:'#cart', match:'cart', ic:'M5 8h14l-1 12H6L5 8Z'}
+  ];
+  $('#bnav').innerHTML = bnav.map(b => `
+    <a href="${b.href}" class="${route===b.match?'on':''}">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="${b.ic}"/></svg>
+      <span>${b.label}</span>
+    </a>`).join('');
+
+  updateBadges();
+}
+
+/* ---------- Views ---------- */
+function viewHome(){
+  const bestsellers = PRODUCTS.filter(p => p.bestseller).slice(0, 4);
+  const sweets = PRODUCTS.filter(p => p.cat === 'Sweets').slice(0, 4);
+  const giftBoxes = PRODUCTS.filter(p => p.cat === 'Gift Boxes');
+
+  return `
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow"><span class="veg"></span> Traditional Home Kitchen &middot; Est. Family Recipe</span>
+        <h1 class="h1" style="margin:12px 0 16px">Homemade Pickles, Powders &amp; Sweets — Easy to Order for Every Home.</h1>
+        <p class="mute" style="font-size:17px;max-width:52ch">Fresh small-batch Andhra pickles, aromatic spice podis, pure ghee homemade sweets, and ready-to-send festive gift boxes. Delivered safely to cities, towns &amp; remote PIN codes.</p>
+        <div class="trust-row">
+          <span class="pill green">&#10003; Cash on Delivery</span>
+          <span class="pill gold">&#10003; Pure Cow Ghee &amp; Gingelly Oil</span>
+          <span class="pill">&#10003; Zero Preservatives</span>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:12px">
+          <a class="btn" href="#shop">Browse All Items</a>
+          <a class="btn ghost" href="#gift-box">Build a Gift Box</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="hero-collage">
+          <div class="hero-tile">${photoTag(PHOTOS.avakai, 'Homemade Mango Avakai Pickle', 'pickle', '#B63426')}<span>Pickles</span></div>
+          <div class="hero-tile">${photoTag(PHOTOS.curryLeafPodi, 'Spices and Podis', 'podi', '#8B3A24')}<span>Powders &amp; Podis</span></div>
+          <div class="hero-tile">${photoTag(PHOTOS.besanLaddu, 'Homemade Besan Laddu', 'sweet', '#E09A27')}<span>Homemade Sweets</span></div>
+          <div class="hero-tile">${photoTag(PHOTOS.giftFestive, 'Festive Gift Box', 'gift', '#7A1F2B')}<span>Gift Boxes</span></div>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:16px;flex-wrap:wrap">
+          <div>
+            <strong style="font-size:16px">Special Offer: Code <span style="color:var(--pri)">AMMA10</span></strong>
+            <p class="mute" style="font-size:13.5px">10% off orders above ₹499 &middot; Free delivery ₹799+</p>
+          </div>
+          <a class="btn sm" href="#shop">Order Now</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec-sm">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="eyebrow">Shop by Category</span><h2 class="h2" style="margin-top:6px">What Would You Like Today?</h2></div>
+        <a class="btn soft sm" href="#shop">View All (${PRODUCTS.length})</a>
+      </div>
+      <div class="grid-4">
+        ${CATEGORIES.map(c => `
+          <button class="cat-card" data-a="${c.id==='Gift Boxes'?'go':'cat'}" data-v="${c.id==='Gift Boxes'?'#gift-box':esc(c.id)}">
+            <div class="cat-art">${photoTag(c.img, c.title, c.art, c.accent)}</div>
+            <div>
+              <h3 class="h3">${esc(c.title)}</h3>
+              <p class="mute" style="font-size:13.5px;margin-top:4px">${esc(c.sub)}</p>
+            </div>
+            <span style="font-size:13.5px;font-weight:700;color:var(--pri);margin-top:auto">Browse ${esc(c.title)} &rarr;</span>
+          </button>`).join('')}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec-sm band">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="eyebrow">Most Ordered</span><h2 class="h2" style="margin-top:6px">Family Bestsellers</h2></div>
+        <button class="btn ghost sm" data-a="cat" data-v="All">See Full Menu &rarr;</button>
+      </div>
+      <div class="grid-4 cards-2">${bestsellers.map(productCard).join('')}</div>
+    </div>
+  </section>
+
+  <section class="sec-sm">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="eyebrow">Freshly Prepared</span><h2 class="h2" style="margin-top:6px">Pure Ghee Homemade Sweets</h2></div>
+        <button class="btn soft sm" data-a="cat" data-v="Sweets">All Sweets &rarr;</button>
+      </div>
+      <div class="grid-4 cards-2">${sweets.map(productCard).join('')}</div>
+    </div>
+  </section>
+
+  <section class="sec-sm band">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="eyebrow">Festive &amp; Family Gifting</span><h2 class="h2" style="margin-top:6px">Custom &amp; Ready Gift Boxes</h2></div>
+        <a class="btn sm" href="#gift-box">Build Custom Box (Save 10%+)</a>
+      </div>
+      <div class="grid-3">
+        ${giftBoxes.map(productCard).join('')}
+        <div class="pcard" style="background:linear-gradient(135deg,#7A1F2B 0%,#56131C 100%);color:#FFF9F2;border-color:#7A1F2B">
+          <div class="pcard-vis" style="border-bottom-color:rgba(255,255,255,.15)">
+            ${photoTag(PHOTOS.giftFestive, 'Create Your Own Gift Box', 'gift', '#7A1F2B')}
+          </div>
+          <div class="pcard-body">
+            <span class="pill gold" style="align-self:flex-start">Mix &amp; Match</span>
+            <h3 class="pcard-title" style="color:#fff">Create Your Own Gift Box</h3>
+            <p style="font-size:14px;color:#F3DFDF">Choose 3, 4, or 6 items across Pickles, Powders &amp; Sweets. Includes ribbon packing, personal note &amp; up to 15% savings.</p>
+            <div class="pcard-foot" style="border-top-color:rgba(255,255,255,.18)">
+              <span style="font-weight:700">From ₹520</span>
+              <a class="btn sm" style="background:#FFF9F2;color:#7A1F2B;border-color:#FFF9F2" href="#gift-box">Start Building &rarr;</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec-sm">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="eyebrow">Simple Ordering</span><h2 class="h2" style="margin-top:6px">How to Order in 3 Easy Steps</h2></div>
+        <a class="btn soft sm" href="#help">Need Help?</a>
+      </div>
+      <div class="steps-grid">
+        <div class="step-box">
+          <span class="step-num">1</span>
+          <h3 class="h3" style="margin-bottom:8px">Pick Items &amp; Pack Size</h3>
+          <p class="mute" style="font-size:14.5px">Select 250g, 500g or 1kg packs directly on any card, or assemble a custom gift box.</p>
+        </div>
+        <div class="step-box">
+          <span class="step-num">2</span>
+          <h3 class="h3" style="margin-bottom:8px">Enter Your Village / City PIN</h3>
+          <p class="mute" style="font-size:14.5px">We deliver reliably across metros, towns, and remote PIN codes using leak-proof packing.</p>
+        </div>
+        <div class="step-box">
+          <span class="step-num">3</span>
+          <h3 class="h3" style="margin-bottom:8px">Pay Safely or Choose COD</h3>
+          <p class="mute" style="font-size:14.5px">Pay with Cash on Delivery, UPI (GPay / PhonePe), Card, or place your order on WhatsApp.</p>
+        </div>
+      </div>
+    </div>
+  </section>`;
+}
+
+function viewShop(){
+  const s = state.shop;
+  const cats = ['All', 'Pickles', 'Podis', 'Sweets', 'Gift Boxes'];
+  const q = (s.q || '').trim().toLowerCase();
+
+  let list = PRODUCTS.filter(p => {
+    if(s.cat !== 'All' && p.cat !== s.cat) return false;
+    if(s.spice !== 'All' && p.spice !== s.spice) return false;
+    if(s.noGarlic && !p.noGarlic) return false;
+    if(q && !(p.name + ' ' + p.cat + ' ' + p.note + ' ' + p.ingredients).toLowerCase().includes(q)) return false;
+    return true;
+  });
+
+  if(s.sort === 'low') list.sort((a,b) => a.sizes[0].price - b.sizes[0].price);
+  else if(s.sort === 'high') list.sort((a,b) => b.sizes[0].price - a.sizes[0].price);
+  else if(s.sort === 'az') list.sort((a,b) => a.name.localeCompare(b.name));
+  else list.sort((a,b) => Number(b.bestseller) - Number(a.bestseller));
+
+  return `
+  <section class="sec-sm">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="eyebrow">Fresh Homemade Menu</span><h1 class="h2" style="margin-top:6px">${s.cat==='All'?'All Pickles, Powders, Sweets &amp; Boxes':esc(s.cat)}</h1></div>
+        <a class="btn ghost sm" href="#gift-box">Build a Custom Gift Box</a>
+      </div>
+
+      <div class="shop-layout">
+        <aside class="filter-box" aria-label="Filters">
+          <div>
+            <h3>Category</h3>
+            ${cats.map(c => {
+              const cnt = c==='All' ? PRODUCTS.length : PRODUCTS.filter(p=>p.cat===c).length;
+              return `<button class="f-btn ${s.cat===c?'on':''}" data-a="fcat" data-v="${esc(c)}"><span>${esc(c)}</span><span class="mute">${cnt}</span></button>`;
+            }).join('')}
+          </div>
+          <div>
+            <h3>Taste / Spice</h3>
+            ${['All', 'Mild', 'Medium', 'Spicy', 'Sweet'].map(sp => `
+              <button class="f-btn ${s.spice===sp?'on':''}" data-a="fspice" data-v="${sp}"><span>${sp==='All'?'All Tastes':sp}</span></button>`).join('')}
+          </div>
+          <div>
+            <h3>Dietary</h3>
+            <label class="chk"><input type="checkbox" data-a="fgarlic" ${s.noGarlic?'checked':''}><span>No Onion / No Garlic Only</span></label>
+          </div>
+          <button class="btn soft sm full" data-a="freset">Show All Items</button>
+        </aside>
+
+        <div>
+          <div class="toolbar">
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+              <strong>Showing ${list.length} ${list.length===1?'item':'items'}</strong>
+              ${q ? `<span class="pill pri">Search: "${esc(s.q)}" <button data-a="clearq" style="border:0;background:none;font-weight:700;padding:0 2px">&times;</button></span>` : ''}
+            </div>
+            <label style="display:flex;align-items:center;gap:8px;font-size:14px">
+              <span class="mute">Sort by:</span>
+              <select class="field" id="sortSel" style="min-height:40px;width:auto">
+                <option value="featured" ${s.sort==='featured'?'selected':''}>Popular First</option>
+                <option value="low" ${s.sort==='low'?'selected':''}>Price: Low to High</option>
+                <option value="high" ${s.sort==='high'?'selected':''}>Price: High to Low</option>
+                <option value="az" ${s.sort==='az'?'selected':''}>Name: A to Z</option>
+              </select>
+            </label>
+          </div>
+
+          ${list.length ? `<div class="grid-3 cards-2">${list.map(productCard).join('')}</div>` : `
+            <div class="panel" style="text-align:center;padding:40px 20px">
+              <p style="font-size:18px;font-weight:600;margin-bottom:12px">No items matched your selection.</p>
+              <button class="btn sm" data-a="freset">Reset Filters</button>
+            </div>`}
+        </div>
+      </div>
+    </div>
+  </section>`;
+}
+
+function viewProduct(id){
+  const p = getProduct(id) || PRODUCTS[0];
+  if(pdpState.id !== p.id) pdpState = {id:p.id, sizeIdx:0, qty:1, tabIdx:0};
+  const sz = p.sizes[pdpState.sizeIdx] || p.sizes[0];
+  const wished = state.wishlist.includes(p.id);
+  const related = PRODUCTS.filter(x => x.id !== p.id && x.cat === p.cat).concat(PRODUCTS.filter(x => x.cat !== p.cat)).slice(0, 4);
+
+  const views = [
+    {label:'Dish / Pack', img:p.img, art:p.art, accent:p.accent},
+    {label:'Spices', img:PHOTOS.curryLeafPodi, art:'podi', accent:'#8B3A24'},
+    {label:'Gift Box', img:PHOTOS.giftFestive, art:'gift', accent:'#7A1F2B'}
+  ];
+  const activeV = views[pdpState.tabIdx] || views[0];
+
+  return `
+  <section class="sec-sm">
+    <div class="wrap">
+      <p style="margin-bottom:20px"><a class="btn soft sm" href="#shop">&larr; Back to All Items</a></p>
+      <div class="pdp-grid">
+        <div>
+          <div class="pdp-stage">${photoTag(activeV.img, p.name, activeV.art, activeV.accent)}</div>
+          <div class="thumbs">
+            ${views.map((v, i) => `
+              <button class="thumb-btn ${i===pdpState.tabIdx?'on':''}" data-a="pdp-tab" data-i="${i}">
+                ${photoTag(v.img, v.label, v.art, v.accent)}
+                <span>${v.label}</span>
+              </button>`).join('')}
+          </div>
+        </div>
+
+        <div class="panel">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+            <span class="veg"></span>
+            <span class="pill pri">${esc(p.cat)}</span>
+            <span class="pill gold">${esc(p.spice)}</span>
+            ${p.noGarlic ? '<span class="pill green">No Onion / Garlic</span>' : ''}
+          </div>
+          <h1 class="h2">${esc(p.name)}</h1>
+          <p style="font-size:26px;font-weight:700;color:var(--pri);margin:12px 0">${rs(sz.price)} <span class="mute" style="font-size:15px;font-weight:500">/ ${esc(sz.label)}</span></p>
+          <p class="mute" style="margin-bottom:22px">${esc(p.note)}</p>
+
+          <div style="margin-bottom:20px">
+            <div style="font-size:13.5px;font-weight:700;margin-bottom:8px">Choose Pack Size:</div>
+            <div class="chip-group">
+              ${p.sizes.map((s, i) => `<button class="chip ${i===pdpState.sizeIdx?'on':''}" data-a="pdp-size" data-i="${i}">${esc(s.label)} &middot; ${rs(s.price)}</button>`).join('')}
+            </div>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:24px">
+            <div class="stepper" style="height:48px">
+              <button style="height:46px;width:42px" data-a="pdp-qty" data-d="-1" aria-label="Decrease">&minus;</button>
+              <span style="min-width:34px;font-size:16px">${pdpState.qty}</span>
+              <button style="height:46px;width:42px" data-a="pdp-qty" data-d="1" aria-label="Increase">+</button>
+            </div>
+            <button class="btn" style="flex:1;min-width:200px" data-a="pdp-add">Add to Cart &middot; ${rs(sz.price * pdpState.qty)}</button>
+            <button class="btn ghost sm" data-a="wish" data-id="${esc(p.id)}">${wished?'Saved':'Save'}</button>
+          </div>
+
+          <details open><summary>Ingredients</summary><p>${esc(p.ingredients)}</p></details>
+          <details><summary>Storage &amp; Shelf Life</summary><p>${esc(p.storage)}</p></details>
+          <details><summary>Best Served With</summary><p>${esc(p.pairing)}</p></details>
+          <details><summary>Safe Delivery &amp; Payment</summary><p>Leak-proof sealed jars &amp; food-grade sweet boxes. Cash on Delivery &amp; UPI accepted across towns and villages.</p></details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec-sm band">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="eyebrow">You May Also Like</span><h2 class="h2" style="margin-top:6px">Add More From Our Kitchen</h2></div>
+      </div>
+      <div class="grid-4 cards-2">${related.map(productCard).join('')}</div>
+    </div>
+  </section>`;
+}
+
+function viewGiftBox(){
+  const gb = state.giftBox;
+  const pickable = PRODUCTS.filter(p => p.cat !== 'Gift Boxes');
+  const selected = gb.items.map(getProduct).filter(Boolean);
+  const rawTotal = selected.reduce((s,p) => s + p.sizes[0].price, 0);
+  const pct = gb.size === 3 ? 10 : (gb.size === 4 ? 12 : 15);
+  const discount = selected.length === gb.size ? Math.round(rawTotal * pct / 100) : 0;
+  const boxTotal = rawTotal - discount;
+
+  return `
+  <section class="sec-sm">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="eyebrow">Custom Gifting Boxes</span><h1 class="h2" style="margin-top:6px">Build a Homemade Gift Box</h1></div>
+        <span class="pill gold">Pick ${gb.size} items to save ${pct}% automatically</span>
+      </div>
+
+      <div class="split-2">
+        <div style="display:flex;flex-direction:column;gap:28px">
+          <div class="panel">
+            <h2 class="h3" style="margin-bottom:14px">Step 1: Choose Box Size</h2>
+            <div class="chip-group">
+              ${[{sz:3,d:'10% off'},{sz:4,d:'12% off'},{sz:6,d:'15% off'}].map(b => `
+                <button class="chip ${gb.size===b.sz?'on':''}" data-a="gb-size" data-v="${b.sz}">${b.sz}-Item Box (${b.d})</button>`).join('')}
+            </div>
+          </div>
+
+          <div class="panel">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:16px">
+              <h2 class="h3">Step 2: Pick Any ${gb.size} Pickles, Powders or Sweets</h2>
+              <span class="pill pri">${gb.items.length} of ${gb.size} selected</span>
+            </div>
+            <div class="grid-2">
+              ${pickable.map(p => {
+                const count = gb.items.filter(x => x === p.id).length;
+                return `
+                <div style="border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;gap:12px;align-items:center;background:var(--bg)">
+                  <div style="width:64px;height:64px;border-radius:10px;background:var(--soft);display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0">
+                    ${photoTag(p.img, p.name, p.art, p.accent)}
+                  </div>
+                  <div style="flex:1;min-width:0">
+                    <div style="font-size:11.5px;font-weight:700;color:var(--pri)">${esc(p.cat)} &middot; ${esc(p.sizes[0].label)}</div>
+                    <strong style="font-size:15px;display:block">${esc(p.name)}</strong>
+                    <div style="display:flex;align-items:center;justify-content:space-between;margin-top:6px">
+                      <span style="font-weight:700">${rs(p.sizes[0].price)}</span>
+                      <div style="display:flex;align-items:center;gap:6px">
+                        ${count ? `<button class="btn soft sm" style="min-height:32px;padding:0 10px" data-a="gb-rem" data-id="${esc(p.id)}">&minus;</button><strong>${count}</strong>` : ''}
+                        <button class="btn sm" style="min-height:32px;padding:0 12px" data-a="gb-add" data-id="${esc(p.id)}" ${gb.items.length>=gb.size?'disabled':''}>+ Add</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>`;
+              }).join('')}
+            </div>
+          </div>
+
+          <div class="panel">
+            <h2 class="h3" style="margin-bottom:14px">Step 3: Box Packing &amp; Greeting Message</h2>
+            <div style="display:grid;gap:14px">
+              <label class="fld">Gift Box Style
+                <select class="field" id="gbWrap">
+                  ${['Festive Maroon & Gold Box', 'Traditional Kraft & Twine Box', 'Wedding Return Gift Box'].map(w => `<option ${gb.wrap===w?'selected':''}>${w}</option>`).join('')}
+                </select>
+              </label>
+              <label class="fld">Personal Card Message (Optional)
+                <input class="field" id="gbNote" type="text" maxlength="140" value="${esc(gb.note)}" placeholder="e.g., Sending homemade love &amp; sweets to you!">
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <aside class="summary-box">
+          <div style="background:var(--surface);border-radius:12px;overflow:hidden;height:170px;border:1px solid var(--line)">
+            ${photoTag(PHOTOS.giftFestive, 'Custom Gift Box', 'gift', '#7A1F2B')}
+          </div>
+          <h2 class="h3">Your ${gb.size}-Item Gift Box</h2>
+          ${selected.length ? `
+            <ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;font-size:14px">
+              ${selected.map((p, idx) => `
+                <li style="display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--surface);padding:8px 12px;border-radius:8px;border:1px solid var(--line)">
+                  <span>${esc(p.name)} (${esc(p.sizes[0].label)})</span>
+                  <span style="display:flex;align-items:center;gap:8px"><strong>${rs(p.sizes[0].price)}</strong><button data-a="gb-del" data-i="${idx}" style="border:0;background:none;font-weight:700;color:var(--pri)" aria-label="Remove">&times;</button></span>
+                </li>`).join('')}
+            </ul>` : `<p class="mute" style="font-size:14px">Pick items on the left to fill your gift box.</p>`}
+
+          <dl class="tot-list">
+            <div><dt>Items Total</dt><dd>${rs(rawTotal)}</dd></div>
+            <div><dt>Gift Box Savings (${pct}%)</dt><dd style="color:var(--green)">&minus; ${rs(discount)}</dd></div>
+            <div class="grand"><dt>Box Price</dt><dd>${rs(boxTotal)}</dd></div>
+          </dl>
+          <button class="btn full" data-a="gb-cart" ${selected.length===gb.size?'':'disabled'}>
+            ${selected.length===gb.size ? `Add Gift Box to Cart · ${rs(boxTotal)}` : `Pick ${gb.size - selected.length} More Item(s)`}
+          </button>
+        </aside>
+      </div>
+    </div>
+  </section>`;
+}
+
+function viewHelp(){
+  return `
+  <section class="sec-sm">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="eyebrow">Easy Guide</span><h1 class="h2" style="margin-top:6px">Ordering Made Simple for Everyone</h1></div>
+      </div>
+      <div class="steps-grid" style="margin-bottom:28px">
+        <div class="step-box">
+          <span class="step-num">1</span>
+          <h3 class="h3" style="margin-bottom:8px">Choose &amp; Tap "+ Add"</h3>
+          <p class="mute" style="font-size:14.5px">Select weight (250g, 500g, 1kg) and tap "+ Add". Adjust quantity anytime with + and −.</p>
+        </div>
+        <div class="step-box">
+          <span class="step-num">2</span>
+          <h3 class="h3" style="margin-bottom:8px">Cash on Delivery Supported</h3>
+          <p class="mute" style="font-size:14.5px">Not comfortable paying online? Select Cash on Delivery at checkout and pay when the box arrives.</p>
+        </div>
+        <div class="step-box">
+          <span class="step-num">3</span>
+          <h3 class="h3" style="margin-bottom:8px">Or Order via WhatsApp</h3>
+          <p class="mute" style="font-size:14.5px">Tap the green "WhatsApp Order" button at the bottom right to send your list directly to our kitchen.</p>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2 class="h3" style="margin-bottom:14px">Common Questions</h2>
+        <details open><summary>Do you deliver to villages and remote PIN codes?</summary><p>Yes. We ship across India to metro cities, taluk towns, and rural PIN codes using leak-proof double-sealed jars.</p></details>
+        <details><summary>Are the pickles and sweets 100% vegetarian and homemade?</summary><p>Yes. Everything is prepared in a pure vegetarian home-style kitchen with zero artificial colours or preservatives.</p></details>
+        <details><summary>Can I send a Gift Box to another family's address?</summary><p>Yes! Build a box on the Gift Box page, write your greeting message, and enter their delivery address and PIN at checkout.</p></details>
+      </div>
+    </div>
+  </section>`;
+}
+
+function viewCart(){
+  const t = cartTotals();
+  return `
+  <section class="sec-sm">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="eyebrow">Step 1 of 2</span><h1 class="h2" style="margin-top:6px">Your Shopping Cart</h1></div>
+        <a class="btn soft sm" href="#shop">+ Add More Items</a>
+      </div>
+
+      ${!state.cart.length ? `
+        <div class="panel" style="text-align:center;padding:48px 20px">
+          <h2 class="h3" style="margin-bottom:10px">Your cart is currently empty</h2>
+          <p class="mute" style="margin-bottom:22px">Pick your favourite pickles, podis, sweets, or build a gift box.</p>
+          <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+            <a class="btn" href="#shop">Browse Menu</a>
+            <a class="btn ghost" href="#gift-box">Build a Gift Box</a>
+          </div>
+        </div>` : `
+      <div class="split-2">
+        <div class="panel">
+          ${state.cart.map((item, idx) => {
+            const p = getProduct(item.id);
+            const title = item.title || (p ? p.name : 'Item');
+            const art = item.art || (p ? p.art : 'gift');
+            const accent = p ? p.accent : '#7A1F2B';
+            return `
+            <div class="cart-line">
+              <div class="cart-thumb">${photoTag(item.img || (p ? p.img : PHOTOS.giftFestive), title, art, accent)}</div>
+              <div style="flex:1;min-width:0">
+                <strong style="font-size:17px;display:block">${p && !item.title ? `<a href="#p/${esc(p.id)}">${esc(title)}</a>` : esc(title)}</strong>
+                <div class="mute" style="font-size:13.5px">${esc(item.size)}${item.meta ? ' &middot; ' + esc(item.meta) : ''}</div>
+                <button data-a="crem" data-i="${idx}" style="border:0;background:none;padding:4px 0;font-size:13px;font-weight:600;color:var(--pri);margin-top:4px">Remove</button>
+              </div>
+              <div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px">
+                <strong style="font-size:17px">${rs(item.price * item.qty)}</strong>
+                <div class="stepper">
+                  <button data-a="cqty" data-i="${idx}" data-d="-1" aria-label="Decrease">&minus;</button>
+                  <span>${item.qty}</span>
+                  <button data-a="cqty" data-i="${idx}" data-d="1" aria-label="Increase">+</button>
+                </div>
+              </div>
+            </div>`;
+          }).join('')}
+        </div>
+
+        <aside class="summary-box">
+          <h2 class="h3">Bill Summary</h2>
+          <form id="couponForm" style="display:flex;gap:8px">
+            <input class="field" name="code" value="${esc(state.coupon)}" placeholder="Enter coupon (AMMA10)">
+            <button class="btn sm" type="submit">Apply</button>
+          </form>
+          <div class="note-box">${t.couponMsg ? esc(t.couponMsg) : 'Demo Coupons: <strong>AMMA10</strong> (10% off ₹499+) or <strong>SWEET50</strong> (₹50 off ₹399+).'}</div>
+          <dl class="tot-list">
+            <div><dt>Items Total</dt><dd>${rs(t.subtotal)}</dd></div>
+            ${t.discount ? `<div><dt>Coupon Savings</dt><dd style="color:var(--green)">&minus; ${rs(t.discount)}</dd></div>` : ''}
+            <div><dt>Home Delivery</dt><dd>${t.shipping ? rs(t.shipping) : '<span style="color:var(--green)">FREE</span>'}</dd></div>
+            <div class="grand"><dt>Total Payable</dt><dd>${rs(t.total)}</dd></div>
+          </dl>
+          <a class="btn full" href="#checkout">Proceed to Delivery Address &rarr;</a>
+          <button class="btn green full sm" data-a="wa">Or Send Order on WhatsApp</button>
+        </aside>
+      </div>`}
+    </div>
+  </section>`;
+}
+
+function viewCheckout(){
+  if(!state.cart.length){ location.hash = '#cart'; return ''; }
+  const c = state.checkout;
+  const t = cartTotals();
+  return `
+  <section class="sec-sm">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="eyebrow">Step 2 of 2</span><h1 class="h2" style="margin-top:6px">Delivery Address &amp; Payment</h1></div>
+        <a class="btn soft sm" href="#cart">&larr; Edit Cart</a>
+      </div>
+
+      <div class="split-2">
+        <form class="panel" id="checkoutForm" novalidate style="display:flex;flex-direction:column;gap:22px">
+          ${c.err ? `<div class="err-box">${esc(c.err)}</div>` : ''}
+          <div>
+            <h2 class="h3" style="margin-bottom:14px">1. Where should we deliver?</h2>
+            <div style="display:grid;gap:14px">
+              <label class="fld">Full Name <input class="field" name="name" required value="${esc(c.name)}" placeholder="e.g., Padma Devi"></label>
+              <div style="display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">
+                <label class="fld">Mobile Number <input class="field" name="phone" required value="${esc(c.phone)}" placeholder="10-digit mobile"></label>
+                <label class="fld">Email (Optional) <input class="field" type="email" name="email" value="${esc(c.email)}"></label>
+              </div>
+              <label class="fld">House No., Street, Landmark / Village <input class="field" name="address" required value="${esc(c.address)}" placeholder="House No., Street, Landmark"></label>
+              <div style="display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">
+                <label class="fld">Town / City <input class="field" name="city" required value="${esc(c.city)}"></label>
+                <label class="fld">6-Digit PIN Code <input class="field" name="pin" required maxlength="6" value="${esc(c.pin)}" placeholder="e.g., 522201"></label>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <h2 class="h3" style="margin-bottom:14px">2. How would you like to pay?</h2>
+            <div style="display:grid;gap:10px">
+              ${[
+                {id:'Cash on Delivery', sub:'Pay cash or UPI when the parcel reaches your home'},
+                {id:'UPI', sub:'Google Pay, PhonePe, Paytm or BHIM'},
+                {id:'Card', sub:'Debit Card, Credit Card or RuPay'}
+              ].map(pm => `
+                <label class="pay-opt ${c.pay===pm.id?'on':''}">
+                  <input type="radio" name="pay" value="${pm.id}" ${c.pay===pm.id?'checked':''}>
+                  <div><strong style="display:block">${pm.id}</strong><span class="mute" style="font-size:13px">${pm.sub}</span></div>
+                </label>`).join('')}
+            </div>
+          </div>
+
+          <div class="note-box">Demo mode: clicking "Confirm Order" saves a sample order in your Track Order page without charging real money.</div>
+          <button class="btn full" type="submit">Confirm Order &middot; ${rs(t.total)}</button>
+        </form>
+
+        <aside class="summary-box">
+          <h2 class="h3">Your Order (${state.cart.reduce((a,b)=>a+b.qty,0)} items)</h2>
+          <ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;font-size:14px">
+            ${state.cart.map(i => {
+              const p = getProduct(i.id);
+              return `<li style="display:flex;justify-content:space-between;gap:10px"><span>${esc(i.title||(p?p.name:'Item'))} (${esc(i.size)}) &times; ${i.qty}</span><strong>${rs(i.price*i.qty)}</strong></li>`;
+            }).join('')}
+          </ul>
+          <dl class="tot-list">
+            <div><dt>Items Total</dt><dd>${rs(t.subtotal)}</dd></div>
+            ${t.discount ? `<div><dt>Discount</dt><dd style="color:var(--green)">&minus; ${rs(t.discount)}</dd></div>` : ''}
+            <div><dt>Delivery</dt><dd>${t.shipping ? rs(t.shipping) : '<span style="color:var(--green)">FREE</span>'}</dd></div>
+            <div class="grand"><dt>Total Payable</dt><dd>${rs(t.total)}</dd></div>
+          </dl>
+        </aside>
+      </div>
+    </div>
+  </section>`;
+}
+
+function viewAccount(){
+  const tab = state.accountTab || 'orders';
+  const tabs = [
+    {id:'orders', label:'Orders & Tracking'},
+    {id:'wishlist', label:`Saved Items (${state.wishlist.length})`},
+    {id:'addresses', label:'Saved Addresses'},
+    {id:'profile', label:'My Profile'}
+  ];
+
+  let content = '';
+  if(tab === 'orders'){
+    const steps = ['Order Placed', 'Freshly Packed', 'Out for Delivery', 'Delivered'];
+    content = state.orders.map((o, idx) => `
+      <div class="panel" style="margin-bottom:18px">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:12px">
+          <div>
+            <span class="pill green">Order #${esc(o.id)}</span>
+            <h3 class="h3" style="margin-top:8px">${rs(o.total)} &middot; ${esc(o.payment)}</h3>
+            <p class="mute" style="font-size:13.5px;margin-top:4px">${esc(o.date)} &middot; ${esc(o.address)}</p>
+          </div>
+          <button class="btn soft sm" data-a="advance-order" data-i="${idx}">Update Demo Status</button>
+        </div>
+        <ol class="trackr">
+          ${steps.map((st, si) => `<li class="${si<=o.statusIndex?'done':''}">${st}</li>`).join('')}
+        </ol>
+        <div style="border-top:1px solid var(--line);padding-top:12px;font-size:14px;display:grid;gap:6px">
+          ${o.items.map(it => `<div style="display:flex;justify-content:space-between;gap:10px"><span>${esc(it.name)} &times; ${it.qty}</span><strong>${rs(it.price * it.qty)}</strong></div>`).join('')}
+        </div>
+      </div>`).join('');
+  } else if(tab === 'wishlist'){
+    const saved = state.wishlist.map(getProduct).filter(Boolean);
+    content = saved.length ? `<div class="grid-3 cards-2">${saved.map(productCard).join('')}</div>` : `
+      <div class="panel" style="text-align:center;padding:36px">
+        <p class="mute" style="margin-bottom:14px">You haven't saved any items yet.</p>
+        <a class="btn sm" href="#shop">Browse Menu</a>
+      </div>`;
+  } else if(tab === 'addresses'){
+    content = `
+      <div style="display:grid;gap:14px;margin-bottom:20px">
+        ${state.addresses.map(a => `
+          <div class="panel" style="padding:18px">
+            <span class="pill pri">${esc(a.label)}${a.def?' &middot; Default':''}</span>
+            <p style="margin-top:8px;font-weight:500">${esc(a.line)}, ${esc(a.city)} &ndash; ${esc(a.pin)}</p>
+          </div>`).join('')}
+      </div>
+      <form id="addrForm" class="panel" style="display:grid;gap:12px;max-width:520px">
+        <h3 class="h3">Add New Delivery Address</h3>
+        <label class="fld">Label <input class="field" name="label" placeholder="Home / Parents House" required></label>
+        <label class="fld">House No., Street, Landmark <input class="field" name="line" required></label>
+        <div style="display:grid;gap:12px;grid-template-columns:1fr 1fr">
+          <label class="fld">Town / City <input class="field" name="city" required></label>
+          <label class="fld">PIN Code <input class="field" name="pin" maxlength="6" required></label>
+        </div>
+        <button class="btn sm" type="submit">Save Address</button>
+      </form>`;
+  } else {
+    content = `
+      <form id="profileForm" class="panel" style="display:grid;gap:14px;max-width:520px">
+        <h3 class="h3">Your Details</h3>
+        <label class="fld">Full Name <input class="field" name="name" value="${esc(state.profile.name)}" required></label>
+        <label class="fld">Mobile Number <input class="field" name="phone" value="${esc(state.profile.phone)}" required></label>
+        <label class="fld">Email <input class="field" name="email" type="email" value="${esc(state.profile.email)}"></label>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn sm" type="submit">Save Changes</button>
+          <button class="btn soft sm" type="button" data-a="reset-demo">Reset Demo</button>
+        </div>
+      </form>`;
+  }
+
+  return `
+  <section class="sec-sm">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="eyebrow">Your Account</span><h1 class="h2" style="margin-top:6px">Namaste, ${esc(state.profile.name)}</h1></div>
+      </div>
+      <div class="acc-grid">
+        <nav class="tab-list" aria-label="Account sections">
+          ${tabs.map(t => `<button class="tab-btn ${tab===t.id?'on':''}" data-a="tab" data-v="${t.id}">${esc(t.label)}</button>`).join('')}
+        </nav>
+        <div>${content}</div>
+      </div>
+    </div>
+  </section>`;
+}
+
+/* ---------- Router & Events ---------- */
+function parseHash(){
+  const raw = (location.hash || '#home').slice(1);
+  if(raw.startsWith('p/')) return {route:'product', id:raw.slice(2)};
+  if(['home','shop','gift-box','help','cart','checkout','account'].includes(raw)) return {route:raw};
+  return {route:'home'};
+}
+
+function render(){
+  const {route, id} = parseHash();
+  renderChrome(route);
+  const app = $('#app');
+  if(route === 'home') app.innerHTML = viewHome();
+  else if(route === 'shop') app.innerHTML = viewShop();
+  else if(route === 'product') app.innerHTML = viewProduct(id);
+  else if(route === 'gift-box') app.innerHTML = viewGiftBox();
+  else if(route === 'help') app.innerHTML = viewHelp();
+  else if(route === 'cart') app.innerHTML = viewCart();
+  else if(route === 'checkout') app.innerHTML = viewCheckout();
+  else if(route === 'account') app.innerHTML = viewAccount();
+}
+
+window.addEventListener('hashchange', () => { render(); window.scrollTo(0, 0); });
+
+$('#hsearch').addEventListener('submit', e => {
+  e.preventDefault();
+  state.shop.q = e.target.q.value.trim();
+  state.shop.cat = 'All';
+  saveState();
+  if(location.hash !== '#shop') location.hash = '#shop';
+  else render();
+});
+
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-a]');
+  if(!el) return;
+  const a = el.dataset.a;
+
+  if(a === 'go'){ location.hash = el.dataset.v; }
+  else if(a === 'cat'){
+    state.shop.cat = el.dataset.v;
+    state.shop.spice = 'All';
+    saveState();
+    if(location.hash !== '#shop') location.hash = '#shop';
+    else render();
+  }
+  else if(a === 'tab'){
+    state.accountTab = el.dataset.v;
+    saveState();
+    if(location.hash !== '#account') location.hash = '#account';
+    else render();
+  }
+  else if(a === 'info'){ toast(el.dataset.v); }
+  else if(a === 'wa'){
+    const items = state.cart.map(i => `${i.title || getProduct(i.id)?.name} (${i.size}) x${i.qty}`).join(', ');
+    toast(items ? `WhatsApp Order Ready: ${items}` : 'WhatsApp Ordering (+91 98765 43210) — demo button ready for your business number');
+  }
+  else if(a === 'wish'){ toggleWish(el.dataset.id); render(); }
+  else if(a === 'card-size'){ state.selectedSize[el.dataset.id] = Number(el.dataset.i); saveState(); render(); }
+  else if(a === 'card-qty'){
+    const p = getProduct(el.dataset.id);
+    if(!p) return;
+    const sz = p.sizes[state.selectedSize[p.id] || 0] || p.sizes[0];
+    changeItemQty(p.id, sz.label, sz.price, Number(el.dataset.d));
+    render();
+  }
+  else if(a === 'fcat'){ state.shop.cat = el.dataset.v; saveState(); render(); }
+  else if(a === 'fspice'){ state.shop.spice = el.dataset.v; saveState(); render(); }
+  else if(a === 'freset'){
+    state.shop = defaultState().shop;
+    const inp = $('#hsearch input'); if(inp) inp.value = '';
+    saveState(); render();
+  }
+  else if(a === 'clearq'){
+    state.shop.q = '';
+    const inp = $('#hsearch input'); if(inp) inp.value = '';
+    saveState(); render();
+  }
+  else if(a === 'pdp-tab'){ pdpState.tabIdx = Number(el.dataset.i); render(); }
+  else if(a === 'pdp-size'){ pdpState.sizeIdx = Number(el.dataset.i); render(); }
+  else if(a === 'pdp-qty'){ pdpState.qty = Math.max(1, Math.min(20, pdpState.qty + Number(el.dataset.d))); render(); }
+  else if(a === 'pdp-add'){
+    const p = getProduct(pdpState.id);
+    if(!p) return;
+    const sz = p.sizes[pdpState.sizeIdx] || p.sizes[0];
+    changeItemQty(p.id, sz.label, sz.price, pdpState.qty);
+    render();
+  }
+  else if(a === 'gb-size'){
+    const sz = Number(el.dataset.v);
+    state.giftBox.size = sz;
+    if(state.giftBox.items.length > sz) state.giftBox.items = state.giftBox.items.slice(0, sz);
+    saveState(); render();
+  }
+  else if(a === 'gb-add'){
+    if(state.giftBox.items.length < state.giftBox.size){
+      state.giftBox.items.push(el.dataset.id); saveState(); render();
+    }
+  }
+  else if(a === 'gb-rem'){
+    const idx = state.giftBox.items.lastIndexOf(el.dataset.id);
+    if(idx > -1){ state.giftBox.items.splice(idx, 1); saveState(); render(); }
+  }
+  else if(a === 'gb-del'){ state.giftBox.items.splice(Number(el.dataset.i), 1); saveState(); render(); }
+  else if(a === 'gb-cart'){
+    const gb = state.giftBox;
+    const prods = gb.items.map(getProduct).filter(Boolean);
+    if(prods.length !== gb.size) return;
+    const raw = prods.reduce((s,p) => s + p.sizes[0].price, 0);
+    const pct = gb.size === 3 ? 10 : (gb.size === 4 ? 12 : 15);
+    const price = raw - Math.round(raw * pct / 100);
+    state.cart.push({
+      key:'gift|' + Date.now(),
+      id:'box-trio',
+      art:'gift',
+      img:PHOTOS.giftFestive,
+      title:`Custom ${gb.size}-Item Gift Box`,
+      size:gb.wrap,
+      meta:prods.map(p => p.name).join(', ') + (gb.note ? ` · Note: "${gb.note}"` : ''),
+      price,
+      qty:1
+    });
+    saveState(); updateBadges();
+    toast(`Added Custom ${gb.size}-Item Gift Box to cart`);
+    location.hash = '#cart';
+  }
+  else if(a === 'cqty'){
+    const idx = Number(el.dataset.i);
+    const it = state.cart[idx];
+    if(!it) return;
+    it.qty += Number(el.dataset.d);
+    if(it.qty <= 0) state.cart.splice(idx, 1);
+    saveState(); render();
+  }
+  else if(a === 'crem'){ state.cart.splice(Number(el.dataset.i), 1); saveState(); render(); }
+  else if(a === 'advance-order'){
+    const o = state.orders[Number(el.dataset.i)];
+    if(o){ o.statusIndex = (o.statusIndex + 1) % 4; saveState(); render(); }
+  }
+  else if(a === 'reset-demo'){ state = defaultState(); saveState(); render(); toast('Demo reset'); }
+});
+
+document.addEventListener('change', e => {
+  const t = e.target;
+  if(t.dataset.a === 'fgarlic'){ state.shop.noGarlic = t.checked; saveState(); render(); }
+  else if(t.id === 'sortSel'){ state.shop.sort = t.value; saveState(); render(); }
+  else if(t.id === 'gbWrap'){ state.giftBox.wrap = t.value; saveState(); }
+  else if(t.name === 'pay' && t.closest('#checkoutForm')){
+    state.checkout.pay = t.value;
+    t.closest('form').querySelectorAll('.pay-opt').forEach(l => l.classList.toggle('on', l.contains(t)));
+    saveState();
+  }
+});
+
+document.addEventListener('input', e => {
+  if(e.target.id === 'gbNote'){ state.giftBox.note = e.target.value; saveState(); }
+});
+
+document.addEventListener('submit', e => {
+  if(e.target.id === 'couponForm'){
+    e.preventDefault();
+    state.coupon = e.target.code.value.trim().toUpperCase();
+    saveState(); render();
+    if(state.coupon && !COUPONS[state.coupon]) toast('Try AMMA10 or SWEET50');
+  } else if(e.target.id === 'checkoutForm'){
+    e.preventDefault();
+    const f = e.target;
+    const vals = {
+      name:f.name.value.trim(), phone:f.phone.value.trim(), email:f.email.value.trim(),
+      address:f.address.value.trim(), city:f.city.value.trim(), pin:f.pin.value.trim(),
+      pay:state.checkout.pay
+    };
+    if(!vals.name || !vals.phone || !vals.address || !vals.city || !/^\d{6}$/.test(vals.pin)){
+      state.checkout = Object.assign(state.checkout, vals, {err:'Please enter your name, mobile number, address, town/city, and a 6-digit PIN code.'});
+      render();
+      return;
+    }
+    const tot = cartTotals();
+    const order = {
+      id:'AJ-' + Math.floor(1100 + Math.random() * 8800),
+      date:'17 Dec 2026',
+      statusIndex:0,
+      payment:vals.pay,
+      address:`${vals.address}, ${vals.city} - ${vals.pin}`,
+      items:state.cart.map(i => ({name:`${i.title || getProduct(i.id)?.name} (${i.size})`, qty:i.qty, price:i.price})),
+      total:tot.total
+    };
+    state.orders.unshift(order);
+    state.cart = [];
+    state.coupon = '';
+    state.checkout = Object.assign(vals, {err:''});
+    state.accountTab = 'orders';
+    saveState();
+    toast(`Order #${order.id} placed!`);
+    location.hash = '#account';
+  } else if(e.target.id === 'addrForm'){
+    e.preventDefault();
+    const f = e.target;
+    state.addresses.push({id:'a'+Date.now(), label:f.label.value.trim(), line:f.line.value.trim(), city:f.city.value.trim(), pin:f.pin.value.trim(), def:false});
+    saveState(); render(); toast('Address saved');
+  } else if(e.target.id === 'profileForm'){
+    e.preventDefault();
+    const f = e.target;
+    state.profile = {name:f.name.value.trim(), phone:f.phone.value.trim(), email:f.email.value.trim()};
+    saveState(); render(); toast('Profile saved');
+  }
+});
+
+render();
+</script>
+</body>
+</html>
