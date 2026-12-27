@@ -30,6 +30,7 @@
   --line:#E6DDD5;
   --star:#D69428;
   --spice:#7C2E22;
+  --hero-bg:#3B161B;
   --shadow:0 2px 10px rgba(30,23,21,.05);
   --shadow-lg:0 10px 28px rgba(30,23,21,.12);
   --font:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;
@@ -47,6 +48,42 @@ h1,h2,h3,h4,p{margin:0}
 h1,h2,h3{letter-spacing:-.025em}
 
 .wrap{max-width:1200px;margin:0 auto;padding-inline:clamp(16px,3.5vw,32px)}
+
+/* Top Colour Theme Bar */
+.theme-bar{background:#2B1819;color:#fff;border-bottom:1px solid rgba(255,255,255,.08)}
+.theme-bar[hidden]{display:none}
+.theme-bar-in{
+  display:flex;align-items:center;gap:8px 14px;min-height:48px;padding-block:6px;
+  overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+}
+.theme-bar-in::-webkit-scrollbar{display:none}
+.theme-bar-lbl{font-size:13.5px;font-weight:700;white-space:nowrap;margin-right:4px;flex-shrink:0}
+.theme-pill{
+  display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 10px 0 6px;
+  border-radius:10px;border:0;background:transparent;color:#fff;font-size:13px;font-weight:600;
+  white-space:nowrap;flex-shrink:0;transition:background .15s,color .15s;
+}
+.theme-pill:hover{background:rgba(255,255,255,.1)}
+.theme-pill.on{background:#fff;color:#1E1715;font-weight:700;padding:0 14px 0 8px}
+.theme-swatch{
+  width:22px;height:22px;border-radius:50%;flex-shrink:0;
+  border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.12);
+}
+.theme-pill.on .theme-swatch{border-color:#E6DDD5}
+
+/* Settings Modal (Desktop centered / Mobile bottom sheet) */
+.theme-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.theme-card{
+  display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:11px;
+  border:1.5px solid var(--line);background:#fff;font-size:13.5px;font-weight:700;color:var(--ink);text-align:left;
+}
+.theme-card:hover{border-color:var(--pri)}
+.theme-card.on{border-color:var(--pri);background:var(--pri-tint);color:var(--pri)}
+@media (min-width:761px){
+  dialog.sheet-dialog.settings-dialog{
+    margin:auto;max-width:480px;border-radius:18px;padding-bottom:18px;
+  }
+}
 
 /* Header */
 header{position:sticky;top:0;z-index:40;background:var(--surface);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
@@ -99,7 +136,7 @@ header{position:sticky;top:0;z-index:40;background:var(--surface);border-bottom:
 .btn-hero-out{display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 22px;border-radius:8px;background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.55);font-size:14px;font-weight:700}
 .btn-hero-out:hover{border-color:#fff;background:rgba(255,255,255,.08)}
 
-.hero-right{position:relative;overflow:hidden;min-height:460px;background:#3B161B}
+.hero-right{position:relative;overflow:hidden;min-height:460px;background:var(--hero-bg)}
 .hero-right img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .hero-arrows{position:absolute;top:16px;right:16px;display:flex;gap:8px;z-index:3}
 .h-arr{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.94);border:0;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;color:var(--ink);box-shadow:var(--shadow)}
@@ -259,7 +296,7 @@ details p{padding-bottom:14px;font-size:13.5px;color:var(--mute);line-height:1.5
 .offer-card img{width:100%;height:150px;border-radius:10px;object-fit:cover;display:block}
 .code-box{
   display:flex;align-items:center;justify-content:space-between;gap:10px;
-  border:1.5px dashed #B99297;border-radius:10px;padding:6px 6px 6px 12px;margin-top:12px;
+  border:1.5px dashed var(--pri);border-radius:10px;padding:6px 6px 6px 12px;margin-top:12px;
 }
 .code-box strong{font-size:13px;letter-spacing:.03em}
 
@@ -395,7 +432,7 @@ dialog.sheet-dialog::backdrop{background:rgba(30,23,21,.5);overflow:hidden;overs
   .brand-name{font-size:17px}
   .hdr-right{display:contents}
   .hdr-orders{display:none!important}
-  .hdr-saved{order:2;padding:0 6px;height:38px}
+  .hdr-saved,.hdr-settings{order:2;padding:0 6px;height:38px}
   .hdr-link .lbl,.cart-btn .lbl{display:none}
   .cart-btn{order:3;height:38px;min-width:42px;padding:0 11px;border-radius:10px;gap:6px}
   .hdr-break{display:block;order:4;flex:0 0 100%;height:0}
@@ -585,6 +622,7 @@ dialog.sheet-dialog::backdrop{background:rgba(30,23,21,.5);overflow:hidden;overs
 </style>
 </head>
 <body>
+<div class="theme-bar" id="themeBar" role="region" aria-label="Colour theme"></div>
 <header>
   <div class="wrap hdr-row1">
     <a class="brand" href="#home">
@@ -618,6 +656,10 @@ dialog.sheet-dialog::backdrop{background:rgba(30,23,21,.5);overflow:hidden;overs
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10Z"/></svg>
         <span class="lbl">Saved</span>
         <span class="badge" id="wcount" hidden>0</span>
+      </button>
+      <button class="hdr-link hdr-settings" data-a="open-settings" aria-label="Settings">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.78 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.73 0-1.25.4-1.51 1Z"/></svg>
+        <span class="lbl">Settings</span>
       </button>
       <button class="cart-btn" data-a="open-cart" aria-label="Cart">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
@@ -663,6 +705,7 @@ dialog.sheet-dialog::backdrop{background:rgba(30,23,21,.5);overflow:hidden;overs
         <li><a href="#help">How to order</a></li>
         <li><a href="#orders">Track your order</a></li>
         <li><a href="#saved">Saved items</a></li>
+        <li><button data-a="open-settings">Settings &amp; themes</button></li>
       </ul>
     </div>
   </div>
@@ -679,7 +722,8 @@ dialog.sheet-dialog::backdrop{background:rgba(30,23,21,.5);overflow:hidden;overs
       <a href="#reviews">Reviews</a>
       <a href="#about">About us</a>
       <a href="#help">Help</a>
-      <a href="#orders" style="flex-basis:100%;text-align:center">Track order</a>
+      <a href="#orders">Track order</a>
+      <button data-a="open-settings" style="background:none;border:0;color:inherit;font-weight:inherit;padding:0">Settings</button>
     </div>
     <div class="ftr-m-copy">
       &copy; 2026 MataShri Foods. Demo store: the catalogue, prices, exchange rates and delivery charges are samples, and no payment is taken.
@@ -696,6 +740,7 @@ dialog.sheet-dialog::backdrop{background:rgba(30,23,21,.5);overflow:hidden;overs
 
 <dialog class="sheet-dialog" id="sizeDialog" closedby="any" aria-labelledby="sizeDialogTitle"></dialog>
 <dialog class="sheet-dialog" id="filterDialog" closedby="any" aria-labelledby="filterDialogTitle"></dialog>
+<dialog class="sheet-dialog settings-dialog" id="settingsDialog" closedby="any" aria-labelledby="settingsDialogTitle"></dialog>
 
 <div id="toast" role="status" aria-live="polite"></div>
 
@@ -777,8 +822,19 @@ const COUPONS = {
   SWEET50: {type:'flat', value:50, min:399, label:'₹50 off'}
 };
 
+const THEMES = [
+  {id:'maroon', name:'Maroon', pri:'#6D232E', priDark:'#551922', priTint:'#F7EAEB', sand:'#EBD1A0', sandBtn:'#E7C88E', sandSoft:'#FAF0DC', heroBg:'#3B161B', spice:'#7C2E22'},
+  {id:'royal-navy', name:'Royal navy', pri:'#16386B', priDark:'#0F284E', priTint:'#EAF0F9', sand:'#EBD1A0', sandBtn:'#E7C88E', sandSoft:'#FAF0DC', heroBg:'#0D2240', spice:'#16386B'},
+  {id:'terracotta', name:'Terracotta', pri:'#9C4221', priDark:'#7B3217', priTint:'#FBF0EC', sand:'#F0CFA0', sandBtn:'#ECC790', sandSoft:'#FCF3E4', heroBg:'#5D2510', spice:'#9C4221'},
+  {id:'plum', name:'Plum', pri:'#5B2C66', priDark:'#451F4E', priTint:'#F5EEF7', sand:'#E9D1C0', sandBtn:'#E4C8B4', sandSoft:'#FAF2EC', heroBg:'#381840', spice:'#5B2C66'},
+  {id:'chocolate', name:'Chocolate', pri:'#543723', priDark:'#3D2718', priTint:'#F5F0EC', sand:'#EBD1A0', sandBtn:'#E7C88E', sandSoft:'#FAF0DC', heroBg:'#2E1D11', spice:'#543723'},
+  {id:'peacock-blue', name:'Peacock blue', pri:'#0E5B6B', priDark:'#094552', priTint:'#E9F4F6', sand:'#ECCE9E', sandBtn:'#E6C58F', sandSoft:'#FAF1E2', heroBg:'#073842', spice:'#0E5B6B'}
+];
+
 const STORAGE_KEY = 'matashri_foods_exact_v1';
 const defaultState = () => ({
+  theme:'maroon',
+  showThemeBar:true,
   country:'IN',
   shopCat:'All items',
   noGarlic:false,
@@ -1859,8 +1915,71 @@ function renderMobileChrome(route, id){
   $('#mobileStickyRoot').innerHTML = html;
 }
 
+function applyTheme(){
+  const t = THEMES.find(x => x.id === state.theme) || THEMES[0];
+  const r = document.documentElement.style;
+  r.setProperty('--pri', t.pri);
+  r.setProperty('--pri-dark', t.priDark);
+  r.setProperty('--pri-tint', t.priTint);
+  r.setProperty('--sand', t.sand);
+  r.setProperty('--sand-btn', t.sandBtn);
+  r.setProperty('--sand-soft', t.sandSoft);
+  r.setProperty('--hero-bg', t.heroBg);
+  r.setProperty('--spice', t.spice);
+  const metaTheme = $('meta[name="theme-color"]');
+  if(metaTheme) metaTheme.setAttribute('content', t.pri);
+
+  const bar = $('#themeBar');
+  bar.hidden = state.showThemeBar === false;
+  bar.innerHTML = `
+    <div class="wrap theme-bar-in">
+      <span class="theme-bar-lbl">Colour theme</span>
+      ${THEMES.map(th => `
+        <button type="button" class="theme-pill ${th.id===t.id?'on':''}" data-a="set-theme" data-v="${th.id}" aria-pressed="${th.id===t.id}">
+          <span class="theme-swatch" style="background:linear-gradient(90deg, ${th.pri} 50%, ${th.sand} 50%)"></span>
+          <span>${esc(th.name)}</span>
+        </button>`).join('')}
+    </div>`;
+}
+
+function renderSettingsDialog(){
+  const t = THEMES.find(x => x.id === state.theme) || THEMES[0];
+  const dlg = $('#settingsDialog');
+  dlg.innerHTML = `
+    <div class="sheet-hd">
+      <h2 id="settingsDialogTitle" style="font-size:18px;font-weight:800">Settings</h2>
+      <button type="button" class="sheet-close" data-a="close-sheet" data-target="settingsDialog" aria-label="Close">&times;</button>
+    </div>
+    <div class="sheet-body" style="gap:14px">
+      <div>
+        <strong style="font-size:13.5px;display:block;margin-bottom:8px">Colour theme</strong>
+        <div class="theme-grid">
+          ${THEMES.map(th => `
+            <button type="button" class="theme-card ${th.id===t.id?'on':''}" data-a="set-theme" data-v="${th.id}" aria-pressed="${th.id===t.id}">
+              <span class="theme-swatch" style="background:linear-gradient(90deg, ${th.pri} 50%, ${th.sand} 50%)"></span>
+              <span>${esc(th.name)}</span>
+            </button>`).join('')}
+        </div>
+      </div>
+      <label class="filter-opt-row">
+        <span>Show colour theme bar at top</span>
+        <input type="checkbox" id="setShowThemeBar" ${state.showThemeBar!==false?'checked':''}>
+      </label>
+      <label class="fld">Delivery country &amp; currency
+        <select class="field" id="setCountry">${COUNTRIES.map(c => `<option value="${c.id}" ${c.id===state.country?'selected':''}>${c.label}</option>`).join('')}</select>
+      </label>
+    </div>`;
+}
+
+function openSettingsSheet(){
+  renderSettingsDialog();
+  const dlg = $('#settingsDialog');
+  if(!dlg.open) dlg.showModal();
+}
+
 function render(){
   const {route, id} = parseHash();
+  applyTheme();
   updateHeader();
   const app = $('#app');
   if(route === 'home') app.innerHTML = viewHome();
@@ -1907,6 +2026,15 @@ document.addEventListener('click', e => {
   else if(a === 'home-cat'){ state.shopCat = el.dataset.v; saveState(); location.hash = '#shop'; }
   else if(a === 'open-cart'){ cartOpen = true; render(); }
   else if(a === 'close-cart'){ cartOpen = false; render(); }
+  else if(a === 'open-settings'){ openSettingsSheet(); }
+  else if(a === 'set-theme'){
+    state.theme = el.dataset.v;
+    saveState();
+    applyTheme();
+    if($('#settingsDialog').open) renderSettingsDialog();
+    const tObj = THEMES.find(x => x.id === state.theme);
+    if(tObj) toast(`Theme set to ${tObj.name}`);
+  }
   else if(a === 'open-filter'){ openFilterSheet(); }
   else if(a === 'close-sheet'){ document.getElementById(el.dataset.target)?.close(); }
   else if(a === 'apply-filter'){
@@ -2020,7 +2148,8 @@ document.addEventListener('change', e => {
   else if(t.id === 'shopSort'){ state.sort = t.value; saveState(); render(); }
   else if(t.id === 'revFilterSel'){ state.revFilter = t.value; saveState(); render(); }
   else if(t.id === 'gbWrap'){ state.giftBox.wrap = t.value; saveState(); }
-  else if(t.id === 'chkCountry'){ state.country = t.value; saveState(); render(); }
+  else if(t.id === 'chkCountry' || t.id === 'setCountry'){ state.country = t.value; saveState(); render(); if($('#settingsDialog').open) renderSettingsDialog(); }
+  else if(t.id === 'setShowThemeBar'){ state.showThemeBar = t.checked; saveState(); applyTheme(); }
   else if(t.name === 'pay' && t.closest('#checkoutForm')){
     state.checkout.pay = t.value;
     t.closest('form').querySelectorAll('.pay-opt').forEach(l => l.classList.toggle('on', l.contains(t)));
