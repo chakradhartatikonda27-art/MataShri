@@ -3,491 +3,429 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#7A1F2B">
+<meta name="theme-color" content="#6D232E">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="format-detection" content="telephone=no">
-<title>MataShri Foods — Homemade Pickles, Powders, Sweets &amp; Gift Boxes</title>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<title>MataShri Foods — Homemade Taste From Every Corner of India</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#FDFBF7;
+  --bg:#FFFFFF;
   --surface:#FFFFFF;
-  --soft:#F5EFE6;
-  --soft-2:#ECE2D3;
-  --pri:#7A1F2B;
-  --pri-hover:#621721;
-  --pri-tint:#F9EDEF;
-  --gold:#C68928;
-  --gold-tint:#FCF5E6;
-  --green:#1F6B43;
-  --green-tint:#E9F5EE;
-  --ink:#1E1815;
-  --mute:#5D544E;
-  --line:#E4DACB;
-  --shadow:0 2px 10px rgba(30,24,21,.05);
-  --shadow-lg:0 12px 30px rgba(30,24,21,.09);
-  --radius:14px;
-  --radius-sm:10px;
-  --serif:'Fraunces',Georgia,serif;
-  --sans:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;
+  --blush:#F7F1ED;
+  --soft:#F6EFEA;
+  --pri:#6D232E;
+  --pri-dark:#551922;
+  --pri-tint:#F7EAEB;
+  --sand:#EBD1A0;
+  --sand-btn:#E7C88E;
+  --tag-bg:#F4E5C7;
+  --tag-ink:#634310;
+  --green:#1B7A43;
+  --green-tint:#E9F6EE;
+  --ink:#1E1715;
+  --mute:#695E59;
+  --line:#E6DDD5;
+  --star:#D69428;
+  --spice:#7C2E22;
+  --shadow:0 2px 10px rgba(30,23,21,.05);
+  --shadow-lg:0 10px 28px rgba(30,23,21,.10);
+  --font:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;
 }
-*{box-sizing:border-box;-webkit-tap-highlight-color:rgba(122,31,43,.12)}
-html{scroll-behavior:smooth;scroll-padding-top:132px;overflow-x:clip;-webkit-text-size-adjust:100%}
-body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--bg);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
+*{box-sizing:border-box;-webkit-tap-highlight-color:rgba(109,35,46,.1)}
+html{scroll-behavior:smooth;scroll-padding-top:118px;overflow-x:clip;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--font);color:var(--ink);background:var(--bg);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit;text-decoration:none;touch-action:manipulation}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer;touch-action:manipulation;-webkit-appearance:none;appearance:none}
 input:not([type="checkbox"]):not([type="radio"]),select,textarea{-webkit-appearance:none;appearance:none}
-select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%235D544E' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:36px!important}
-:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-h1,h2,h3,h4{margin:0;font-family:var(--serif);font-weight:600;line-height:1.14;letter-spacing:-.01em}
-p{margin:0}
-.wrap{max-width:1240px;margin:0 auto;padding-inline:clamp(16px,4vw,40px)}
-.eyebrow{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--pri)}
-.h1{font-size:clamp(32px,4.4vw,54px)}
-.h2{font-size:clamp(26px,3.2vw,38px)}
-.h3{font-size:21px}
-.mute{color:var(--mute)}
-.sec{padding-block:clamp(40px,6vw,72px)}
-.sec-sm{padding-block:clamp(28px,4vw,48px)}
-.band{background:var(--soft);border-block:1px solid var(--line)}
+select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23695E59' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;padding-right:30px!important}
+:focus-visible{outline:2px solid var(--pri);outline-offset:2px}
+h1,h2,h3,h4,p{margin:0}
+h1,h2,h3{letter-spacing:-.025em}
 
-/* Top info bar (calm, readable, no fast marquee) */
-.topbar{background:var(--pri);color:#FFF9F2;font-size:13px;font-weight:500;padding:9px 16px;text-align:center}
-.topbar-in{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 18px}
-.topbar .dot{opacity:.55}
+.wrap{max-width:1200px;margin:0 auto;padding-inline:clamp(16px,3.5vw,32px)}
 
 /* Header */
-header{position:sticky;top:0;z-index:30;background:rgba(253,251,247,.97);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.hdr-main{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:12px}
-.brand{display:flex;align-items:center;gap:12px;flex-shrink:0}
-.brand-mark{width:42px;height:42px;border-radius:11px;background:var(--pri-tint);border:1px solid #E8CBD0;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.brand-text strong{display:block;font-family:var(--serif);font-size:23px;font-weight:700;line-height:1.05;color:var(--pri)}
-.brand-text span{display:block;font-size:11.5px;color:var(--mute);font-weight:500}
+header{position:sticky;top:0;z-index:40;background:var(--surface);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+.hdr-row1{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-block:11px}
+.brand{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.brand-mark{width:34px;height:34px;border-radius:9px;background:var(--pri);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.brand-name{font-size:18.5px;font-weight:800;letter-spacing:-.02em;color:var(--ink);white-space:nowrap}
 
-.search-wrap{flex:1;max-width:460px;position:relative}
-.search-box{display:flex;align-items:center;gap:10px;background:var(--surface);border:1.5px solid var(--line);border-radius:999px;padding:0 16px;min-height:46px;transition:border-color .15s}
-.search-box:focus-within{border-color:var(--pri)}
-.search-box input{border:0;background:none;outline:none;width:100%;font-size:14.5px}
-.search-box button{border:0;background:none;padding:4px;color:var(--mute);display:flex;align-items:center}
+.hdr-search{flex:1;max-width:340px;display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:9px;padding:0 12px;height:38px;background:var(--surface)}
+.hdr-search:focus-within{border-color:var(--pri)}
+.hdr-search input{border:0;background:none;outline:none;width:100%;font-size:14px}
 
-.hdr-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
-.icon-btn{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 13px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-size:13.5px;font-weight:600;color:var(--ink);transition:all .15s}
-.icon-btn:hover{border-color:var(--pri);color:var(--pri)}
-.cart-pill{background:var(--pri);border-color:var(--pri);color:#FFF9F2}
-.cart-pill:hover{background:var(--pri-hover);color:#FFF9F2}
-.cnt{min-width:21px;height:21px;border-radius:999px;background:var(--gold);color:#1E1815;font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;padding:0 6px}
-.cart-pill .cnt{background:#FFF9F2;color:var(--pri)}
+.hdr-right{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.deliver-pill{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:9px;padding:0 8px 0 10px;height:38px;font-size:13px;background:var(--surface)}
+.deliver-pill span{color:var(--mute);white-space:nowrap}
+.deliver-pill select{border:0;background-color:transparent;font-weight:700;font-size:13px;cursor:pointer;outline:none;padding:4px 26px 4px 2px}
+.hdr-link{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 10px;border-radius:9px;border:0;background:none;font-size:13.5px;font-weight:600;color:var(--ink);position:relative}
+.hdr-link:hover{background:var(--soft)}
+.cart-btn{display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 15px;border-radius:9px;background:var(--pri);color:#fff;border:0;font-size:13.5px;font-weight:700}
+.cart-btn:hover{background:var(--pri-dark)}
+.badge{min-width:18px;height:18px;border-radius:999px;background:var(--sand);color:var(--ink);font-size:11px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;padding:0 5px}
+.hdr-link .badge{background:var(--pri);color:#fff}
 
-.cat-nav{border-top:1px solid #EFE7DA;background:var(--surface)}
-.cat-nav-in{display:flex;align-items:center;gap:6px;overflow-x:auto;padding-block:8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-.cat-nav-in::-webkit-scrollbar{display:none}
-.nav-pill{min-height:38px;padding:0 15px;border-radius:999px;font-size:13.5px;font-weight:600;white-space:nowrap;display:inline-flex;align-items:center;gap:6px;border:1px solid transparent;color:var(--mute);background:none}
-.nav-pill:hover{background:var(--soft);color:var(--ink)}
-.nav-pill.on{background:var(--pri-tint);color:var(--pri);border-color:#E8CBD0}
+.hdr-row2{border-top:1px solid #F2ECE6;background:var(--surface)}
+.nav-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;height:44px}
+.nav-links{display:flex;align-items:center;gap:4px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.nav-links::-webkit-scrollbar{display:none}
+.nav-btn{border:0;background:none;padding:6px 11px;border-radius:7px;font-size:13px;font-weight:600;color:var(--mute);white-space:nowrap}
+.nav-btn:hover{color:var(--ink);background:var(--soft)}
+.nav-btn.on{color:var(--pri);font-weight:700}
 
-/* Buttons & Badges */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:10px;background:var(--pri);color:#FFF9F2;border:1.5px solid var(--pri);font-size:14.5px;font-weight:600;transition:all .15s;text-align:center}
-.btn:hover{background:var(--pri-hover);border-color:var(--pri-hover)}
-.btn.ghost{background:var(--surface);color:var(--pri);border-color:var(--pri)}
-.btn.ghost:hover{background:var(--pri-tint)}
-.btn.soft{background:var(--soft);color:var(--ink);border-color:var(--line)}
-.btn.soft:hover{background:var(--soft-2)}
-.btn.green{background:var(--green);border-color:var(--green);color:#fff}
-.btn.green:hover{opacity:.92}
-.btn.sm{min-height:40px;padding:0 15px;font-size:13.5px;border-radius:8px}
-.btn.full{width:100%}
-.btn[disabled]{opacity:.45;cursor:not-allowed}
+/* Hero Split Banner */
+.hero{display:grid;grid-template-columns:1fr 1fr;min-height:460px;background:var(--pri)}
+.hero-left{
+  display:flex;flex-direction:column;justify-content:center;align-items:flex-start;
+  padding:clamp(36px,5vw,64px) clamp(20px,5vw,64px) clamp(36px,5vw,64px) max(24px, calc((100vw - 1200px)/2 + 32px));
+  color:#fff;
+}
+.hero-left h1{font-size:clamp(34px,4.1vw,54px);font-weight:800;line-height:1.06;color:#fff;max-width:13ch;margin-bottom:16px}
+.hero-left p{font-size:15.5px;color:rgba(255,255,255,.88);max-width:44ch;line-height:1.55;margin-bottom:26px}
+.hero-btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn-sand{display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 22px;border-radius:8px;background:var(--sand-btn);color:var(--ink);border:0;font-size:14px;font-weight:700}
+.btn-sand:hover{filter:brightness(.96)}
+.btn-hero-out{display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 22px;border-radius:8px;background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.55);font-size:14px;font-weight:700}
+.btn-hero-out:hover{border-color:#fff;background:rgba(255,255,255,.08)}
 
-.veg{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border:1.5px solid var(--green);border-radius:3px;flex-shrink:0;background:#fff}
-.veg::after{content:'';width:8px;height:8px;border-radius:50%;background:var(--green)}
-.pill{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;font-size:12px;font-weight:600;background:var(--soft);color:var(--ink);border:1px solid var(--line)}
-.pill.gold{background:var(--gold-tint);color:#754C0B;border-color:#EAD4A6}
-.pill.green{background:var(--green-tint);color:var(--green);border-color:#BEE0CB}
-.pill.pri{background:var(--pri-tint);color:var(--pri);border-color:#E8CBD0}
+.hero-right{position:relative;overflow:hidden;min-height:360px;background:#3B161B}
+.hero-slide-img{width:100%;height:100%;object-fit:cover;display:block}
+.hero-arrows{position:absolute;top:16px;right:16px;display:flex;gap:8px;z-index:3}
+.h-arr{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.94);border:0;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;color:var(--ink);box-shadow:var(--shadow)}
+.hero-float{
+  position:absolute;left:22px;bottom:22px;z-index:3;
+  background:#fff;border-radius:14px;padding:18px 20px;max-width:340px;width:calc(100% - 110px);
+  box-shadow:var(--shadow-lg);
+}
+.hero-float h2{font-size:20px;font-weight:800;color:var(--ink);margin-bottom:4px}
+.hero-float p{font-size:13px;color:var(--mute);margin-bottom:14px}
+.hero-dots{position:absolute;right:20px;bottom:24px;z-index:3;display:flex;align-items:center;gap:6px;background:rgba(30,23,21,.45);padding:6px 10px;border-radius:999px}
+.hdot{width:6px;height:6px;border-radius:999px;background:rgba(255,255,255,.5);border:0;padding:0;transition:all .2s}
+.hdot.on{width:18px;background:#fff}
 
-/* Hero */
-.hero{background:linear-gradient(135deg,#FFFDF9 0%,#F7EFE2 100%);border-bottom:1px solid var(--line);padding-block:clamp(32px,5vw,58px)}
-.hero-grid{display:grid;gap:clamp(24px,4vw,48px);grid-template-columns:1.15fr .85fr;align-items:center}
-.trust-row{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 26px}
-.fit-img{width:100%;height:100%;object-fit:cover;display:block}
-.hero-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow-lg)}
-.hero-collage{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.hero-tile{position:relative;border-radius:12px;overflow:hidden;aspect-ratio:4/3;background:var(--soft);border:1px solid var(--line)}
-.hero-tile img{width:100%;height:100%;object-fit:cover;display:block}
-.hero-tile span{position:absolute;left:8px;bottom:8px;background:rgba(30,24,21,.78);color:#FFF9F2;font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:999px;backdrop-filter:blur(4px)}
+/* Trust Strip Bar */
+.trust-strip{background:var(--sand);color:var(--ink);font-size:13.5px;font-weight:600}
+.trust-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px;padding-block:12px}
+.trust-item{display:inline-flex;align-items:center;gap:7px}
 
-/* Grids & Cards */
-.sec-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:28px}
-.grid-4{display:grid;gap:20px;grid-template-columns:repeat(4,minmax(0,1fr))}
-.grid-3{display:grid;gap:22px;grid-template-columns:repeat(3,minmax(0,1fr))}
-.grid-2{display:grid;gap:22px;grid-template-columns:repeat(2,minmax(0,1fr))}
+/* Shop Section */
+.sec{padding-block:52px}
+.sec-h{font-size:30px;font-weight:800;color:var(--ink);margin-bottom:20px}
+.cat-pills{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px}
+.cat-pill{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:6px 16px 6px 6px;border-radius:12px;
+  border:1px solid var(--line);background:var(--surface);text-align:left;
+  transition:all .15s;
+}
+.cat-pill:hover{border-color:#CBBFB4}
+.cat-pill.on{background:var(--pri);border-color:var(--pri);color:#fff}
+.cat-pill-img{width:38px;height:38px;border-radius:8px;overflow:hidden;background:var(--soft);flex-shrink:0}
+.cat-pill-img img{width:100%;height:100%;object-fit:cover;display:block}
+.cat-pill strong{display:block;font-size:13.5px;font-weight:700;line-height:1.15}
+.cat-pill span{display:block;font-size:11.5px;opacity:.78;line-height:1.2}
 
-.cat-card{background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius);padding:16px;display:flex;flex-direction:column;gap:12px;text-align:left;transition:transform .15s,border-color .15s,box-shadow .15s;box-shadow:var(--shadow)}
-.cat-card:hover{transform:translateY(-2px);border-color:var(--pri);box-shadow:var(--shadow-lg)}
-.cat-art{height:156px;border-radius:10px;background:var(--soft);display:flex;align-items:center;justify-content:center;overflow:hidden}
-.cat-art img{width:100%;height:100%;object-fit:cover;display:block}
+/* 4-Column Product Grid */
+.pgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.pcard{
+  background:var(--surface);border:1px solid var(--line);border-radius:16px;
+  overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .15s,border-color .15s;
+}
+.pcard:hover{border-color:#D2C6BB;box-shadow:var(--shadow-lg)}
+.pcard-media{position:relative;height:186px;background:var(--soft);overflow:hidden}
+.pcard-media img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s ease}
+.pcard:hover .pcard-media img{transform:scale(1.03)}
+.wish-circle{
+  position:absolute;top:10px;right:10px;width:32px;height:32px;border-radius:50%;
+  background:rgba(255,255,255,.94);border:0;display:flex;align-items:center;justify-content:center;
+  color:var(--ink);box-shadow:0 2px 6px rgba(0,0,0,.12);
+}
+.wish-circle.on{color:var(--pri)}
+.tag-pill{
+  position:absolute;left:10px;bottom:10px;background:var(--tag-bg);color:var(--tag-ink);
+  font-size:11px;font-weight:700;padding:3px 9px;border-radius:6px;
+}
+.pcard-body{padding:14px 15px 16px;display:flex;flex-direction:column;gap:9px;flex:1}
+.pcard-title{font-size:16.5px;font-weight:700;line-height:1.22;color:var(--ink)}
+.pcard-meta{display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--mute);font-weight:500}
+.veg{display:inline-flex;align-items:center;justify-content:center;width:14px;height:14px;border:1.5px solid var(--green);border-radius:3px;background:#fff;flex-shrink:0}
+.veg::after{content:'';width:6px;height:6px;border-radius:50%;background:var(--green)}
+.dots{display:inline-flex;align-items:center;gap:3px}
+.dots i{width:7px;height:7px;border-radius:50%;background:#DED5CC;display:inline-block}
+.dots i.f{background:var(--spice)}
 
-.pcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);display:flex;flex-direction:column;overflow:hidden;box-shadow:var(--shadow);position:relative;transition:box-shadow .15s,border-color .15s}
-.pcard:hover{border-color:#CFC1AC;box-shadow:var(--shadow-lg)}
-.pcard-vis{background:var(--soft);height:210px;display:flex;align-items:center;justify-content:center;position:relative;border-bottom:1px solid #EFE7DA;overflow:hidden}
-.pcard-vis img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s ease}
-.pcard:hover .pcard-vis img{transform:scale(1.03)}
-.pcard-top{position:absolute;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}
-.pcard-top>*{pointer-events:auto}
-.wish-btn{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.95);display:flex;align-items:center;justify-content:center;color:var(--pri)}
-.pcard-body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
-.pcard-title{font-family:var(--serif);font-size:21px;font-weight:600;line-height:1.2}
-.pcard-desc{font-size:13.5px;color:var(--mute);line-height:1.45}
-.pack-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
-.pack-btn{min-height:32px;padding:0 10px;border-radius:7px;border:1px solid var(--line);background:var(--bg);font-size:12.5px;font-weight:600;color:var(--mute)}
-.pack-btn.on{background:var(--pri-tint);border-color:var(--pri);color:var(--pri)}
-.pcard-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:12px;margin-top:auto;border-top:1px solid #F0E8DC}
-.price-big{font-size:20px;font-weight:700;color:var(--ink)}
+.sizes{display:flex;flex-wrap:wrap;gap:6px}
+.sz-btn{
+  height:28px;padding:0 10px;border-radius:7px;border:1px solid var(--line);
+  background:var(--surface);font-size:12px;font-weight:600;color:var(--ink);
+}
+.sz-btn.on{border:1.5px solid var(--pri);color:var(--pri);font-weight:700}
 
-/* Inline qty stepper */
-.stepper{display:inline-flex;align-items:center;border:1.5px solid var(--pri);border-radius:8px;overflow:hidden;background:var(--pri-tint)}
-.stepper button{width:34px;height:38px;border:0;background:none;font-size:18px;font-weight:700;color:var(--pri)}
-.stepper span{min-width:26px;text-align:center;font-weight:700;font-size:14px;color:var(--pri)}
+.pcard-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:6px}
+.pcard-price{font-size:17.5px;font-weight:800;color:var(--ink)}
+.btn-pri{
+  display:inline-flex;align-items:center;justify-content:center;
+  height:36px;padding:0 16px;border-radius:8px;background:var(--pri);color:#fff;
+  border:0;font-size:13px;font-weight:700;white-space:nowrap;
+}
+.btn-pri:hover{background:var(--pri-dark)}
+.btn-out{
+  display:inline-flex;align-items:center;justify-content:center;
+  height:40px;padding:0 20px;border-radius:9px;background:var(--surface);color:var(--ink);
+  border:1.5px solid var(--line);font-size:13.5px;font-weight:700;
+}
+.btn-out:hover{border-color:var(--pri);color:var(--pri)}
+.stepper{display:inline-flex;align-items:center;height:36px;border-radius:8px;border:1.5px solid var(--pri);background:var(--pri-tint);overflow:hidden}
+.stepper button{width:30px;height:34px;border:0;background:none;color:var(--pri);font-size:16px;font-weight:800}
+.stepper span{min-width:22px;text-align:center;font-size:13px;font-weight:800;color:var(--pri)}
 
-/* Steps / Trust */
-.steps-grid{display:grid;gap:20px;grid-template-columns:repeat(3,minmax(0,1fr))}
-.step-box{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)}
-.step-num{width:36px;height:36px;border-radius:50%;background:var(--pri);color:#fff;font-weight:700;display:inline-flex;align-items:center;justify-content:center;margin-bottom:14px;font-size:15px}
+.see-all-wrap{text-align:center;margin-top:26px}
 
-/* Shop layout */
-.shop-layout{display:grid;gap:28px;grid-template-columns:260px 1fr;align-items:start}
-.filter-box{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;display:flex;flex-direction:column;gap:22px;position:sticky;top:124px}
-.filter-box h3{font-family:var(--sans);font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin-bottom:10px}
-.f-btn{width:100%;min-height:40px;padding:0 12px;border-radius:8px;border:0;background:none;display:flex;justify-content:space-between;align-items:center;font-size:14.5px;font-weight:500;text-align:left}
-.f-btn:hover{background:var(--soft)}
-.f-btn.on{background:var(--pri-tint);color:var(--pri);font-weight:700}
-.chk{display:flex;align-items:center;gap:10px;min-height:38px;font-size:14.5px;cursor:pointer}
-.chk input{width:18px;height:18px;accent-color:var(--pri)}
-.toolbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:20px}
-.field{min-height:46px;border:1.5px solid var(--line);border-radius:9px;background:var(--surface);padding:0 14px;width:100%;font-size:15px}
-.field:focus{border-color:var(--pri);outline:none}
-label.fld{display:flex;flex-direction:column;gap:6px;font-size:13.5px;font-weight:600;color:var(--ink)}
+/* Customer Reviews Band */
+.reviews-band{background:var(--blush);padding-block:52px}
+.rev-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:24px}
+.rev-stat{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:14px}
+.stars{color:var(--star);letter-spacing:1px;font-size:15px}
+.rev-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.rev-card{
+  background:var(--surface);border:1px solid var(--line);border-radius:14px;
+  padding:18px;display:flex;flex-direction:column;gap:12px;
+}
+.rev-top{display:flex;justify-content:space-between;align-items:center}
+.sample-pill{background:var(--tag-bg);color:var(--tag-ink);font-size:11px;font-weight:700;padding:3px 9px;border-radius:6px}
+.rev-text{font-size:14px;color:#38302C;line-height:1.5;flex:1}
+.rev-user{display:flex;align-items:center;gap:10px}
+.rev-avatar{width:34px;height:34px;border-radius:50%;background:var(--pri);color:#fff;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.rev-prod{
+  border-top:1px solid #F0E8E2;padding-top:12px;margin-top:2px;
+  display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;color:var(--ink);
+}
+.rev-prod img{width:34px;height:34px;border-radius:7px;object-fit:cover}
 
-/* Product Detail */
-.pdp-grid{display:grid;gap:36px;grid-template-columns:1fr 1.05fr;align-items:start}
-.pdp-stage{background:var(--soft);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;align-items:center;justify-content:center;aspect-ratio:4/3}
-.pdp-stage img{width:100%;height:100%;object-fit:cover;display:block}
-.thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
-.thumb-btn{border:1.5px solid var(--line);border-radius:10px;background:var(--surface);padding:8px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:var(--mute)}
-.thumb-btn img{width:100%;height:56px;object-fit:cover;border-radius:6px;display:block}
-.thumb-btn.on{border-color:var(--pri);background:var(--pri-tint);color:var(--pri)}
-.chip-group{display:flex;flex-wrap:wrap;gap:10px}
-.chip{min-height:44px;padding:0 16px;border-radius:9px;border:1.5px solid var(--line);background:var(--surface);font-size:14px;font-weight:600}
-.chip.on{border-color:var(--pri);background:var(--pri);color:#fff}
-details{border-top:1px solid var(--line)}
-details:last-of-type{border-bottom:1px solid var(--line)}
-summary{min-height:52px;display:flex;align-items:center;justify-content:space-between;font-weight:700;font-size:15.5px;cursor:pointer;list-style:none}
+/* Ordering is simple + Common questions */
+.info-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:48px;align-items:start}
+.simple-list{display:flex;flex-direction:column;gap:20px;margin-top:20px}
+.simple-row{display:flex;gap:14px;align-items:flex-start}
+.simple-ico{
+  width:38px;height:38px;border-radius:9px;background:var(--pri);color:#fff;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;
+}
+.simple-row strong{display:block;font-size:15.5px;font-weight:700;margin-bottom:2px}
+.simple-row p{font-size:13.5px;color:var(--mute);line-height:1.45}
+
+.faq-list{margin-top:14px}
+details{border-bottom:1px solid var(--line)}
+summary{
+  min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  font-size:14.5px;font-weight:700;cursor:pointer;list-style:none;padding-block:8px;
+}
 summary::-webkit-details-marker{display:none}
-summary::after{content:'+';font-size:20px;font-weight:400;color:var(--pri)}
+summary::after{content:'+';font-size:18px;font-weight:500;color:var(--mute)}
 details[open] summary::after{content:'−'}
-details p{padding-bottom:16px;font-size:14.5px;color:var(--mute)}
-
-/* Cart, Gift Box & Checkout */
-.split-2{display:grid;gap:32px;grid-template-columns:1.2fr .8fr;align-items:start}
-.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)}
-.summary-box{background:var(--soft);border:1px solid var(--line);border-radius:var(--radius);padding:24px;display:flex;flex-direction:column;gap:16px;position:sticky;top:124px}
-.cart-line{display:flex;gap:16px;padding:18px 0;border-top:1px solid var(--line);align-items:center}
-.cart-line:first-child{border-top:0;padding-top:0}
-.cart-thumb{width:84px;height:84px;border-radius:10px;background:var(--soft);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0}
-.cart-thumb img{width:100%;height:100%;object-fit:cover;display:block}
-.tot-list{display:flex;flex-direction:column;gap:10px;border-top:1px solid #D8CBB7;padding-top:14px;margin:0;font-size:14.5px}
-.tot-list div{display:flex;justify-content:space-between;gap:12px}
-.tot-list dd{margin:0;font-weight:600}
-.tot-list .grand{border-top:1px solid #D8CBB7;padding-top:12px;font-size:18px;font-weight:700;color:var(--ink)}
-.pay-opt{display:flex;align-items:flex-start;gap:12px;padding:14px 16px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);cursor:pointer}
-.pay-opt.on{border-color:var(--pri);background:var(--pri-tint)}
-.pay-opt input{margin-top:4px;width:18px;height:18px;accent-color:var(--pri)}
-.note-box{background:var(--gold-tint);border:1px solid #EAD4A6;border-radius:10px;padding:12px 14px;font-size:13.5px;color:#62410B}
-.err-box{background:#FCEAE8;border:1px solid #D97E73;border-radius:10px;padding:12px 14px;font-size:14px;color:#7D1D13;font-weight:500}
-
-/* Account & Order Tracker */
-.acc-grid{display:grid;gap:24px;grid-template-columns:240px 1fr;align-items:start}
-.tab-list{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:8px;display:flex;flex-direction:column;gap:4px}
-.tab-btn{min-height:44px;padding:0 14px;border-radius:8px;border:0;background:none;text-align:left;font-size:14.5px;font-weight:600;color:var(--mute)}
-.tab-btn.on{background:var(--pri-tint);color:var(--pri)}
-.trackr{list-style:none;margin:16px 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.trackr li{border-top:4px solid var(--line);padding-top:8px;font-size:12.5px;color:var(--mute);font-weight:600}
-.trackr li.done{border-color:var(--green);color:var(--green)}
+details p{padding-bottom:14px;font-size:13.5px;color:var(--mute);line-height:1.5}
 
 /* Footer */
-footer{background:#231815;color:#F7EFE4;margin-top:48px}
-.ftr-grid{display:grid;gap:32px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));padding-block:48px 36px}
-footer h3{font-family:var(--sans);font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#E7C37B;margin-bottom:14px}
-footer ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
-footer li a,footer li button{background:none;border:0;padding:4px 0;color:#EAE0D3;font-size:14px;text-align:left}
-footer li a:hover,footer li button:hover{color:#fff;text-decoration:underline}
-.ftr-base{border-top:1px solid #3E2E28;padding-block:18px;font-size:13px;color:#CBBFB0;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+footer{background:var(--pri);color:#fff}
+.ftr-cols{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:36px;padding-block:44px 34px}
+.ftr-cols h3{font-size:13.5px;font-weight:700;color:#EBD1A0;margin-bottom:12px}
+.ftr-cols ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.ftr-cols li a,.ftr-cols li button{background:none;border:0;padding:2px 0;color:rgba(255,255,255,.88);font-size:13.5px;text-align:left}
+.ftr-cols li a:hover,.ftr-cols li button:hover{color:#fff;text-decoration:underline}
+.wa-outline{
+  display:inline-flex;align-items:center;gap:8px;margin-top:18px;
+  height:40px;padding:0 16px;border-radius:8px;background:transparent;
+  border:1px solid rgba(255,255,255,.45);color:#fff;font-size:13.5px;font-weight:600;
+}
+.wa-outline:hover{background:rgba(255,255,255,.08)}
+.ftr-base{border-top:1px solid rgba(255,255,255,.16);padding-block:16px;font-size:12px;color:rgba(255,255,255,.78)}
 
-/* Floating helpers & mobile bottom bar */
-.wa-fab{position:fixed;right:18px;bottom:20px;z-index:35;min-height:48px;padding:0 18px;border-radius:999px;background:var(--green);color:#fff;border:0;font-size:14px;font-weight:700;display:inline-flex;align-items:center;gap:8px;box-shadow:0 6px 18px rgba(31,107,67,.32)}
-.bnav{display:none}
-.mob-filter-toggle{display:none}
-.mob-pbar{display:none}
-#toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,16px);background:var(--ink);color:#fff;padding:12px 20px;border-radius:10px;font-size:14px;font-weight:500;opacity:0;pointer-events:none;transition:.22s;z-index:60;max-width:90vw;text-align:center;box-shadow:var(--shadow-lg)}
+/* Secondary Views (Product, Gift Box, Cart, Checkout, Account) */
+.page-wrap{padding-block:34px 54px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px}
+.split-2{display:grid;grid-template-columns:1.25fr .85fr;gap:28px;align-items:start}
+.field{height:44px;border:1px solid var(--line);border-radius:9px;background:var(--surface);padding:0 12px;width:100%;font-size:15px}
+.field:focus{border-color:var(--pri);outline:none}
+label.fld{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:700}
+.note-box{background:var(--tag-bg);border-radius:10px;padding:10px 14px;font-size:13px;color:var(--tag-ink)}
+.err-box{background:#FCEAE8;border:1px solid #D97E73;border-radius:10px;padding:10px 14px;font-size:13.5px;color:#7D1D13;font-weight:600}
+.pay-opt{display:flex;align-items:flex-start;gap:12px;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;cursor:pointer}
+.pay-opt.on{border-color:var(--pri);background:var(--pri-tint)}
+.pay-opt input{margin-top:3px;width:17px;height:17px;accent-color:var(--pri)}
+.trackr{list-style:none;margin:14px 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.trackr li{border-top:4px solid var(--line);padding-top:6px;font-size:12px;font-weight:700;color:var(--mute)}
+.trackr li.done{border-color:var(--green);color:var(--green)}
+
+/* Modal for Write a Review */
+.modal-bg{position:fixed;inset:0;background:rgba(30,23,21,.5);z-index:70;display:flex;align-items:center;justify-content:center;padding:16px}
+.modal-bg[hidden]{display:none}
+.modal-card{background:#fff;border-radius:16px;padding:24px;width:100%;max-width:440px;box-shadow:var(--shadow-lg);display:grid;gap:14px}
+
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,16px);background:var(--ink);color:#fff;padding:11px 20px;border-radius:9px;font-size:13.5px;font-weight:600;opacity:0;pointer-events:none;transition:.2s;z-index:80;max-width:90vw;text-align:center}
 #toast.show{opacity:1;transform:translate(-50%,0)}
 
-@media (max-width:980px){
-  .hero-grid,.pdp-grid,.split-2,.shop-layout,.acc-grid{grid-template-columns:1fr}
-  .filter-box,.summary-box{position:static}
-  .grid-4{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .grid-3,.steps-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:1024px){
+  .pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rev-grid,.info-grid,.split-2{grid-template-columns:1fr}
+  .hero{grid-template-columns:1fr}
+  .hero-left{padding:36px 24px}
+  .hero-right{min-height:340px}
 }
 @media (max-width:680px){
-  html{scroll-padding-top:164px}
-  .topbar{font-size:12px;padding:7px 12px}
-  .topbar .hide-m{display:none}
-  .hdr-main{flex-wrap:wrap;gap:8px;padding-block:10px}
-  .brand-mark{width:36px;height:36px}
-  .brand-text strong{font-size:20px}
-  .brand-text span{font-size:11px}
-  .search-wrap{order:3;flex:1 0 100%;max-width:none}
-  .search-box{min-height:42px;padding:0 14px}
-  .search-box input,.field{font-size:16px}
-  .icon-btn{min-height:40px;padding:0 12px}
-  .hide-m{display:none}
-  .grid-4,.grid-3,.grid-2,.steps-grid{grid-template-columns:1fr}
-  .grid-4.cards-2,.grid-3.cards-2{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-  .cards-2 .pcard-vis{height:145px}
-  .cards-2 .pcard-body{padding:12px;gap:8px}
-  .cards-2 .pcard-title{font-size:16.5px}
-  .cards-2 .pcard-desc{display:none}
-  .cards-2 .pack-btn{min-height:34px;padding:0 8px;font-size:12px}
-  .cards-2 .price-big{font-size:17px}
-  .cards-2 .pcard-foot{gap:6px;padding-top:10px}
-  .cards-2 .btn.sm{min-height:38px;padding:0 11px;font-size:13px}
-  .cards-2 .stepper button{width:32px;height:36px}
-  .cards-2 .stepper span{min-width:22px;font-size:13.5px}
-  .mob-filter-toggle{display:inline-flex}
-  .filter-box{display:none;margin-bottom:8px}
-  .filter-box.open{display:flex}
-  .pdp-stage{min-height:240px}
-  .panel,.summary-box{padding:18px}
-  .cart-line{flex-wrap:wrap;gap:12px}
-  .cart-thumb{width:72px;height:72px}
-  .trackr li{font-size:11px}
-  .tab-list{flex-direction:row;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
-  .tab-list::-webkit-scrollbar{display:none}
-  .tab-btn{white-space:nowrap;flex-shrink:0}
-  .bnav{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:35;background:rgba(255,255,255,.98);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
-  .bnav a{min-height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11.5px;font-weight:600;gap:3px;color:var(--mute);position:relative}
-  .bnav a.on{color:var(--pri)}
-  .bnav-badge{position:absolute;top:6px;right:calc(50% - 20px);min-width:17px;height:17px;border-radius:999px;background:var(--pri);color:#fff;font-size:10.5px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;padding:0 4px}
-  .mob-pbar{display:flex;align-items:center;justify-content:space-between;gap:12px;position:fixed;left:0;right:0;bottom:calc(58px + env(safe-area-inset-bottom));z-index:34;background:var(--surface);border-top:1px solid var(--line);padding:10px 16px;box-shadow:0 -4px 16px rgba(30,24,21,.08)}
-  body{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
-  body.has-pbar{padding-bottom:calc(132px + env(safe-area-inset-bottom))}
-  body.has-pbar .wa-fab{display:none}
-  .wa-fab{bottom:calc(72px + env(safe-area-inset-bottom));right:14px;padding:0 14px;min-height:44px;font-size:13px}
-  #toast{bottom:calc(82px + env(safe-area-inset-bottom))}
+  html{scroll-padding-top:154px}
+  .hdr-row1{flex-wrap:wrap;gap:8px}
+  .hdr-search{order:3;flex:1 0 100%;max-width:none;height:42px}
+  .hdr-search input,.field{font-size:16px}
+  .deliver-pill span{display:none}
+  .hdr-link .lbl{display:none}
+  .pgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .pcard-media{height:142px}
+  .pcard-body{padding:11px 11px 12px;gap:7px}
+  .pcard-title{font-size:14.5px}
+  .pcard-foot{flex-direction:column;align-items:stretch;gap:7px}
+  .btn-pri,.stepper{width:100%;justify-content:center}
+  .stepper{justify-content:space-between}
+  .cat-pills{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:4px}
+  .cat-pills::-webkit-scrollbar{display:none}
+  .cat-pill{flex:0 0 auto}
+  .hero-float{left:14px;right:14px;bottom:14px;width:auto;max-width:none}
+  .hero-dots{display:none}
+  .ftr-cols{grid-template-columns:1fr;gap:24px}
 }
 </style>
 </head>
 <body>
-<div class="topbar">
-  <div class="wrap topbar-in">
-    <span>Free Delivery above ₹799</span>
-    <span class="dot">&bull;</span>
-    <span>COD &amp; UPI</span>
-    <span class="dot hide-m">&bull;</span>
-    <span class="hide-m">100% Vegetarian Homemade Batches</span>
-  </div>
-</div>
-
 <header>
-  <div class="wrap hdr-main">
+  <div class="wrap hdr-row1">
     <a class="brand" href="#home">
       <span class="brand-mark" aria-hidden="true">
-        <svg width="26" height="26" viewBox="0 0 32 32" fill="none">
-          <path d="M9 11c0-2 3-3 7-3s7 1 7 3l2 5c1 4-1 11-9 11S6 20 7 16l2-5Z" fill="#B84B2A" stroke="#7A1F2B" stroke-width="1.6"/>
-          <path d="M10 8h12v3H10z" fill="#E6C999" stroke="#7A1F2B" stroke-width="1.4"/>
-          <path d="M12 6c0-1.2 1.8-2 4-2s4 .8 4 2" stroke="#7A1F2B" stroke-width="1.5"/>
-          <path d="M9 16h14" stroke="#F8E7CE" stroke-width="1.4" stroke-dasharray="2 2"/>
+        <svg width="20" height="20" viewBox="0 0 32 32" fill="none">
+          <path d="M9 11c0-2 3-3 7-3s7 1 7 3l2 5c1 4-1 11-9 11S6 20 7 16l2-5Z" fill="#FFF" opacity=".95"/>
+          <path d="M10 7.5h12v3H10z" fill="#EBD1A0"/>
+          <path d="M12 5.5c0-1 1.8-1.5 4-1.5s4 .5 4 1.5" stroke="#EBD1A0" stroke-width="1.8"/>
         </svg>
       </span>
-      <span class="brand-text">
-        <strong>MataShri Foods</strong>
-        <span>Pickles, Powders &amp; Homemade Sweets</span>
-      </span>
+      <span class="brand-name">MataShri Foods</span>
     </a>
 
-    <form class="search-wrap" id="hsearch" role="search">
-      <label class="search-box">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input type="search" name="q" placeholder="Search mango pickle, laddu, podi, gift box...">
-        <button type="submit" aria-label="Search">Go</button>
-      </label>
+    <form class="hdr-search" id="hsearch" role="search">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#695E59" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" name="q" placeholder="Search foods" aria-label="Search foods">
     </form>
 
-    <div class="hdr-actions">
-      <button class="icon-btn hide-m" data-a="tab" data-v="orders">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7h13v10H3zM16 10h4l2 3v4h-6z"/><circle cx="7.5" cy="17.5" r="2"/><circle cx="18.5" cy="17.5" r="2"/></svg>
-        <span>Orders</span>
+    <div class="hdr-right">
+      <label class="deliver-pill">
+        <span>Deliver to</span>
+        <select id="countrySel" aria-label="Delivery country and currency"></select>
+      </label>
+      <button class="hdr-link" data-a="tab" data-v="orders" aria-label="Orders">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="6" width="13" height="11" rx="1"/><path d="M16 10h4l2 3v4h-6z"/><circle cx="7.5" cy="18.5" r="1.5"/><circle cx="18.5" cy="18.5" r="1.5"/></svg>
+        <span class="lbl">Orders</span>
       </button>
-      <button class="icon-btn hide-m" data-a="tab" data-v="wishlist">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10Z"/></svg>
-        <span>Saved</span>
-        <span class="cnt" id="wcount" hidden>0</span>
+      <button class="hdr-link" data-a="tab" data-v="wishlist" aria-label="Saved">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10Z"/></svg>
+        <span class="lbl">Saved</span>
+        <span class="badge" id="wcount" hidden>0</span>
       </button>
-      <a class="icon-btn cart-pill" href="#cart">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+      <a class="cart-btn" href="#cart">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
         <span>Cart</span>
-        <span class="cnt" id="ccount">0</span>
+        <span class="badge" id="ccount" hidden>0</span>
       </a>
     </div>
   </div>
-  <nav class="cat-nav" aria-label="Categories">
-    <div class="wrap cat-nav-in" id="nav"></div>
-  </nav>
+  <div class="hdr-row2">
+    <nav class="wrap nav-bar" aria-label="Categories">
+      <div class="nav-links" id="navLinks"></div>
+      <button class="nav-btn" data-a="scroll-how">How to order</button>
+    </nav>
+  </div>
 </header>
 
 <main id="app"></main>
 
 <footer>
-  <div class="wrap ftr-grid">
+  <div class="wrap ftr-cols">
     <div>
-      <strong style="font-family:var(--serif);font-size:24px;color:#fff">MataShri Foods</strong>
-      <p style="color:#E7C37B;font-size:14px;margin-top:6px">Pure Homemade Taste, Delivered Safely to Every Home.</p>
-      <p style="font-size:13px;color:#CBBFB0;margin-top:12px">Delivering across cities, towns, and remote PIN codes via leak-proof packaging.</p>
+      <strong style="font-size:18px;font-weight:800;display:block;margin-bottom:8px">MataShri Foods</strong>
+      <p style="font-size:13.5px;color:rgba(255,255,255,.85);max-width:34ch;line-height:1.5">Pure homemade taste from across India, delivered to homes in India and overseas.</p>
+      <button class="wa-outline" data-a="wa">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.4 14.2c-.2.6-1.3 1.1-1.8 1.2-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.7-3-1.3-4.9-4.3-5-4.5-.2-.2-1.2-1.6-1.2-3 0-1.4.7-2.1 1-2.4.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5.2.6.8 1.9.8 2.1.1.1.1.3 0 .5l-.4.6c-.1.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l.8-.9c.2-.3.4-.2.7-.1l2 .9c.3.1.5.2.5.4.1.2.1.8-.1 1.4Z"/></svg>
+        <span>Order on WhatsApp</span>
+      </button>
     </div>
     <div>
-      <h3>Shop Homemade</h3>
+      <h3>Shop</h3>
       <ul>
-        <li><a href="#shop">All Homemade Items</a></li>
-        <li><button data-a="cat" data-v="Pickles">Homemade Pickles</button></li>
-        <li><button data-a="cat" data-v="Podis">Powders &amp; Podis</button></li>
-        <li><button data-a="cat" data-v="Sweets">Homemade Sweets</button></li>
-        <li><a href="#gift-box">Gifting Boxes</a></li>
+        <li><button data-a="cat" data-v="Pickles">Pickles</button></li>
+        <li><button data-a="cat" data-v="Masalas">Masalas and powders</button></li>
+        <li><button data-a="cat" data-v="Sweets">Sweets</button></li>
+        <li><button data-a="cat" data-v="Gift boxes">Gift boxes</button></li>
       </ul>
     </div>
     <div>
-      <h3>Easy Help</h3>
+      <h3>Help</h3>
       <ul>
-        <li><a href="#help">How to Order</a></li>
-        <li><button data-a="tab" data-v="orders">Track Your Order</button></li>
-        <li><button data-a="wa">Order on WhatsApp</button></li>
-        <li><button data-a="info" data-v="Call Helpline: +91 98765 43210 (9 AM – 8 PM)">Customer Helpline</button></li>
-      </ul>
-    </div>
-    <div>
-      <h3>Delivery &amp; Care</h3>
-      <ul>
-        <li><button data-a="info" data-v="Free delivery above ₹799. ₹60 flat delivery for smaller orders.">Shipping Information</button></li>
-        <li><button data-a="info" data-v="Cash on Delivery, UPI (GPay/PhonePe) and Cards accepted.">Payment Options</button></li>
-        <li><button data-a="info" data-v="100% Vegetarian kitchen. No artificial preservatives or colours.">Quality Promise</button></li>
+        <li><button data-a="scroll-how">How to order</button></li>
+        <li><button data-a="tab" data-v="orders">Track your order</button></li>
+        <li><button data-a="scroll-reviews">Customer reviews</button></li>
+        <li><button data-a="tab" data-v="wishlist">Saved items</button></li>
       </ul>
     </div>
   </div>
   <div class="wrap ftr-base">
-    <span>&copy; 2026 MataShri Foods &middot; Working Storefront Demo</span>
-    <span>Sample demo catalogue, prices &amp; coupon codes (MATASHRI10 / SWEET50)</span>
+    &copy; 2026 MataShri Foods. Demo store: the catalogue, prices, exchange rates and delivery charges are samples, and no payment is taken.
   </div>
 </footer>
 
-<nav class="bnav" aria-label="Quick navigation" id="bnav"></nav>
-<button class="wa-fab" data-a="wa" aria-label="Order via WhatsApp">
-  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.4 14.2c-.2.6-1.3 1.1-1.8 1.2-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.7-3-1.3-4.9-4.3-5-4.5-.2-.2-1.2-1.6-1.2-3 0-1.4.7-2.1 1-2.4.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5.2.6.8 1.9.8 2.1.1.1.1.3 0 .5l-.4.6c-.1.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l.8-.9c.2-.3.4-.2.7-.1l2 .9c.3.1.5.2.5.4.1.2.1.8-.1 1.4Z"/></svg>
-  <span>WhatsApp Order</span>
-</button>
+<!-- Write Review Modal -->
+<div class="modal-bg" id="revModal" hidden>
+  <form class="modal-card" id="revForm">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <h3 style="font-size:20px;font-weight:800">Write a review</h3>
+      <button type="button" id="closeRev" style="border:0;background:none;font-size:22px;padding:4px">&times;</button>
+    </div>
+    <label class="fld">Your name <input class="field" name="author" required placeholder="e.g., Priya Sharma"></label>
+    <label class="fld">City &amp; country <input class="field" name="place" required placeholder="e.g., Pune, India"></label>
+    <label class="fld">Product
+      <select class="field" name="prodId" id="revProdSel"></select>
+    </label>
+    <label class="fld">Rating
+      <select class="field" name="stars">
+        <option value="5">5 stars — Excellent</option>
+        <option value="4">4 stars — Very good</option>
+        <option value="3">3 stars — Good</option>
+      </select>
+    </label>
+    <label class="fld">Your review
+      <textarea class="field" name="text" required style="height:86px;padding:10px 12px;resize:vertical" placeholder="Share how it tasted or packed..."></textarea>
+    </label>
+    <button class="btn-pri" type="submit" style="height:44px">Post review</button>
+  </form>
+</div>
+
 <div id="toast" role="status" aria-live="polite"></div>
 
 <script>
-/* ---------- Bespoke Vector Artwork (Zero external photos/videos, fast on slow networks) ---------- */
-function artSvg(kind, accent='#B63426', size='100%'){
-  if(kind === 'pickle'){
-    return `<svg viewBox="0 0 180 150" width="${size}" height="100%" style="max-height:155px" aria-hidden="true">
-      <ellipse cx="90" cy="133" rx="52" ry="9" fill="#E1D2BC"/>
-      <path d="M52 54c0-9 14-14 38-14s38 5 38 14l9 28c4 22-6 49-47 49s-51-27-47-49l9-28Z" fill="#FDF9F2" stroke="#7A1F2B" stroke-width="2.5"/>
-      <path d="M50 76c16 5 64 5 80 0l4 16c-3 22-12 34-44 34s-41-12-44-34l4-16Z" fill="${accent}" opacity=".9"/>
-      <circle cx="72" cy="96" r="8" fill="#E6A124"/><circle cx="96" cy="102" r="9" fill="#7C1B15"/><circle cx="110" cy="89" r="6" fill="#E6A124"/>
-      <path d="M55 42h70v13H55z" fill="#F3E4CE" stroke="#7A1F2B" stroke-width="2"/>
-      <path d="M58 29c0-5 14-8 32-8s32 3 32 8v13H58V29Z" fill="#D95D43" stroke="#7A1F2B" stroke-width="2"/>
-      <path d="M55 47h70" stroke="#C68928" stroke-width="3"/>
-      <rect x="66" y="76" width="48" height="24" rx="4" fill="#FFFDF8" opacity=".92" stroke="#C68928" stroke-width="1.2"/>
-      <text x="90" y="92" text-anchor="middle" font-family="Fraunces,serif" font-size="11" font-weight="700" fill="#7A1F2B">JAADI</text>
-    </svg>`;
-  }
-  if(kind === 'podi'){
-    return `<svg viewBox="0 0 180 150" width="${size}" height="100%" style="max-height:155px" aria-hidden="true">
-      <ellipse cx="90" cy="132" rx="56" ry="9" fill="#E1D2BC"/>
-      <path d="M40 78c10-26 30-38 50-38s40 12 50 38Z" fill="${accent}"/>
-      <circle cx="75" cy="64" r="4" fill="#FCE7A2"/><circle cx="95" cy="57" r="3.5" fill="#FCE7A2"/><circle cx="106" cy="68" r="4" fill="#7A1F2B"/>
-      <path d="M32 78h116c-3 30-24 50-58 50s-55-20-58-50Z" fill="#B5653B" stroke="#6B341B" stroke-width="2.5"/>
-      <ellipse cx="90" cy="78" rx="58" ry="8" fill="none" stroke="#6B341B" stroke-width="2.2"/>
-      <path d="M120 40c12-10 26-8 32 4-10 10-22 10-32-4Z" fill="#2E7D49"/>
-      <path d="M124 41l20 1" stroke="#1B522D" stroke-width="1.5"/>
-    </svg>`;
-  }
-  if(kind === 'sweet'){
-    return `<svg viewBox="0 0 180 150" width="${size}" height="100%" style="max-height:155px" aria-hidden="true">
-      <ellipse cx="90" cy="132" rx="64" ry="10" fill="#E1D2BC"/>
-      <ellipse cx="90" cy="116" rx="64" ry="14" fill="#E6B964" stroke="#9D6A1A" stroke-width="2.2"/>
-      <ellipse cx="90" cy="113" rx="52" ry="9" fill="#F8E2AF"/>
-      <circle cx="64" cy="100" r="19" fill="${accent}" stroke="#A66912" stroke-width="1.8"/>
-      <circle cx="116" cy="100" r="19" fill="${accent}" stroke="#A66912" stroke-width="1.8"/>
-      <circle cx="90" cy="94" r="20" fill="${accent}" stroke="#A66912" stroke-width="1.8"/>
-      <circle cx="90" cy="69" r="18" fill="${accent}" stroke="#A66912" stroke-width="1.8"/>
-      <circle cx="85" cy="64" r="3" fill="#FFF2C6"/><circle cx="96" cy="68" r="2.5" fill="#4E7A38"/>
-      <circle cx="60" cy="95" r="2.5" fill="#FFF2C6"/><circle cx="114" cy="95" r="2.5" fill="#4E7A38"/>
-    </svg>`;
-  }
-  if(kind === 'gift'){
-    return `<svg viewBox="0 0 180 150" width="${size}" height="100%" style="max-height:155px" aria-hidden="true">
-      <ellipse cx="90" cy="134" rx="62" ry="9" fill="#E1D2BC"/>
-      <rect x="34" y="56" width="112" height="72" rx="8" fill="#7A1F2B" stroke="#4F1119" stroke-width="2.2"/>
-      <rect x="28" y="42" width="124" height="20" rx="5" fill="#922634" stroke="#4F1119" stroke-width="2.2"/>
-      <rect x="81" y="42" width="18" height="86" fill="#E8B95B"/>
-      <rect x="34" y="84" width="112" height="14" fill="#E8B95B"/>
-      <path d="M90 42c-16-20-34-12-26 0h26Zm0 0c16-20 34-12 26 0H90Z" fill="#F2CA74" stroke="#9D6A1A" stroke-width="1.8"/>
-      <circle cx="90" cy="42" r="5" fill="#D5952A"/>
-      <rect x="98" y="102" width="38" height="18" rx="3" fill="#FFF9F0"/>
-      <text x="117" y="114" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="8.5" font-weight="700" fill="#7A1F2B">GIFT</text>
-    </svg>`;
-  }
-  // Hero spread
-  return `<svg viewBox="0 0 360 230" width="100%" aria-hidden="true">
-    <ellipse cx="180" cy="204" rx="150" ry="16" fill="#E2D3BC"/>
-    <!-- Gift box left -->
-    <rect x="34" y="106" width="96" height="84" rx="8" fill="#7A1F2B" stroke="#4F1119" stroke-width="2"/>
-    <rect x="28" y="92" width="108" height="18" rx="5" fill="#922634" stroke="#4F1119" stroke-width="2"/>
-    <rect x="74" y="92" width="16" height="98" fill="#E8B95B"/>
-    <path d="M82 92c-14-18-30-10-22 0h22Zm0 0c14-18 30-10 22 0H82Z" fill="#F2CA74" stroke="#9D6A1A" stroke-width="1.5"/>
-    <!-- Ceramic Jaadi center -->
-    <path d="M148 76c0-10 15-15 36-15s36 5 36 15l8 30c4 24-6 82-44 82s-48-58-44-82l8-30Z" fill="#FFFDF8" stroke="#7A1F2B" stroke-width="2.5"/>
-    <path d="M144 106c18 6 62 6 80 0l4 24c-3 30-14 48-44 48s-41-18-44-48l4-24Z" fill="#C23A27"/>
-    <path d="M150 64h68v13h-68z" fill="#F3E4CE" stroke="#7A1F2B" stroke-width="2"/>
-    <path d="M154 50c0-5 14-8 30-8s30 3 30 8v14h-60V50Z" fill="#D95D43" stroke="#7A1F2B" stroke-width="2"/>
-    <rect x="160" y="114" width="48" height="24" rx="4" fill="#FFFDF8" stroke="#C68928" stroke-width="1.4"/>
-    <text x="184" y="130" text-anchor="middle" font-family="Fraunces,serif" font-size="11" font-weight="700" fill="#7A1F2B">AVAKAI</text>
-    <!-- Sweet plate right -->
-    <ellipse cx="288" cy="182" rx="54" ry="12" fill="#E6B964" stroke="#9D6A1A" stroke-width="2"/>
-    <circle cx="268" cy="166" r="16" fill="#E5A22E" stroke="#A66912" stroke-width="1.6"/>
-    <circle cx="308" cy="166" r="16" fill="#E5A22E" stroke="#A66912" stroke-width="1.6"/>
-    <circle cx="288" cy="162" r="17" fill="#E5A22E" stroke="#A66912" stroke-width="1.6"/>
-    <circle cx="288" cy="140" r="15" fill="#E5A22E" stroke="#A66912" stroke-width="1.6"/>
-    <!-- Spice bowl front -->
-    <path d="M222 162c6-16 18-24 32-24s26 8 32 24Z" fill="#9E2A22"/>
-    <path d="M216 162h76c-2 20-16 32-38 32s-36-12-38-32Z" fill="#B5653B" stroke="#6B341B" stroke-width="2"/>
-  </svg>`;
-}
-
-/* ---------- Real-Time Online Food Photos (with SVG Fallback) ---------- */
+/* ---------- Photos ---------- */
 const PHOTOS = {
+  punjabiMango: 'https://upload.wikimedia.org/wikipedia/commons/2/25/Mango_Pickle_in_pot.jpg',
   avakai: 'https://upload.wikimedia.org/wikipedia/commons/6/6a/Famous_Mango_Pickle_of_India.jpg',
   gongura: 'https://upload.wikimedia.org/wikipedia/commons/d/d0/Gongura_Pickle_with_Garlic.jpg',
   nimbu: 'https://upload.wikimedia.org/wikipedia/commons/e/e2/Lemon_Pickle_Homemade_Telangana-001.jpg',
   tomato: 'https://upload.wikimedia.org/wikipedia/commons/7/7f/Tomato_Chutney_-_Kolkata_2011-03-17_2010.JPG',
+  chhundo: 'https://upload.wikimedia.org/wikipedia/commons/3/35/Gujarati_sweet_and_spicy_mango_pickle%2C_photo_taken_on_January_14%2C_2024.jpg',
+  jalpai: 'https://upload.wikimedia.org/wikipedia/commons/c/cf/Olive_pickles_1.jpg',
+  kajuKatli: 'https://upload.wikimedia.org/wikipedia/commons/a/ac/Kaju_katli_sweet.jpg',
+  garamMasala: 'https://upload.wikimedia.org/wikipedia/commons/0/0f/Garam_Masala_1.jpg',
   curryLeafPodi: 'https://images.unsplash.com/photo-1716816211590-c15a328a5ff0?auto=format&fit=crop&w=1000&q=80',
   kandiPodi: 'https://images.unsplash.com/photo-1768729340164-7d83fe18384d?auto=format&fit=crop&w=1000&q=80',
   idliKaram: 'https://images.unsplash.com/photo-1702041295471-01b73fd39907?auto=format&fit=crop&w=1000&q=80',
   sambarPowder: 'https://images.unsplash.com/photo-1784382265423-d5b445f04405?auto=format&fit=crop&w=1000&q=80',
-  sunnunda: 'https://images.unsplash.com/photo-1695568181747-f54dff1d4654?auto=format&fit=crop&w=1000&q=80',
+  ladduPlatter: 'https://images.unsplash.com/photo-1695568181747-f54dff1d4654?auto=format&fit=crop&w=1200&q=80',
   mysorePak: 'https://upload.wikimedia.org/wikipedia/commons/c/c2/Ghee_Mysore_Pak.jpg',
   besanLaddu: 'https://upload.wikimedia.org/wikipedia/commons/6/69/Besan_ke_laddoo_Indian_festivals_hero.JPG',
   ravaLaddu: 'https://upload.wikimedia.org/wikipedia/commons/2/21/Rava_Laddu.jpg',
@@ -496,223 +434,111 @@ const PHOTOS = {
   giftTwine: 'https://images.unsplash.com/photo-1764764138818-0b22ab4d4023?fm=jpg&q=60&w=1200&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D'
 };
 
-window.imgFallback = function(img, kind, accent){
-  const wrap = img.parentElement;
-  if(wrap) wrap.innerHTML = artSvg(kind, accent);
-};
-
-function photoTag(src, alt, kind='pickle', accent='#B63426'){
-  return `<img class="fit-img" src="${esc(src)}" alt="${esc(alt)}" loading="lazy" onerror="window.imgFallback(this,'${esc(kind)}','${esc(accent)}')">`;
+function photoTag(src, alt){
+  return `<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" onerror="this.style.opacity='0.2'">`;
 }
 
-/* ---------- Product Catalogue (Pickles, Powders, Homemade Sweets & Ready Gift Boxes) ---------- */
-const CATEGORIES = [
-  {id:'Pickles', title:'Homemade Pickles', sub:'Mango, Gongura, Lime & Tomato cured in gingelly oil', img:PHOTOS.avakai, art:'pickle', accent:'#B63426'},
-  {id:'Podis', title:'Powders & Podis', sub:'Roasted curry leaf, dal, sambar & idli spice powders', img:PHOTOS.sambarPowder, art:'podi', accent:'#8B3A24'},
-  {id:'Sweets', title:'Homemade Sweets', sub:'Pure ghee laddus, Mysore Pak & festive traditional sweets', img:PHOTOS.besanLaddu, art:'sweet', accent:'#E09A27'},
-  {id:'Gift Boxes', title:'Gifting Boxes', sub:'Mix pickles, powders & sweets in festive gift boxes', img:PHOTOS.giftFestive, art:'gift', accent:'#7A1F2B'}
+/* ---------- Countries / Currencies (Sample Rates) ---------- */
+const COUNTRIES = [
+  {id:'IN', label:'India (₹)', sym:'₹', rate:1, freeMin:799, ship:60, cod:true},
+  {id:'US', label:'USA ($)', sym:'$', rate:0.012, freeMin:7000, ship:1200, cod:false},
+  {id:'GB', label:'UK (£)', sym:'£', rate:0.0095, freeMin:7000, ship:1100, cod:false},
+  {id:'AE', label:'UAE (AED)', sym:'AED ', rate:0.044, freeMin:5000, ship:750, cod:false},
+  {id:'SG', label:'Singapore (S$)', sym:'S$', rate:0.016, freeMin:6000, ship:900, cod:false},
+  {id:'AU', label:'Australia (A$)', sym:'A$', rate:0.019, freeMin:7000, ship:1200, cod:false}
 ];
 
+/* ---------- 23 Pan-India Items (8 Pickles, 7 Masalas, 6 Sweets, 2 Gift boxes) ---------- */
 const PRODUCTS = [
-  // PICKLES
-  {
-    id:'avakai', name:'Classic Mango Avakai', cat:'Pickles', img:PHOTOS.avakai, art:'pickle', accent:'#B63426',
-    tag:'Bestseller', spice:'Spicy', noGarlic:false, inStock:true, bestseller:true,
-    note:'Raw mango pieces mixed with Guntur chilli, mustard & cold-pressed gingelly oil.',
-    sizes:[{label:'250g', price:230},{label:'500g', price:420},{label:'1kg', price:790}],
-    ingredients:'Raw Jalna mangoes, Guntur red chilli powder, mustard powder, garlic pods, cold-pressed gingelly oil, crystal sea salt, fenugreek.',
-    storage:'Use a dry spoon only. Stays fresh up to 12 months in a cool pantry.',
-    pairing:'Hot steamed rice with pure ghee or curd rice.'
-  },
-  {
-    id:'gongura', name:'Guntur Gongura Pickle', cat:'Pickles', img:PHOTOS.gongura, art:'pickle', accent:'#6E261C',
-    tag:'Popular', spice:'Spicy', noGarlic:false, inStock:true, bestseller:true,
-    note:'Fresh red sorrel leaves sun-wilted and tempered with whole spices & sesame oil.',
-    sizes:[{label:'250g', price:215},{label:'500g', price:395},{label:'1kg', price:740}],
-    ingredients:'Red gongura leaves, dried red chillies, coriander, cumin, garlic, cold-pressed sesame oil, rock salt.',
-    storage:'Keep lid closed tightly. Shelf life 9 months.',
-    pairing:'Plain dal (mudda pappu) and rice, or millet rotis.'
-  },
-  {
-    id:'nimbu', name:'Aged Lime (Nimmakaya)', cat:'Pickles', img:PHOTOS.nimbu, art:'pickle', accent:'#C97A1E',
-    tag:'No Garlic', spice:'Mild', noGarlic:true, inStock:true, bestseller:true,
-    note:'Thin-skinned yellow limes cured 90 days in lime juice and mild spices — oil-light.',
-    sizes:[{label:'250g', price:200},{label:'500g', price:370},{label:'1kg', price:690}],
-    ingredients:'Country yellow limes, fresh lime juice, sea salt, mild chilli blend, turmeric, fenugreek.',
-    storage:'Naturally preserved in lime juice & salt. Lasts 14 months.',
-    pairing:'Curd rice, khichdi, travel tiffins, and pooris.'
-  },
-  {
-    id:'tomato-pickle', name:'Sun-Ripe Tomato Pickle', cat:'Pickles', img:PHOTOS.tomato, art:'pickle', accent:'#C43527',
-    tag:'Home Favourite', spice:'Medium', noGarlic:true, inStock:true, bestseller:false,
-    note:'Slow-cooked country tomatoes with tamarind, mustard, and hing — loved by kids & elders.',
-    sizes:[{label:'250g', price:210},{label:'500g', price:385}],
-    ingredients:'Country tomatoes, tamarind, red chilli, mustard, fenugreek, asafoetida, gingelly oil.',
-    storage:'Keep refrigerated after opening for up to 6 months.',
-    pairing:'Dosa, chapati, idli, and warm steamed rice.'
-  },
+  // 8 visible first in the 4x2 screenshot grid
+  {id:'punjabi-mango', name:'Punjabi Mango Achar', cat:'Pickles', img:PHOTOS.punjabiMango, tag:'Bestseller', spice:'Medium', level:2, noGarlic:false, sizes:[{label:'250g',price:220},{label:'500g',price:410},{label:'1kg',price:780}], desc:'North-style raw green mangoes cured with fennel, kalonji, mustard oil and whole spices.'},
+  {id:'classic-avakai', name:'Classic Mango Avakai', cat:'Pickles', img:PHOTOS.avakai, tag:'Bestseller', spice:'Spicy', level:3, noGarlic:false, sizes:[{label:'250g',price:230},{label:'500g',price:420},{label:'1kg',price:790}], desc:'Coastal Andhra raw mango cubes tossed with Guntur red chilli, mustard and gingelly oil.'},
+  {id:'kaju-katli', name:'Kaju Katli', cat:'Sweets', img:PHOTOS.kajuKatli, tag:'Festive favourite', spice:'Sweet', level:0, noGarlic:true, sizes:[{label:'250g',price:340},{label:'500g',price:650}], desc:'Silky diamond-cut cashew fudge slow-cooked in small batches with pure cardamom.'},
+  {id:'garam-masala', name:'Punjabi Garam Masala', cat:'Masalas', img:PHOTOS.garamMasala, tag:'Kitchen essential', spice:'Medium', level:2, noGarlic:true, sizes:[{label:'100g',price:160},{label:'200g',price:295}], desc:'Aromatic slow-roasted black cardamom, cloves, cinnamon and cumin ground fresh.'},
+  {id:'mango-chhundo', name:'Gujarati Mango Chhundo', cat:'Pickles', img:PHOTOS.chhundo, tag:'Popular', spice:'Sweet', level:0, noGarlic:true, sizes:[{label:'250g',price:230},{label:'500g',price:430}], desc:'Sun-cooked grated raw mango preserve sweetened gently with sugar, cumin and mild chilli.'},
+  {id:'gongura-pickle', name:'Gongura Pickle', cat:'Pickles', img:PHOTOS.gongura, tag:'', spice:'Spicy', level:3, noGarlic:false, sizes:[{label:'250g',price:215},{label:'500g',price:395},{label:'1kg',price:740}], desc:'Tangy red sorrel leaves sun-wilted and tempered with garlic and cold-pressed sesame oil.'},
+  {id:'besan-laddu', name:'Besan Laddu', cat:'Sweets', img:PHOTOS.besanLaddu, tag:'Festive favourite', spice:'Sweet', level:0, noGarlic:true, sizes:[{label:'250g',price:250},{label:'500g',price:475}], desc:'Coarse chickpea flour roasted patiently in pure cow ghee and rolled with cashews.'},
+  {id:'jalpai-achar', name:'Bengali Jalpai Achar', cat:'Pickles', img:PHOTOS.jalpai, tag:'', spice:'Medium', level:2, noGarlic:true, sizes:[{label:'250g',price:225},{label:'500g',price:420}], desc:'East Indian pickled olives in tangy jaggery, panch phoron and roasted red chilli.'},
 
-  // POWDERS & PODIS
-  {
-    id:'karivepaku-podi', name:'Karivepaku (Curry Leaf) Podi', cat:'Podis', img:PHOTOS.curryLeafPodi, art:'podi', accent:'#3F6B36',
-    tag:'Bestseller', spice:'Mild', noGarlic:false, inStock:true, bestseller:true,
-    note:'Shade-dried curry leaves roasted with urad dal, tamarind & aromatic spices.',
-    sizes:[{label:'200g', price:170},{label:'400g', price:315}],
-    ingredients:'Fresh curry leaves, black urad dal, chana dal, red chillies, tamarind, garlic, cumin, sea salt.',
-    storage:'Store airtight. Best within 6 months.',
-    pairing:'Sprinkle over hot idlis with ghee or mix into first-bite rice.'
-  },
-  {
-    id:'kandi-podi', name:'Toor Dal Kandi Podi', cat:'Podis', img:PHOTOS.kandiPodi, art:'podi', accent:'#C68526',
-    tag:'Kids Favourite', spice:'Mild', noGarlic:true, inStock:true, bestseller:true,
-    note:'Golden roasted toor & chana dal powder with gentle pepper warmth — great for all ages.',
-    sizes:[{label:'200g', price:160},{label:'400g', price:295}],
-    ingredients:'Toor dal, chana dal, moong dal, cumin, black pepper, mild red chilli, hing, sea salt.',
-    storage:'Keep in a dry jar. Best within 6 months.',
-    pairing:'Warm rice + melted cow ghee + papad.'
-  },
-  {
-    id:'idli-karam', name:'Idli Karam Podi', cat:'Podis', img:PHOTOS.idliKaram, art:'podi', accent:'#9E2A22',
-    tag:'Tiffin Classic', spice:'Spicy', noGarlic:false, inStock:true, bestseller:false,
-    note:'Coarse roasted lentil & sesame powder with Guntur chillies for crisp dosas and soft idlis.',
-    sizes:[{label:'200g', price:175},{label:'400g', price:325}],
-    ingredients:'Guntur red chillies, roasted chana dal, urad dal, white sesame seeds, garlic, sea salt.',
-    storage:'Store in a cool, dry cabinet for 6 months.',
-    pairing:'Idli, dosa, uttapam with sesame oil or ghee.'
-  },
-  {
-    id:'sambar-powder', name:'Homemade Sambar Powder', cat:'Podis', img:PHOTOS.sambarPowder, art:'podi', accent:'#B34720',
-    tag:'Kitchen Essential', spice:'Medium', noGarlic:true, inStock:true, bestseller:false,
-    note:'Freshly roasted coriander, fenugreek & lentils stone-ground in small weekly batches.',
-    sizes:[{label:'200g', price:185},{label:'400g', price:345}],
-    ingredients:'Coriander seeds, Guntur chillies, toor dal, fenugreek, turmeric, cumin, black pepper, curry leaves.',
-    storage:'Keep tightly sealed away from steam. Best within 6 months.',
-    pairing:'Everyday tiffin sambar, drumstick sambar & vegetable stews.'
-  },
+  // Remaining 15 items (total 23: Pickles 8, Masalas 7, Sweets 6, Gift boxes 2)
+  {id:'aged-lime', name:'Aged Lime (Nimmakaya)', cat:'Pickles', img:PHOTOS.nimbu, tag:'No garlic', spice:'Mild', level:1, noGarlic:true, sizes:[{label:'250g',price:200},{label:'500g',price:370},{label:'1kg',price:690}], desc:'Paper-thin yellow limes cured 90 days in lime juice and sea salt — oil-light.'},
+  {id:'tomato-pickle', name:'Sun-Ripe Tomato Pickle', cat:'Pickles', img:PHOTOS.tomato, tag:'', spice:'Medium', level:2, noGarlic:true, sizes:[{label:'250g',price:210},{label:'500g',price:385}], desc:'Country tomatoes reduced slowly with tamarind, mustard and hing.'},
+  {id:'ker-sangri', name:'Rajasthani Ker Sangri Achar', cat:'Pickles', img:PHOTOS.punjabiMango, tag:'Regional', spice:'Medium', level:2, noGarlic:true, sizes:[{label:'250g',price:260},{label:'500g',price:490}], desc:'Desert berries and beans cured with amchur, fennel and pure mustard oil.'},
+  {id:'karivepaku-podi', name:'Karivepaku (Curry Leaf) Podi', cat:'Masalas', img:PHOTOS.curryLeafPodi, tag:'Bestseller', spice:'Mild', level:1, noGarlic:false, sizes:[{label:'200g',price:170},{label:'400g',price:315}], desc:'Shade-dried curry leaves roasted with black urad dal, tamarind and garlic.'},
+  {id:'kandi-podi', name:'Toor Dal Kandi Podi', cat:'Masalas', img:PHOTOS.kandiPodi, tag:'Kids favourite', spice:'Mild', level:1, noGarlic:true, sizes:[{label:'200g',price:160},{label:'400g',price:295}], desc:'Nutty roasted toor and chana dal powder — comforting with hot rice and ghee.'},
+  {id:'idli-karam', name:'Idli Nalla Karam', cat:'Masalas', img:PHOTOS.idliKaram, tag:'', spice:'Spicy', level:3, noGarlic:false, sizes:[{label:'200g',price:175},{label:'400g',price:325}], desc:'Coarse roasted lentil & sesame powder with Guntur chillies for idli and dosa.'},
+  {id:'sambar-powder', name:'Homemade Sambar Powder', cat:'Masalas', img:PHOTOS.sambarPowder, tag:'Kitchen essential', spice:'Medium', level:2, noGarlic:true, sizes:[{label:'200g',price:185},{label:'400g',price:345}], desc:'Coriander seeds, fenugreek and lentils stone-ground weekly in small batches.'},
+  {id:'methia-masala', name:'Gujarati Methia Sambhar Masala', cat:'Masalas', img:PHOTOS.kandiPodi, tag:'Regional', spice:'Medium', level:2, noGarlic:true, sizes:[{label:'150g',price:165},{label:'300g',price:305}], desc:'Split mustard seeds, fenugreek and Kashmiri chilli blend for instant pickles.'},
+  {id:'panch-phoron', name:'Bengali Panch Phoron Blend', cat:'Masalas', img:PHOTOS.sambarPowder, tag:'', spice:'Mild', level:1, noGarlic:true, sizes:[{label:'150g',price:145},{label:'300g',price:270}], desc:'Whole five-spice tempering of nigella, fennel, cumin, fenugreek and mustard.'},
+  {id:'motichoor-laddu', name:'Pure Ghee Motichoor Laddu', cat:'Sweets', img:PHOTOS.ladduPlatter, tag:'Festive favourite', spice:'Sweet', level:0, noGarlic:true, sizes:[{label:'250g',price:270},{label:'500g',price:510}], desc:'Fine golden boondi pearls steeped in saffron syrup and studded with pistachios.'},
+  {id:'mysore-pak', name:'Soft Ghee Mysore Pak', cat:'Sweets', img:PHOTOS.mysorePak, tag:'Bestseller', spice:'Sweet', level:0, noGarlic:true, sizes:[{label:'250g',price:280},{label:'500g',price:530}], desc:'Melt-in-mouth besan fudge slow-cooked in generous pure cow ghee.'},
+  {id:'bellam-sunnunda', name:'Bellam Sunnunda (Urad Laddu)', cat:'Sweets', img:PHOTOS.ravaLaddu, tag:'No refined sugar', spice:'Sweet', level:0, noGarlic:true, sizes:[{label:'250g',price:260},{label:'500g',price:490}], desc:'Roasted black urad dal blended with organic jaggery and cow ghee.'},
+  {id:'coconut-laddu', name:'Fresh Coconut Laddu', cat:'Sweets', img:PHOTOS.coconutLaddu, tag:'', spice:'Sweet', level:0, noGarlic:true, sizes:[{label:'250g',price:220},{label:'500g',price:410}], desc:'Tender grated coconut simmered with green cardamom and pure ghee.'},
+  {id:'box-trio', name:'Taste of India Gift Box (3 Items)', cat:'Gift boxes', img:PHOTOS.giftTwine, tag:'Gift ready', spice:'Mixed', level:0, noGarlic:false, sizes:[{label:'3-Item Box',price:620}], desc:'Punjabi Mango Achar, Punjabi Garam Masala & Besan Laddu in a ribbon gift box.'},
+  {id:'box-festive', name:'Festive Sweets & Pantry Box (4 Items)', cat:'Gift boxes', img:PHOTOS.giftFestive, tag:'Save 12%', spice:'Mixed', level:0, noGarlic:true, sizes:[{label:'4-Item Box',price:840}], desc:'Classic Avakai, Kaju Katli, Aged Lime Pickle & Sambar Powder festive hamper.'}
+];
 
-  // HOMEMADE SWEETS
-  {
-    id:'sunnunda', name:'Bellam Sunnunda (Urad Laddu)', cat:'Sweets', img:PHOTOS.sunnunda, art:'sweet', accent:'#C48832',
-    tag:'Pure Ghee', spice:'Sweet', noGarlic:true, inStock:true, bestseller:true,
-    note:'Slow-roasted whole black urad dal blended with organic jaggery and pure cow ghee.',
-    sizes:[{label:'250g (6 pcs)', price:260},{label:'500g (12 pcs)', price:490}],
-    ingredients:'Roasted urad dal, organic palm/cane jaggery, pure cow ghee, green cardamom.',
-    storage:'Keeps fresh at room temperature in an airtight box for 30 days.',
-    pairing:'Nutritious evening snack for children, new mothers & festive pooja.'
-  },
-  {
-    id:'mysore-pak', name:'Soft Ghee Mysore Pak', cat:'Sweets', img:PHOTOS.mysorePak, art:'sweet', accent:'#E3A634',
-    tag:'Bestseller', spice:'Sweet', noGarlic:true, inStock:true, bestseller:true,
-    note:'Melt-in-mouth gram flour fudge cooked patiently in generous pure cow ghee.',
-    sizes:[{label:'250g', price:280},{label:'500g', price:530}],
-    ingredients:'Fine besan (chickpea flour), pure cow ghee, cane sugar, pinch of cardamom.',
-    storage:'Store airtight in a cool place; enjoy within 20 days.',
-    pairing:'Festive celebrations, tea-time treat, and family visits.'
-  },
-  {
-    id:'besan-laddu', name:'Homemade Besan Laddu', cat:'Sweets', img:PHOTOS.besanLaddu, art:'sweet', accent:'#DEA02C',
-    tag:'Festive Hit', spice:'Sweet', noGarlic:true, inStock:true, bestseller:false,
-    note:'Coarse besan roasted slowly till nutty, hand-rolled with ghee, sugar & cashews.',
-    sizes:[{label:'250g (6 pcs)', price:250},{label:'500g (12 pcs)', price:475}],
-    ingredients:'Coarse besan, pure cow ghee, powdered sugar, roasted cashews, cardamom.',
-    storage:'Stays fresh for 30 days in an airtight container.',
-    pairing:'Festival boxes, school tiffins & housewarming gifts.'
-  },
-  {
-    id:'rava-laddu', name:'Cashew Rava Laddu', cat:'Sweets', img:PHOTOS.ravaLaddu, art:'sweet', accent:'#E8BC66',
-    tag:'Fresh Batch', spice:'Sweet', noGarlic:true, inStock:true, bestseller:false,
-    note:'Fragrant roasted Bombay rava, milk & ghee-fried cashews and raisins.',
-    sizes:[{label:'250g (6 pcs)', price:235},{label:'500g (12 pcs)', price:440}],
-    ingredients:'Semolina (rava), cane sugar, pure ghee, cashews, raisins, green cardamom.',
-    storage:'Best enjoyed within 14 days; keep refrigerated for longer freshness.',
-    pairing:'Evening prasad, festivals & wedding trays.'
-  },
-  {
-    id:'coconut-laddu', name:'Fresh Coconut Laddu', cat:'Sweets', img:PHOTOS.coconutLaddu, art:'sweet', accent:'#B87424',
-    tag:'Soft & Sweet', spice:'Sweet', noGarlic:true, inStock:true, bestseller:false,
-    note:'Tender grated coconut simmered gently with cardamom, milk khoya & pure ghee.',
-    sizes:[{label:'250g (6 pcs)', price:220},{label:'500g (12 pcs)', price:410}],
-    ingredients:'Fresh grated coconut, cane sugar, milk solids, pure cow ghee, cardamom.',
-    storage:'Keep refrigerated; enjoy within 12 days.',
-    pairing:'Festival poojas, guests & family celebrations.'
-  },
-
-  // READY GIFT BOXES
-  {
-    id:'box-trio', name:'Taste of Home Gift Box (3 Items)', cat:'Gift Boxes', img:PHOTOS.giftTwine, art:'gift', accent:'#7A1F2B',
-    tag:'Gift Ready', spice:'Mixed', noGarlic:false, inStock:true, bestseller:true,
-    note:'Includes Mango Avakai (250g), Karivepaku Podi (200g) & Bellam Sunnunda (250g) in a ribbon box.',
-    sizes:[{label:'3-Item Box', price:610}],
-    ingredients:'1 Jar Classic Mango Avakai (250g) + 1 Pack Karivepaku Podi (200g) + 1 Box Bellam Sunnunda (250g) with greeting card.',
-    storage:'Individually sealed jars & sweet box inside a sturdy gift carton.',
-    pairing:'Ideal for sending home-cooked warmth to relatives or hostel students.'
-  },
-  {
-    id:'box-festive', name:'Sweets & Pantry Festive Box (4 Items)', cat:'Gift Boxes', img:PHOTOS.giftFestive, art:'gift', accent:'#7A1F2B',
-    tag:'Save 12%', spice:'Mixed', noGarlic:true, inStock:true, bestseller:false,
-    note:'No-garlic festive hamper: Aged Lime Pickle, Kandi Podi, Soft Mysore Pak & Besan Laddu.',
-    sizes:[{label:'4-Item Festive Box', price:790}],
-    ingredients:'Aged Lime Pickle (250g) + Kandi Podi (200g) + Soft Ghee Mysore Pak (250g) + Besan Laddu (250g).',
-    storage:'Packed in a gold-ribbon festive hamper with bubble-cushioned dividers.',
-    pairing:'Diwali, Sankranti, housewarmings, and family weddings.'
-  }
+const HERO_SLIDES = [
+  {img:PHOTOS.ladduPlatter, title:'10% off your order', subInr:499, code:'MATASHRI10', cta:'Shop now', action:'promo'},
+  {img:PHOTOS.punjabiMango, title:'Regional Indian pickles', sub:'Sun-cured recipes from North, South, East & West.', cta:'Explore pickles', cat:'Pickles'},
+  {img:PHOTOS.garamMasala, title:'Freshly ground masalas', sub:'Roasted weekly in small batches for rich aroma.', cta:'Explore masalas', cat:'Masalas'},
+  {img:PHOTOS.giftFestive, title:'Custom festive gift boxes', sub:'Mix any 3, 4 or 6 jars & sweets and save up to 15%.', cta:'Build a box', route:'#gift-box'}
 ];
 
 const COUPONS = {
-  MATASHRI10: {type:'pct', value:10, min:499, label:'10% off (₹499+)'},
-  AMMA10: {type:'pct', value:10, min:499, label:'10% off (₹499+)'},
-  SWEET50: {type:'flat', value:50, min:399, label:'₹50 off (₹399+)'}
+  MATASHRI10: {type:'pct', value:10, min:499, label:'10% off'},
+  SWEET50: {type:'flat', value:50, min:399, label:'₹50 off'}
 };
 
-/* ---------- State & Storage ---------- */
-const STORAGE_KEY = 'matashri_foods_v1';
+/* ---------- State ---------- */
+const STORAGE_KEY = 'matashri_foods_panindia_v1';
 const defaultState = () => ({
-  cart: [
-    {key:'avakai|250g', id:'avakai', size:'250g', price:230, qty:1},
-    {key:'sunnunda|250g (6 pcs)', id:'sunnunda', size:'250g (6 pcs)', price:260, qty:1}
+  country:'IN',
+  cat:'All items',
+  showAll:false,
+  q:'',
+  heroSlide:0,
+  selectedSize:{},
+  cart:[],
+  wishlist:['punjabi-mango','kaju-katli'],
+  coupon:'',
+  accountTab:'orders',
+  reviews:[
+    {stars:5, text:"A real customer's words about taste and freshness will appear here.", name:'Customer name', place:'City, India', prodId:'punjabi-mango', sample:true},
+    {stars:5, text:"A real customer's words about gifting, packing and delivery will appear here.", name:'Customer name', place:'City, India', prodId:'kaju-katli', sample:true},
+    {stars:4, text:"A real customer's words about ordering from overseas will appear here.", name:'Customer name', place:'City, country', prodId:'besan-laddu', sample:true}
   ],
-  wishlist: ['avakai', 'mysore-pak'],
-  selectedSize: {},
-  coupon: '',
-  shop: {cat:'All', spice:'All', noGarlic:false, sort:'featured', q:''},
-  accountTab: 'orders',
-  profile: {name:'Padma Devi', phone:'+91 98480 54321', email:'padma@example.com'},
-  addresses: [
-    {id:'a1', label:'Home', line:'Door No. 4-55, Gandhi Nagar, Near Post Office', city:'Tenali', pin:'522201', def:true}
+  orders:[
+    {id:'MS-2041', date:'24 Dec 2026', statusIndex:2, country:'India', payment:'Cash on delivery', address:'4-55 Gandhi Nagar, Tenali - 522201', items:[{name:'Punjabi Mango Achar (500g)', qty:1, price:410}, {name:'Kaju Katli (250g)', qty:1, price:340}], total:750}
   ],
-  orders: [
-    {
-      id:'MS-1048',
-      date:'15 Dec 2026',
-      statusIndex:2,
-      payment:'Cash on Delivery',
-      address:'Door No. 4-55, Gandhi Nagar, Tenali - 522201',
-      items:[{name:'Classic Mango Avakai (500g)', qty:1, price:420}, {name:'Soft Ghee Mysore Pak (250g)', qty:1, price:280}],
-      total:760
-    }
-  ],
-  giftBox: {size:3, items:['avakai', 'karivepaku-podi', 'sunnunda'], wrap:'Festive Maroon & Gold Box', note:''},
-  checkout: {name:'Padma Devi', phone:'+91 98480 54321', email:'padma@example.com', address:'Door No. 4-55, Gandhi Nagar, Near Post Office', city:'Tenali', pin:'522201', pay:'Cash on Delivery', err:''}
+  giftBox:{size:3, items:['punjabi-mango','garam-masala','besan-laddu'], wrap:'Festive Maroon & Gold Box', note:''},
+  checkout:{name:'', phone:'', email:'', address:'', city:'', pin:'', pay:'Cash on delivery', err:''}
 });
 
 let state = loadState();
-let pdpState = {id:'', sizeIdx:0, qty:1, tabIdx:0};
-let filtersOpen = false;
+let pdpState = {id:'', sizeIdx:0};
 
 function loadState(){
-  try {
+  try{
     const raw = localStorage.getItem(STORAGE_KEY);
     return raw ? Object.assign(defaultState(), JSON.parse(raw)) : defaultState();
-  } catch(e){ return defaultState(); }
+  }catch(e){ return defaultState(); }
 }
 function saveState(){
-  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch(e){}
+  try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }catch(e){}
 }
 
 const $ = (s, r=document) => r.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
-const rs = n => '₹' + Number(n || 0).toLocaleString('en-IN');
 const getProduct = id => PRODUCTS.find(p => p.id === id);
+const getCountry = () => COUNTRIES.find(c => c.id === state.country) || COUNTRIES[0];
+
+function fmtMoney(inr){
+  const c = getCountry();
+  if(c.id === 'IN') return '₹' + Math.round(inr).toLocaleString('en-IN');
+  const val = (inr * c.rate);
+  return c.sym + (val >= 100 ? Math.round(val) : val.toFixed(2));
+}
 
 let toastTimer;
 function toast(msg){
@@ -720,36 +546,30 @@ function toast(msg){
   el.textContent = msg;
   el.classList.add('show');
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => el.classList.remove('show'), 3200);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
 }
 
-function updateBadges(){
+function updateHeader(){
+  const cSel = $('#countrySel');
+  cSel.innerHTML = COUNTRIES.map(c => `<option value="${c.id}" ${c.id===state.country?'selected':''}>${c.label}</option>`).join('');
+
   const cc = state.cart.reduce((a,b) => a + b.qty, 0);
   const wc = state.wishlist.length;
-  $('#ccount').textContent = cc;
-  const wEl = $('#wcount');
-  wEl.textContent = wc;
-  wEl.hidden = wc === 0;
-  const bBadge = $('#bnav-ccount');
-  if(bBadge){ bBadge.textContent = cc; bBadge.hidden = cc === 0; }
+  const cEl = $('#ccount'), wEl = $('#wcount');
+  cEl.textContent = cc; cEl.hidden = cc === 0;
+  wEl.textContent = wc; wEl.hidden = wc === 0;
+
+  const navItems = ['All items', 'Pickles', 'Masalas', 'Sweets', 'Gift boxes', 'Build your own box'];
+  const route = parseHash().route;
+  $('#navLinks').innerHTML = navItems.map(n => {
+    const active = (n === 'Build your own box' && route === 'gift-box') || (route === 'home' && state.cat === n);
+    return `<button class="nav-btn ${active?'on':''}" data-a="${n==='Build your own box'?'go-gb':'cat'}" data-v="${esc(n)}">${esc(n)}</button>`;
+  }).join('');
 }
 
-function cartTotals(){
-  const subtotal = state.cart.reduce((s, i) => s + i.price * i.qty, 0);
-  let discount = 0, couponMsg = '';
-  const code = (state.coupon || '').toUpperCase().trim();
-  const c = COUPONS[code];
-  if(c){
-    if(subtotal >= c.min){
-      discount = c.type === 'pct' ? Math.round(subtotal * c.value / 100) : c.value;
-      couponMsg = `${code} applied — ${c.label}`;
-    } else {
-      couponMsg = `Add ${rs(c.min - subtotal)} more to use ${code}`;
-    }
-  }
-  const after = Math.max(0, subtotal - discount);
-  const shipping = subtotal === 0 ? 0 : (after >= 799 ? 0 : 60);
-  return {subtotal, discount, shipping, total: after + shipping, code, couponMsg};
+function spiceHtml(p){
+  if(!p.level) return `<span>${esc(p.spice)}</span>`;
+  return `<span class="dots" aria-hidden="true">${[1,2,3].map(i => `<i class="${i<=p.level?'f':''}"></i>`).join('')}</span><span>${esc(p.spice)}</span>`;
 }
 
 function getCartQty(key){
@@ -769,312 +589,232 @@ function changeItemQty(id, sizeLabel, price, delta){
     state.cart[idx].qty += delta;
     if(state.cart[idx].qty <= 0){
       state.cart.splice(idx, 1);
-      toast(`Removed ${p.name} (${sizeLabel})`);
+      toast(`Removed ${p.name}`);
     }
   }
   saveState();
-  updateBadges();
-}
-
-function toggleWish(id){
-  const p = getProduct(id);
-  if(!p) return;
-  const i = state.wishlist.indexOf(id);
-  if(i > -1){ state.wishlist.splice(i, 1); toast(`Removed ${p.name} from Saved`); }
-  else { state.wishlist.push(id); toast(`Saved ${p.name}`); }
-  saveState();
-  updateBadges();
+  updateHeader();
 }
 
 function productCard(p){
   const sIdx = state.selectedSize[p.id] || 0;
   const sz = p.sizes[sIdx] || p.sizes[0];
-  const key = `${p.id}|${sz.label}`;
-  const qty = getCartQty(key);
   const wished = state.wishlist.includes(p.id);
+  const qty = getCartQty(`${p.id}|${sz.label}`);
 
   return `
   <article class="pcard">
-    <div class="pcard-vis">
-      <div class="pcard-top">
-        <span class="pill ${p.cat==='Sweets'?'gold':(p.noGarlic?'green':'pri')}">${esc(p.tag)}</span>
-        <button class="wish-btn" data-a="wish" data-id="${esc(p.id)}" aria-label="Save ${esc(p.name)}">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="${wished?'currentColor':'none'}" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10Z"/></svg>
-        </button>
-      </div>
-      <a href="#p/${esc(p.id)}" style="display:block;width:100%;height:100%">
-        ${photoTag(p.img, p.name, p.art, p.accent)}
-      </a>
+    <div class="pcard-media">
+      <a href="#p/${esc(p.id)}" style="display:block;width:100%;height:100%">${photoTag(p.img, p.name)}</a>
+      <button class="wish-circle ${wished?'on':''}" data-a="wish" data-id="${esc(p.id)}" aria-label="Save ${esc(p.name)}">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="${wished?'currentColor':'none'}" stroke="currentColor" stroke-width="2"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10Z"/></svg>
+      </button>
+      ${p.tag ? `<span class="tag-pill">${esc(p.tag)}</span>` : ''}
     </div>
     <div class="pcard-body">
-      <div style="display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;color:var(--mute)">
-        <span class="veg" title="100% Vegetarian"></span>
-        <span>${esc(p.cat)}</span>
-        <span>&middot;</span>
-        <span>${esc(p.spice)}</span>
-      </div>
       <h3 class="pcard-title"><a href="#p/${esc(p.id)}">${esc(p.name)}</a></h3>
-      <p class="pcard-desc">${esc(p.note)}</p>
-
-      <div class="pack-row">
-        ${p.sizes.map((s, idx) => `
-          <button class="pack-btn ${idx===sIdx?'on':''}" data-a="card-size" data-id="${esc(p.id)}" data-i="${idx}">${esc(s.label)}</button>`).join('')}
+      <div class="pcard-meta"><span class="veg" title="100% Vegetarian"></span>${spiceHtml(p)}</div>
+      <div class="sizes">
+        ${p.sizes.map((s, idx) => `<button class="sz-btn ${idx===sIdx?'on':''}" data-a="card-size" data-id="${esc(p.id)}" data-i="${idx}">${esc(s.label)}</button>`).join('')}
       </div>
-
       <div class="pcard-foot">
-        <span class="price-big">${rs(sz.price)}</span>
+        <span class="pcard-price">${fmtMoney(sz.price)}</span>
         ${qty > 0 ? `
           <div class="stepper">
-            <button data-a="card-qty" data-id="${esc(p.id)}" data-d="-1" aria-label="Decrease quantity">&minus;</button>
+            <button data-a="card-qty" data-id="${esc(p.id)}" data-d="-1" aria-label="Decrease">&minus;</button>
             <span>${qty}</span>
-            <button data-a="card-qty" data-id="${esc(p.id)}" data-d="1" aria-label="Increase quantity">+</button>
+            <button data-a="card-qty" data-id="${esc(p.id)}" data-d="1" aria-label="Increase">+</button>
           </div>` : `
-          <button class="btn sm" data-a="card-qty" data-id="${esc(p.id)}" data-d="1">+ Add</button>`}
+          <button class="btn-pri" data-a="card-qty" data-id="${esc(p.id)}" data-d="1">Add to cart</button>`}
       </div>
     </div>
   </article>`;
 }
 
-/* ---------- Chrome ---------- */
-function renderChrome(route){
-  const navItems = [
-    {label:'Home', href:'#home', match:'home'},
-    {label:'All Items', a:'cat', v:'All', match:'shop-All'},
-    {label:'Homemade Pickles', a:'cat', v:'Pickles', match:'shop-Pickles'},
-    {label:'Powders & Podis', a:'cat', v:'Podis', match:'shop-Podis'},
-    {label:'Homemade Sweets', a:'cat', v:'Sweets', match:'shop-Sweets'},
-    {label:'Gifting Boxes', href:'#gift-box', match:'gift-box'},
-    {label:'How to Order', href:'#help', match:'help'},
-    {label:'Track Order', a:'tab', v:'orders', match:'account'}
-  ];
-
-  const activeKey = route === 'shop' ? `shop-${state.shop.cat}` : route;
-  $('#nav').innerHTML = navItems.map(n => {
-    const cls = `nav-pill ${activeKey===n.match?'on':''}`;
-    if(n.href) return `<a class="${cls}" href="${n.href}">${n.label}</a>`;
-    return `<button class="${cls}" data-a="${n.a}" data-v="${n.v}">${n.label}</button>`;
-  }).join('');
-
-  const bnav = [
-    {label:'Home', href:'#home', match:'home', ic:'M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z'},
-    {label:'Shop', href:'#shop', match:'shop', ic:'M4 6h16M4 12h16M4 18h10'},
-    {label:'Gift Box', href:'#gift-box', match:'gift-box', ic:'M20 12v8H4v-8M2 7h20v5H2zM12 22V7'},
-    {label:'Cart', href:'#cart', match:'cart', ic:'M5 8h14l-1 12H6L5 8Z'}
-  ];
-  $('#bnav').innerHTML = bnav.map(b => `
-    <a href="${b.href}" class="${route===b.match?'on':''}">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="${b.ic}"/></svg>
-      ${b.match==='cart'?'<span class="bnav-badge" id="bnav-ccount" hidden>0</span>':''}
-      <span>${b.label}</span>
-    </a>`).join('');
-
-  updateBadges();
-}
-
 /* ---------- Views ---------- */
 function viewHome(){
-  const bestsellers = PRODUCTS.filter(p => p.bestseller).slice(0, 4);
-  const sweets = PRODUCTS.filter(p => p.cat === 'Sweets').slice(0, 4);
-  const giftBoxes = PRODUCTS.filter(p => p.cat === 'Gift Boxes');
+  const slide = HERO_SLIDES[state.heroSlide] || HERO_SLIDES[0];
+  const slideSub = slide.subInr ? `On orders from ${fmtMoney(slide.subInr)}. Use code ${slide.code}.` : slide.sub;
 
-  return `
-  <section class="hero">
-    <div class="wrap hero-grid">
-      <div>
-        <span class="eyebrow"><span class="veg"></span> Traditional Home Kitchen &middot; Est. Family Recipe</span>
-        <h1 class="h1" style="margin:12px 0 16px">Homemade Pickles, Powders &amp; Sweets — Easy to Order for Every Home.</h1>
-        <p class="mute" style="font-size:17px;max-width:52ch">Fresh small-batch Andhra pickles, aromatic spice podis, pure ghee homemade sweets, and ready-to-send festive gift boxes. Delivered safely to cities, towns &amp; remote PIN codes.</p>
-        <div class="trust-row">
-          <span class="pill green">&#10003; Cash on Delivery</span>
-          <span class="pill gold">&#10003; Pure Cow Ghee &amp; Gingelly Oil</span>
-          <span class="pill">&#10003; Zero Preservatives</span>
-        </div>
-        <div style="display:flex;flex-wrap:wrap;gap:12px">
-          <a class="btn" href="#shop">Browse All Items</a>
-          <a class="btn ghost" href="#gift-box">Build a Gift Box</a>
-        </div>
-      </div>
-      <div class="hero-card">
-        <div class="hero-collage">
-          <div class="hero-tile">${photoTag(PHOTOS.avakai, 'Homemade Mango Avakai Pickle', 'pickle', '#B63426')}<span>Pickles</span></div>
-          <div class="hero-tile">${photoTag(PHOTOS.curryLeafPodi, 'Spices and Podis', 'podi', '#8B3A24')}<span>Powders &amp; Podis</span></div>
-          <div class="hero-tile">${photoTag(PHOTOS.besanLaddu, 'Homemade Besan Laddu', 'sweet', '#E09A27')}<span>Homemade Sweets</span></div>
-          <div class="hero-tile">${photoTag(PHOTOS.giftFestive, 'Festive Gift Box', 'gift', '#7A1F2B')}<span>Gift Boxes</span></div>
-        </div>
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:16px;flex-wrap:wrap">
-          <div>
-            <strong style="font-size:16px">Special Offer: Code <span style="color:var(--pri)">MATASHRI10</span></strong>
-            <p class="mute" style="font-size:13.5px">10% off orders above ₹499 &middot; Free delivery ₹799+</p>
-          </div>
-          <a class="btn sm" href="#shop">Order Now</a>
-        </div>
-      </div>
-    </div>
-  </section>
+  const cats = [
+    {id:'All items', count:PRODUCTS.length, img:PHOTOS.punjabiMango},
+    {id:'Pickles', count:PRODUCTS.filter(p=>p.cat==='Pickles').length, img:PHOTOS.avakai},
+    {id:'Masalas', count:PRODUCTS.filter(p=>p.cat==='Masalas').length, img:PHOTOS.garamMasala},
+    {id:'Sweets', count:PRODUCTS.filter(p=>p.cat==='Sweets').length, img:PHOTOS.besanLaddu},
+    {id:'Gift boxes', count:PRODUCTS.filter(p=>p.cat==='Gift boxes').length, img:PHOTOS.giftTwine}
+  ];
 
-  <section class="sec-sm">
-    <div class="wrap">
-      <div class="sec-head">
-        <div><span class="eyebrow">Shop by Category</span><h2 class="h2" style="margin-top:6px">What Would You Like Today?</h2></div>
-        <a class="btn soft sm" href="#shop">View All (${PRODUCTS.length})</a>
-      </div>
-      <div class="grid-4">
-        ${CATEGORIES.map(c => `
-          <button class="cat-card" data-a="${c.id==='Gift Boxes'?'go':'cat'}" data-v="${c.id==='Gift Boxes'?'#gift-box':esc(c.id)}">
-            <div class="cat-art">${photoTag(c.img, c.title, c.art, c.accent)}</div>
-            <div>
-              <h3 class="h3">${esc(c.title)}</h3>
-              <p class="mute" style="font-size:13.5px;margin-top:4px">${esc(c.sub)}</p>
-            </div>
-            <span style="font-size:13.5px;font-weight:700;color:var(--pri);margin-top:auto">Browse ${esc(c.title)} &rarr;</span>
-          </button>`).join('')}
-      </div>
-    </div>
-  </section>
-
-  <section class="sec-sm band">
-    <div class="wrap">
-      <div class="sec-head">
-        <div><span class="eyebrow">Most Ordered</span><h2 class="h2" style="margin-top:6px">Family Bestsellers</h2></div>
-        <button class="btn ghost sm" data-a="cat" data-v="All">See Full Menu &rarr;</button>
-      </div>
-      <div class="grid-4 cards-2">${bestsellers.map(productCard).join('')}</div>
-    </div>
-  </section>
-
-  <section class="sec-sm">
-    <div class="wrap">
-      <div class="sec-head">
-        <div><span class="eyebrow">Freshly Prepared</span><h2 class="h2" style="margin-top:6px">Pure Ghee Homemade Sweets</h2></div>
-        <button class="btn soft sm" data-a="cat" data-v="Sweets">All Sweets &rarr;</button>
-      </div>
-      <div class="grid-4 cards-2">${sweets.map(productCard).join('')}</div>
-    </div>
-  </section>
-
-  <section class="sec-sm band">
-    <div class="wrap">
-      <div class="sec-head">
-        <div><span class="eyebrow">Festive &amp; Family Gifting</span><h2 class="h2" style="margin-top:6px">Custom &amp; Ready Gift Boxes</h2></div>
-        <a class="btn sm" href="#gift-box">Build Custom Box (Save 10%+)</a>
-      </div>
-      <div class="grid-3">
-        ${giftBoxes.map(productCard).join('')}
-        <div class="pcard" style="background:linear-gradient(135deg,#7A1F2B 0%,#56131C 100%);color:#FFF9F2;border-color:#7A1F2B">
-          <div class="pcard-vis" style="border-bottom-color:rgba(255,255,255,.15)">
-            ${photoTag(PHOTOS.giftFestive, 'Create Your Own Gift Box', 'gift', '#7A1F2B')}
-          </div>
-          <div class="pcard-body">
-            <span class="pill gold" style="align-self:flex-start">Mix &amp; Match</span>
-            <h3 class="pcard-title" style="color:#fff">Create Your Own Gift Box</h3>
-            <p style="font-size:14px;color:#F3DFDF">Choose 3, 4, or 6 items across Pickles, Powders &amp; Sweets. Includes ribbon packing, personal note &amp; up to 15% savings.</p>
-            <div class="pcard-foot" style="border-top-color:rgba(255,255,255,.18)">
-              <span style="font-weight:700">From ₹520</span>
-              <a class="btn sm" style="background:#FFF9F2;color:#7A1F2B;border-color:#FFF9F2" href="#gift-box">Start Building &rarr;</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec-sm">
-    <div class="wrap">
-      <div class="sec-head">
-        <div><span class="eyebrow">Simple Ordering</span><h2 class="h2" style="margin-top:6px">How to Order in 3 Easy Steps</h2></div>
-        <a class="btn soft sm" href="#help">Need Help?</a>
-      </div>
-      <div class="steps-grid">
-        <div class="step-box">
-          <span class="step-num">1</span>
-          <h3 class="h3" style="margin-bottom:8px">Pick Items &amp; Pack Size</h3>
-          <p class="mute" style="font-size:14.5px">Select 250g, 500g or 1kg packs directly on any card, or assemble a custom gift box.</p>
-        </div>
-        <div class="step-box">
-          <span class="step-num">2</span>
-          <h3 class="h3" style="margin-bottom:8px">Enter Your Village / City PIN</h3>
-          <p class="mute" style="font-size:14.5px">We deliver reliably across metros, towns, and remote PIN codes using leak-proof packing.</p>
-        </div>
-        <div class="step-box">
-          <span class="step-num">3</span>
-          <h3 class="h3" style="margin-bottom:8px">Pay Safely or Choose COD</h3>
-          <p class="mute" style="font-size:14.5px">Pay with Cash on Delivery, UPI (GPay / PhonePe), Card, or place your order on WhatsApp.</p>
-        </div>
-      </div>
-    </div>
-  </section>`;
-}
-
-function viewShop(){
-  const s = state.shop;
-  const cats = ['All', 'Pickles', 'Podis', 'Sweets', 'Gift Boxes'];
-  const q = (s.q || '').trim().toLowerCase();
-
-  let list = PRODUCTS.filter(p => {
-    if(s.cat !== 'All' && p.cat !== s.cat) return false;
-    if(s.spice !== 'All' && p.spice !== s.spice) return false;
-    if(s.noGarlic && !p.noGarlic) return false;
-    if(q && !(p.name + ' ' + p.cat + ' ' + p.note + ' ' + p.ingredients).toLowerCase().includes(q)) return false;
+  const q = (state.q || '').trim().toLowerCase();
+  const filtered = PRODUCTS.filter(p => {
+    if(state.cat !== 'All items' && p.cat !== state.cat) return false;
+    if(q && !(p.name + ' ' + p.cat + ' ' + p.desc).toLowerCase().includes(q)) return false;
     return true;
   });
 
-  if(s.sort === 'low') list.sort((a,b) => a.sizes[0].price - b.sizes[0].price);
-  else if(s.sort === 'high') list.sort((a,b) => b.sizes[0].price - a.sizes[0].price);
-  else if(s.sort === 'az') list.sort((a,b) => a.name.localeCompare(b.name));
-  else list.sort((a,b) => Number(b.bestseller) - Number(a.bestseller));
+  const visible = (state.cat === 'All items' && !q && !state.showAll) ? filtered.slice(0, 8) : filtered;
+  const avg = (state.reviews.reduce((s,r) => s + r.stars, 0) / state.reviews.length).toFixed(1);
 
   return `
-  <section class="sec-sm">
+  <section class="hero">
+    <div class="hero-left">
+      <h1>Homemade taste from every corner of India</h1>
+      <p>Pickles, masalas and sweets in small batches, with recipes from North, South, West and East India. Delivered across India and overseas.</p>
+      <div class="hero-btns">
+        <button class="btn-sand" data-a="scroll-shop">Start shopping</button>
+        <a class="btn-hero-out" href="#gift-box">Build a gift box</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      ${photoTag(slide.img, slide.title)}
+      <div class="hero-arrows">
+        <button class="h-arr" data-a="slide" data-d="-1" aria-label="Previous slide">&lsaquo;</button>
+        <button class="h-arr" data-a="slide" data-d="1" aria-label="Next slide">&rsaquo;</button>
+      </div>
+      <div class="hero-float">
+        <h2>${esc(slide.title)}</h2>
+        <p>${esc(slideSub)}</p>
+        <button class="btn-pri" data-a="slide-cta">${esc(slide.cta)}</button>
+      </div>
+      <div class="hero-dots">
+        ${HERO_SLIDES.map((_, i) => `<button class="hdot ${i===state.heroSlide?'on':''}" data-a="slide-to" data-i="${i}" aria-label="Slide ${i+1}"></button>`).join('')}
+      </div>
+    </div>
+  </section>
+
+  <div class="trust-strip">
+    <div class="wrap trust-in">
+      <span class="trust-item">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="6" width="13" height="10" rx="1"/><path d="M15 9h4l3 3v4h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg>
+        Delivery across India and overseas
+      </span>
+      <span class="trust-item">&#10003; Cash on delivery in India</span>
+      <span class="trust-item">&#10003; 100% vegetarian</span>
+      <span class="trust-item">&#10003; No preservatives</span>
+    </div>
+  </div>
+
+  <section class="sec" id="shop-section">
     <div class="wrap">
-      <div class="sec-head">
-        <div><span class="eyebrow">Fresh Homemade Menu</span><h1 class="h2" style="margin-top:6px">${s.cat==='All'?'All Pickles, Powders, Sweets &amp; Boxes':esc(s.cat)}</h1></div>
-        <a class="btn ghost sm" href="#gift-box">Build a Custom Gift Box</a>
+      <h2 class="sec-h">Shop our foods</h2>
+      <div class="cat-pills">
+        ${cats.map(c => `
+          <button class="cat-pill ${state.cat===c.id?'on':''}" data-a="cat" data-v="${esc(c.id)}">
+            <span class="cat-pill-img">${photoTag(c.img, c.id)}</span>
+            <span><strong>${esc(c.id)}</strong><span>${c.count} items</span></span>
+          </button>`).join('')}
       </div>
 
-      <div class="shop-layout">
-        <aside class="filter-box ${filtersOpen?'open':''}" aria-label="Filters">
-          <div>
-            <h3>Category</h3>
-            ${cats.map(c => {
-              const cnt = c==='All' ? PRODUCTS.length : PRODUCTS.filter(p=>p.cat===c).length;
-              return `<button class="f-btn ${s.cat===c?'on':''}" data-a="fcat" data-v="${esc(c)}"><span>${esc(c)}</span><span class="mute">${cnt}</span></button>`;
-            }).join('')}
-          </div>
-          <div>
-            <h3>Taste / Spice</h3>
-            ${['All', 'Mild', 'Medium', 'Spicy', 'Sweet'].map(sp => `
-              <button class="f-btn ${s.spice===sp?'on':''}" data-a="fspice" data-v="${sp}"><span>${sp==='All'?'All Tastes':sp}</span></button>`).join('')}
-          </div>
-          <div>
-            <h3>Dietary</h3>
-            <label class="chk"><input type="checkbox" data-a="fgarlic" ${s.noGarlic?'checked':''}><span>No Onion / No Garlic Only</span></label>
-          </div>
-          <button class="btn soft sm full" data-a="freset">Show All Items</button>
-        </aside>
+      ${q ? `<div style="margin-bottom:16px;display:flex;align-items:center;gap:10px"><span class="sample-pill">Showing results for "${esc(state.q)}" (${filtered.length})</span><button class="btn-out" style="height:30px;padding:0 12px;font-size:12px" data-a="clear-q">Clear</button></div>` : ''}
 
+      ${visible.length ? `<div class="pgrid">${visible.map(productCard).join('')}</div>` : `
+        <div class="panel" style="text-align:center;padding:36px">
+          <p style="font-weight:700;margin-bottom:12px">No foods matched your search.</p>
+          <button class="btn-pri" data-a="clear-q">Show all items</button>
+        </div>`}
+
+      ${(state.cat === 'All items' && !q && filtered.length > 8) ? `
+        <div class="see-all-wrap">
+          <button class="btn-out" data-a="toggle-all">${state.showAll ? 'Show top 8 items' : `See all ${filtered.length} items`}</button>
+        </div>` : ''}
+    </div>
+  </section>
+
+  <section class="reviews-band" id="reviews-section">
+    <div class="wrap">
+      <div class="rev-head">
         <div>
-          <div class="toolbar">
-            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-              <button class="btn soft sm mob-filter-toggle" data-a="toggle-filters">${filtersOpen?'Hide Filters':'Filters'}</button>
-              <strong>Showing ${list.length} ${list.length===1?'item':'items'}</strong>
-              ${q ? `<span class="pill pri">Search: "${esc(s.q)}" <button data-a="clearq" style="border:0;background:none;font-weight:700;padding:0 2px">&times;</button></span>` : ''}
-            </div>
-            <label style="display:flex;align-items:center;gap:8px;font-size:14px">
-              <span class="mute">Sort by:</span>
-              <select class="field" id="sortSel" style="min-height:40px;width:auto">
-                <option value="featured" ${s.sort==='featured'?'selected':''}>Popular First</option>
-                <option value="low" ${s.sort==='low'?'selected':''}>Price: Low to High</option>
-                <option value="high" ${s.sort==='high'?'selected':''}>Price: High to Low</option>
-                <option value="az" ${s.sort==='az'?'selected':''}>Name: A to Z</option>
-              </select>
-            </label>
+          <h2 class="sec-h" style="margin-bottom:4px">Customer reviews</h2>
+          <div class="rev-stat">
+            <strong>${avg}</strong>
+            <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+            <span style="color:var(--mute)">${state.reviews.length} ${state.reviews.length===3?'sample reviews':'reviews'}</span>
           </div>
+        </div>
+        <button class="btn-out" data-a="open-rev">Write a review</button>
+      </div>
 
-          ${list.length ? `<div class="grid-3 cards-2">${list.map(productCard).join('')}</div>` : `
-            <div class="panel" style="text-align:center;padding:40px 20px">
-              <p style="font-size:18px;font-weight:600;margin-bottom:12px">No items matched your selection.</p>
-              <button class="btn sm" data-a="freset">Reset Filters</button>
-            </div>`}
+      <div class="rev-grid">
+        ${state.reviews.slice(0, 6).map(r => {
+          const p = getProduct(r.prodId) || PRODUCTS[0];
+          const stars = '&#9733;'.repeat(r.stars) + '<span style="color:#DDD3C8">' + '&#9733;'.repeat(5 - r.stars) + '</span>';
+          return `
+          <article class="rev-card">
+            <div class="rev-top">
+              <span class="stars">${stars}</span>
+              ${r.sample ? '<span class="sample-pill">Sample</span>' : '<span class="sample-pill" style="background:var(--green-tint);color:var(--green)">Verified</span>'}
+            </div>
+            <p class="rev-text">${esc(r.text)}</p>
+            <div class="rev-user">
+              <span class="rev-avatar">${esc((r.name || 'C')[0].toUpperCase())}</span>
+              <div>
+                <strong style="display:block;font-size:13.5px">${esc(r.name)}</strong>
+                <span style="font-size:12px;color:var(--mute)">${esc(r.place)}</span>
+              </div>
+            </div>
+            <a class="rev-prod" href="#p/${esc(p.id)}">
+              ${photoTag(p.img, p.name)}
+              <span>${esc(p.name)}</span>
+            </a>
+          </article>`;
+        }).join('')}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="how-section">
+    <div class="wrap info-grid">
+      <div>
+        <h2 class="sec-h" style="margin-bottom:6px">Ordering is simple</h2>
+        <div class="simple-list">
+          <div class="simple-row">
+            <span class="simple-ico" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg>
+            </span>
+            <div>
+              <strong>Pick your items</strong>
+              <p>Choose a pack size and tap Add. Change the quantity any time.</p>
+            </div>
+          </div>
+          <div class="simple-row">
+            <span class="simple-ico" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="13" height="10" rx="1"/><path d="M15 9h4l3 3v4h-7z"/><circle cx="7" cy="18" r="1.5"/><circle cx="18" cy="18" r="1.5"/></svg>
+            </span>
+            <div>
+              <strong>Tell us where to send it</strong>
+              <p>Choose your country, then add your name, number and address. No account needed.</p>
+            </div>
+          </div>
+          <div class="simple-row">
+            <span class="simple-ico" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 12 2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg>
+            </span>
+            <div>
+              <strong>Pay your way</strong>
+              <p>Cash on delivery, UPI or card in India. Card for orders from overseas.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="sec-h" style="margin-bottom:6px">Common questions</h2>
+        <div class="faq-list">
+          <details open>
+            <summary>Do you deliver to villages and remote PIN codes?</summary>
+            <p>Yes. We ship across India to metro cities, taluk towns and rural PIN codes, in leak-proof double-sealed jars.</p>
+          </details>
+          <details>
+            <summary>Do you deliver outside India?</summary>
+            <p>Yes. Switch the Deliver to selector at the top to USA, UK, UAE, Singapore or Australia to view prices and ship internationally.</p>
+          </details>
+          <details>
+            <summary>How much is delivery?</summary>
+            <p>Delivery in India is free on orders from ${fmtMoney(799)}, or ${fmtMoney(60)} flat for smaller baskets. International shipping is calculated by country.</p>
+          </details>
+          <details>
+            <summary>Is everything vegetarian?</summary>
+            <p>Yes. Every pickle, masala, podi and sweet is prepared in a 100% vegetarian kitchen with zero artificial preservatives.</p>
+          </details>
         </div>
       </div>
     </div>
@@ -1083,92 +823,58 @@ function viewShop(){
 
 function viewProduct(id){
   const p = getProduct(id) || PRODUCTS[0];
-  if(pdpState.id !== p.id) pdpState = {id:p.id, sizeIdx:0, qty:1, tabIdx:0};
+  if(pdpState.id !== p.id) pdpState = {id:p.id, sizeIdx:state.selectedSize[p.id] || 0};
   const sz = p.sizes[pdpState.sizeIdx] || p.sizes[0];
+  const qty = getCartQty(`${p.id}|${sz.label}`);
   const wished = state.wishlist.includes(p.id);
-  const related = PRODUCTS.filter(x => x.id !== p.id && x.cat === p.cat).concat(PRODUCTS.filter(x => x.cat !== p.cat)).slice(0, 4);
-
-  const views = [
-    {label:'Dish / Pack', img:p.img, art:p.art, accent:p.accent},
-    {label:'Spices', img:PHOTOS.curryLeafPodi, art:'podi', accent:'#8B3A24'},
-    {label:'Gift Box', img:PHOTOS.giftFestive, art:'gift', accent:'#7A1F2B'}
-  ];
-  const activeV = views[pdpState.tabIdx] || views[0];
+  const related = PRODUCTS.filter(x => x.id !== p.id && x.cat === p.cat).slice(0, 4);
 
   return `
-  <section class="sec-sm">
+  <section class="page-wrap">
     <div class="wrap">
-      <p style="margin-bottom:20px"><a class="btn soft sm" href="#shop">&larr; Back to All Items</a></p>
-      <div class="pdp-grid">
-        <div>
-          <div class="pdp-stage">${photoTag(activeV.img, p.name, activeV.art, activeV.accent)}</div>
-          <div class="thumbs">
-            ${views.map((v, i) => `
-              <button class="thumb-btn ${i===pdpState.tabIdx?'on':''}" data-a="pdp-tab" data-i="${i}">
-                ${photoTag(v.img, v.label, v.art, v.accent)}
-                <span>${v.label}</span>
-              </button>`).join('')}
-          </div>
+      <p style="margin-bottom:18px"><a class="btn-out" style="height:36px;padding:0 14px" href="#home">&larr; Back to Shop</a></p>
+      <div class="split-2">
+        <div class="panel" style="padding:0;overflow:hidden">
+          <div style="aspect-ratio:4/3;background:var(--soft)">${photoTag(p.img, p.name)}</div>
         </div>
-
-        <div class="panel">
-          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+        <div class="panel" style="display:grid;gap:14px">
+          <div class="pcard-meta">
             <span class="veg"></span>
-            <span class="pill pri">${esc(p.cat)}</span>
-            <span class="pill gold">${esc(p.spice)}</span>
-            ${p.noGarlic ? '<span class="pill green">No Onion / Garlic</span>' : ''}
+            <span class="sample-pill">${esc(p.cat)}</span>
+            ${spiceHtml(p)}
           </div>
-          <h1 class="h2">${esc(p.name)}</h1>
-          <p style="font-size:26px;font-weight:700;color:var(--pri);margin:12px 0">${rs(sz.price)} <span class="mute" style="font-size:15px;font-weight:500">/ ${esc(sz.label)}</span></p>
-          <p class="mute" style="margin-bottom:22px">${esc(p.note)}</p>
-
-          <div style="margin-bottom:20px">
-            <div style="font-size:13.5px;font-weight:700;margin-bottom:8px">Choose Pack Size:</div>
-            <div class="chip-group">
-              ${p.sizes.map((s, i) => `<button class="chip ${i===pdpState.sizeIdx?'on':''}" data-a="pdp-size" data-i="${i}">${esc(s.label)} &middot; ${rs(s.price)}</button>`).join('')}
+          <h1 style="font-size:30px;font-weight:800">${esc(p.name)}</h1>
+          <div style="font-size:24px;font-weight:800;color:var(--pri)">${fmtMoney(sz.price)} <span style="font-size:14px;font-weight:500;color:var(--mute)">/ ${esc(sz.label)}</span></div>
+          <p style="color:var(--mute)">${esc(p.desc)}</p>
+          <div>
+            <div style="font-size:13px;font-weight:700;margin-bottom:8px">Choose pack size</div>
+            <div class="sizes">
+              ${p.sizes.map((s, i) => `<button class="sz-btn ${i===pdpState.sizeIdx?'on':''}" style="height:36px;padding:0 14px;font-size:13.5px" data-a="pdp-size" data-i="${i}">${esc(s.label)} &middot; ${fmtMoney(s.price)}</button>`).join('')}
             </div>
           </div>
-
-          <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:24px">
-            <div class="stepper" style="height:48px">
-              <button style="height:46px;width:42px" data-a="pdp-qty" data-d="-1" aria-label="Decrease">&minus;</button>
-              <span style="min-width:34px;font-size:16px">${pdpState.qty}</span>
-              <button style="height:46px;width:42px" data-a="pdp-qty" data-d="1" aria-label="Increase">+</button>
-            </div>
-            <button class="btn" style="flex:1;min-width:200px" data-a="pdp-add">Add to Cart &middot; ${rs(sz.price * pdpState.qty)}</button>
-            <button class="btn ghost sm" data-a="wish" data-id="${esc(p.id)}">${wished?'Saved':'Save'}</button>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:6px">
+            ${qty > 0 ? `
+              <div class="stepper" style="height:44px">
+                <button style="height:42px;width:38px" data-a="card-qty" data-id="${esc(p.id)}" data-d="-1">&minus;</button>
+                <span style="min-width:30px">${qty}</span>
+                <button style="height:42px;width:38px" data-a="card-qty" data-id="${esc(p.id)}" data-d="1">+</button>
+              </div>
+              <a class="btn-pri" style="height:44px;padding:0 22px" href="#cart">Go to cart</a>` : `
+              <button class="btn-pri" style="height:44px;padding:0 24px;font-size:14px" data-a="card-qty" data-id="${esc(p.id)}" data-d="1">Add to cart &middot; ${fmtMoney(sz.price)}</button>`}
+            <button class="btn-out" style="height:44px" data-a="wish" data-id="${esc(p.id)}">${wished?'Saved':'Save'}</button>
           </div>
-
-          <details open><summary>Ingredients</summary><p>${esc(p.ingredients)}</p></details>
-          <details><summary>Storage &amp; Shelf Life</summary><p>${esc(p.storage)}</p></details>
-          <details><summary>Best Served With</summary><p>${esc(p.pairing)}</p></details>
-          <details><summary>Safe Delivery &amp; Payment</summary><p>Leak-proof sealed jars &amp; food-grade sweet boxes. Cash on Delivery &amp; UPI accepted across towns and villages.</p></details>
         </div>
       </div>
-    </div>
-  </section>
 
-  <section class="sec-sm band">
-    <div class="wrap">
-      <div class="sec-head">
-        <div><span class="eyebrow">You May Also Like</span><h2 class="h2" style="margin-top:6px">Add More From Our Kitchen</h2></div>
-      </div>
-      <div class="grid-4 cards-2">${related.map(productCard).join('')}</div>
+      <h2 class="sec-h" style="margin-top:44px;font-size:24px">More ${esc(p.cat)}</h2>
+      <div class="pgrid">${related.map(productCard).join('')}</div>
     </div>
-  </section>
-
-  <div class="mob-pbar">
-    <div>
-      <strong style="font-size:18px;color:var(--pri)">${rs(sz.price * pdpState.qty)}</strong>
-      <div class="mute" style="font-size:12px">${esc(sz.label)} &times; ${pdpState.qty}</div>
-    </div>
-    <button class="btn sm" style="flex:1;max-width:220px" data-a="pdp-add">Add to Cart</button>
-  </div>`;
+  </section>`;
 }
 
 function viewGiftBox(){
   const gb = state.giftBox;
-  const pickable = PRODUCTS.filter(p => p.cat !== 'Gift Boxes');
+  const pickable = PRODUCTS.filter(p => p.cat !== 'Gift boxes');
   const selected = gb.items.map(getProduct).filter(Boolean);
   const rawTotal = selected.reduce((s,p) => s + p.sizes[0].price, 0);
   const pct = gb.size === 3 ? 10 : (gb.size === 4 ? 12 : 15);
@@ -1176,88 +882,57 @@ function viewGiftBox(){
   const boxTotal = rawTotal - discount;
 
   return `
-  <section class="sec-sm">
+  <section class="page-wrap">
     <div class="wrap">
-      <div class="sec-head">
-        <div><span class="eyebrow">Custom Gifting Boxes</span><h1 class="h2" style="margin-top:6px">Build a Homemade Gift Box</h1></div>
-        <span class="pill gold">Pick ${gb.size} items to save ${pct}% automatically</span>
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px">
+        <h1 class="sec-h" style="margin:0">Build your own gift box</h1>
+        <span class="sample-pill">Pick ${gb.size} items to save ${pct}%</span>
       </div>
-
       <div class="split-2">
-        <div style="display:flex;flex-direction:column;gap:28px">
+        <div style="display:grid;gap:20px">
           <div class="panel">
-            <h2 class="h3" style="margin-bottom:14px">Step 1: Choose Box Size</h2>
-            <div class="chip-group">
+            <strong style="display:block;margin-bottom:10px">1. Choose box size</strong>
+            <div style="display:flex;flex-wrap:wrap;gap:10px">
               ${[{sz:3,d:'10% off'},{sz:4,d:'12% off'},{sz:6,d:'15% off'}].map(b => `
-                <button class="chip ${gb.size===b.sz?'on':''}" data-a="gb-size" data-v="${b.sz}">${b.sz}-Item Box (${b.d})</button>`).join('')}
+                <button class="sz-btn ${gb.size===b.sz?'on':''}" style="height:40px;padding:0 16px;font-size:13.5px" data-a="gb-size" data-v="${b.sz}">${b.sz} items (${b.d})</button>`).join('')}
             </div>
           </div>
-
           <div class="panel">
-            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:16px">
-              <h2 class="h3">Step 2: Pick Any ${gb.size} Pickles, Powders or Sweets</h2>
-              <span class="pill pri">${gb.items.length} of ${gb.size} selected</span>
+            <div style="display:flex;justify-content:space-between;margin-bottom:14px">
+              <strong>2. Pick ${gb.size} items</strong>
+              <span class="sample-pill">${gb.items.length} / ${gb.size} selected</span>
             </div>
-            <div class="grid-2">
+            <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px">
               ${pickable.map(p => {
-                const count = gb.items.filter(x => x === p.id).length;
+                const cnt = gb.items.filter(x => x === p.id).length;
                 return `
-                <div style="border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;gap:12px;align-items:center;background:var(--bg)">
-                  <div style="width:64px;height:64px;border-radius:10px;background:var(--soft);display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0">
-                    ${photoTag(p.img, p.name, p.art, p.accent)}
-                  </div>
+                <div style="border:1px solid var(--line);border-radius:10px;padding:10px;display:flex;align-items:center;gap:10px">
+                  <img src="${esc(p.img)}" alt="" style="width:48px;height:48px;border-radius:8px;object-fit:cover">
                   <div style="flex:1;min-width:0">
-                    <div style="font-size:11.5px;font-weight:700;color:var(--pri)">${esc(p.cat)} &middot; ${esc(p.sizes[0].label)}</div>
-                    <strong style="font-size:15px;display:block">${esc(p.name)}</strong>
-                    <div style="display:flex;align-items:center;justify-content:space-between;margin-top:6px">
-                      <span style="font-weight:700">${rs(p.sizes[0].price)}</span>
-                      <div style="display:flex;align-items:center;gap:6px">
-                        ${count ? `<button class="btn soft sm" style="min-height:32px;padding:0 10px" data-a="gb-rem" data-id="${esc(p.id)}">&minus;</button><strong>${count}</strong>` : ''}
-                        <button class="btn sm" style="min-height:32px;padding:0 12px" data-a="gb-add" data-id="${esc(p.id)}" ${gb.items.length>=gb.size?'disabled':''}>+ Add</button>
-                      </div>
-                    </div>
+                    <strong style="font-size:13px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(p.name)}</strong>
+                    <span style="font-size:12px;color:var(--mute)">${fmtMoney(p.sizes[0].price)}</span>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:5px">
+                    ${cnt ? `<button class="btn-out" style="height:28px;padding:0 8px" data-a="gb-rem" data-id="${esc(p.id)}">&minus;</button><strong style="font-size:12px">${cnt}</strong>` : ''}
+                    <button class="btn-pri" style="height:28px;padding:0 10px" data-a="gb-add" data-id="${esc(p.id)}" ${gb.items.length>=gb.size?'disabled':''}>+</button>
                   </div>
                 </div>`;
               }).join('')}
             </div>
           </div>
-
-          <div class="panel">
-            <h2 class="h3" style="margin-bottom:14px">Step 3: Box Packing &amp; Greeting Message</h2>
-            <div style="display:grid;gap:14px">
-              <label class="fld">Gift Box Style
-                <select class="field" id="gbWrap">
-                  ${['Festive Maroon & Gold Box', 'Traditional Kraft & Twine Box', 'Wedding Return Gift Box'].map(w => `<option ${gb.wrap===w?'selected':''}>${w}</option>`).join('')}
-                </select>
-              </label>
-              <label class="fld">Personal Card Message (Optional)
-                <input class="field" id="gbNote" type="text" maxlength="140" value="${esc(gb.note)}" placeholder="e.g., Sending homemade love &amp; sweets to you!">
-              </label>
-            </div>
-          </div>
         </div>
-
-        <aside class="summary-box">
-          <div style="background:var(--surface);border-radius:12px;overflow:hidden;height:170px;border:1px solid var(--line)">
-            ${photoTag(PHOTOS.giftFestive, 'Custom Gift Box', 'gift', '#7A1F2B')}
+        <aside class="panel" style="display:grid;gap:14px;background:var(--blush)">
+          <h3 style="font-size:20px;font-weight:800">Your ${gb.size}-item box</h3>
+          <label class="fld">Gift note (optional)
+            <input class="field" id="gbNote" value="${esc(gb.note)}" placeholder="Warm wishes from home!">
+          </label>
+          <div style="font-size:14px;display:grid;gap:6px;border-top:1px solid var(--line);padding-top:12px">
+            <div style="display:flex;justify-content:space-between"><span>Items subtotal</span><strong>${fmtMoney(rawTotal)}</strong></div>
+            <div style="display:flex;justify-content:space-between"><span>Box savings (${pct}%)</span><strong style="color:var(--green)">&minus; ${fmtMoney(discount)}</strong></div>
+            <div style="display:flex;justify-content:space-between;font-size:18px;font-weight:800;padding-top:8px;border-top:1px solid var(--line)"><span>Box total</span><span>${fmtMoney(boxTotal)}</span></div>
           </div>
-          <h2 class="h3">Your ${gb.size}-Item Gift Box</h2>
-          ${selected.length ? `
-            <ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;font-size:14px">
-              ${selected.map((p, idx) => `
-                <li style="display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--surface);padding:8px 12px;border-radius:8px;border:1px solid var(--line)">
-                  <span>${esc(p.name)} (${esc(p.sizes[0].label)})</span>
-                  <span style="display:flex;align-items:center;gap:8px"><strong>${rs(p.sizes[0].price)}</strong><button data-a="gb-del" data-i="${idx}" style="border:0;background:none;font-weight:700;color:var(--pri)" aria-label="Remove">&times;</button></span>
-                </li>`).join('')}
-            </ul>` : `<p class="mute" style="font-size:14px">Pick items on the left to fill your gift box.</p>`}
-
-          <dl class="tot-list">
-            <div><dt>Items Total</dt><dd>${rs(rawTotal)}</dd></div>
-            <div><dt>Gift Box Savings (${pct}%)</dt><dd style="color:var(--green)">&minus; ${rs(discount)}</dd></div>
-            <div class="grand"><dt>Box Price</dt><dd>${rs(boxTotal)}</dd></div>
-          </dl>
-          <button class="btn full" data-a="gb-cart" ${selected.length===gb.size?'':'disabled'}>
-            ${selected.length===gb.size ? `Add Gift Box to Cart · ${rs(boxTotal)}` : `Pick ${gb.size - selected.length} More Item(s)`}
+          <button class="btn-pri" style="height:44px" data-a="gb-cart" ${selected.length===gb.size?'':'disabled'}>
+            ${selected.length===gb.size ? `Add box to cart · ${fmtMoney(boxTotal)}` : `Select ${gb.size - selected.length} more item(s)`}
           </button>
         </aside>
       </div>
@@ -1265,102 +940,75 @@ function viewGiftBox(){
   </section>`;
 }
 
-function viewHelp(){
-  return `
-  <section class="sec-sm">
-    <div class="wrap">
-      <div class="sec-head">
-        <div><span class="eyebrow">Easy Guide</span><h1 class="h2" style="margin-top:6px">Ordering Made Simple for Everyone</h1></div>
-      </div>
-      <div class="steps-grid" style="margin-bottom:28px">
-        <div class="step-box">
-          <span class="step-num">1</span>
-          <h3 class="h3" style="margin-bottom:8px">Choose &amp; Tap "+ Add"</h3>
-          <p class="mute" style="font-size:14.5px">Select weight (250g, 500g, 1kg) and tap "+ Add". Adjust quantity anytime with + and −.</p>
-        </div>
-        <div class="step-box">
-          <span class="step-num">2</span>
-          <h3 class="h3" style="margin-bottom:8px">Cash on Delivery Supported</h3>
-          <p class="mute" style="font-size:14.5px">Not comfortable paying online? Select Cash on Delivery at checkout and pay when the box arrives.</p>
-        </div>
-        <div class="step-box">
-          <span class="step-num">3</span>
-          <h3 class="h3" style="margin-bottom:8px">Or Order via WhatsApp</h3>
-          <p class="mute" style="font-size:14.5px">Tap the green "WhatsApp Order" button at the bottom right to send your list directly to our kitchen.</p>
-        </div>
-      </div>
-
-      <div class="panel">
-        <h2 class="h3" style="margin-bottom:14px">Common Questions</h2>
-        <details open><summary>Do you deliver to villages and remote PIN codes?</summary><p>Yes. We ship across India to metro cities, taluk towns, and rural PIN codes using leak-proof double-sealed jars.</p></details>
-        <details><summary>Are the pickles and sweets 100% vegetarian and homemade?</summary><p>Yes. Everything is prepared in a pure vegetarian home-style kitchen with zero artificial colours or preservatives.</p></details>
-        <details><summary>Can I send a Gift Box to another family's address?</summary><p>Yes! Build a box on the Gift Box page, write your greeting message, and enter their delivery address and PIN at checkout.</p></details>
-      </div>
-    </div>
-  </section>`;
+function cartTotals(){
+  const c = getCountry();
+  const sub = state.cart.reduce((s,i) => s + i.price * i.qty, 0);
+  let disc = 0, msg = '';
+  const code = (state.coupon || '').toUpperCase().trim();
+  const cp = COUPONS[code];
+  if(cp){
+    if(sub >= cp.min){
+      disc = cp.type === 'pct' ? Math.round(sub * cp.value / 100) : cp.value;
+      msg = `${code} applied (${cp.label})`;
+    } else msg = `Add ${fmtMoney(cp.min - sub)} more for ${code}`;
+  }
+  const after = Math.max(0, sub - disc);
+  const ship = sub === 0 ? 0 : (after >= c.freeMin ? 0 : c.ship);
+  return {sub, disc, ship, total: after + ship, msg};
 }
 
 function viewCart(){
   const t = cartTotals();
   return `
-  <section class="sec-sm">
+  <section class="page-wrap">
     <div class="wrap">
-      <div class="sec-head">
-        <div><span class="eyebrow">Step 1 of 2</span><h1 class="h2" style="margin-top:6px">Your Shopping Cart</h1></div>
-        <a class="btn soft sm" href="#shop">+ Add More Items</a>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
+        <h1 class="sec-h" style="margin:0">Your cart</h1>
+        <a class="btn-out" style="height:38px" href="#home">Continue shopping</a>
       </div>
-
       ${!state.cart.length ? `
-        <div class="panel" style="text-align:center;padding:48px 20px">
-          <h2 class="h3" style="margin-bottom:10px">Your cart is currently empty</h2>
-          <p class="mute" style="margin-bottom:22px">Pick your favourite pickles, podis, sweets, or build a gift box.</p>
-          <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
-            <a class="btn" href="#shop">Browse Menu</a>
-            <a class="btn ghost" href="#gift-box">Build a Gift Box</a>
-          </div>
+        <div class="panel" style="text-align:center;padding:42px 16px">
+          <p style="font-size:18px;font-weight:700;margin-bottom:12px">Your cart is empty</p>
+          <a class="btn-pri" style="height:42px;padding:0 22px" href="#home">Shop our foods</a>
         </div>` : `
       <div class="split-2">
-        <div class="panel">
-          ${state.cart.map((item, idx) => {
-            const p = getProduct(item.id);
-            const title = item.title || (p ? p.name : 'Item');
-            const art = item.art || (p ? p.art : 'gift');
-            const accent = p ? p.accent : '#7A1F2B';
+        <div class="panel" style="display:grid;gap:14px">
+          ${state.cart.map((it, idx) => {
+            const p = getProduct(it.id);
+            const title = it.title || (p ? p.name : 'Item');
             return `
-            <div class="cart-line">
-              <div class="cart-thumb">${photoTag(item.img || (p ? p.img : PHOTOS.giftFestive), title, art, accent)}</div>
+            <div style="display:flex;align-items:center;gap:14px;padding-bottom:14px;border-bottom:1px solid var(--line)">
+              <img src="${esc(it.img || (p?p.img:PHOTOS.giftFestive))}" alt="" style="width:68px;height:68px;border-radius:10px;object-fit:cover">
               <div style="flex:1;min-width:0">
-                <strong style="font-size:17px;display:block">${p && !item.title ? `<a href="#p/${esc(p.id)}">${esc(title)}</a>` : esc(title)}</strong>
-                <div class="mute" style="font-size:13.5px">${esc(item.size)}${item.meta ? ' &middot; ' + esc(item.meta) : ''}</div>
-                <button data-a="crem" data-i="${idx}" style="border:0;background:none;padding:4px 0;font-size:13px;font-weight:600;color:var(--pri);margin-top:4px">Remove</button>
+                <strong style="display:block">${esc(title)}</strong>
+                <span style="font-size:12.5px;color:var(--mute)">${esc(it.size)}${it.meta?' · '+esc(it.meta):''}</span>
+                <div><button style="border:0;background:none;padding:2px 0;font-size:12px;font-weight:700;color:var(--pri)" data-a="crem" data-i="${idx}">Remove</button></div>
               </div>
-              <div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px">
-                <strong style="font-size:17px">${rs(item.price * item.qty)}</strong>
+              <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px">
+                <strong>${fmtMoney(it.price * it.qty)}</strong>
                 <div class="stepper">
-                  <button data-a="cqty" data-i="${idx}" data-d="-1" aria-label="Decrease">&minus;</button>
-                  <span>${item.qty}</span>
-                  <button data-a="cqty" data-i="${idx}" data-d="1" aria-label="Increase">+</button>
+                  <button data-a="cqty" data-i="${idx}" data-d="-1">&minus;</button>
+                  <span>${it.qty}</span>
+                  <button data-a="cqty" data-i="${idx}" data-d="1">+</button>
                 </div>
               </div>
             </div>`;
           }).join('')}
         </div>
-
-        <aside class="summary-box">
-          <h2 class="h3">Bill Summary</h2>
+        <aside class="panel" style="background:var(--blush);display:grid;gap:14px">
+          <h3 style="font-size:20px;font-weight:800">Order summary</h3>
           <form id="couponForm" style="display:flex;gap:8px">
-            <input class="field" name="code" value="${esc(state.coupon)}" placeholder="Enter coupon (MATASHRI10)">
-            <button class="btn sm" type="submit">Apply</button>
+            <input class="field" name="code" value="${esc(state.coupon)}" placeholder="Coupon (MATASHRI10)">
+            <button class="btn-pri" style="height:44px" type="submit">Apply</button>
           </form>
-          <div class="note-box">${t.couponMsg ? esc(t.couponMsg) : 'Demo Coupons: <strong>MATASHRI10</strong> (10% off ₹499+) or <strong>SWEET50</strong> (₹50 off ₹399+).'}</div>
-          <dl class="tot-list">
-            <div><dt>Items Total</dt><dd>${rs(t.subtotal)}</dd></div>
-            ${t.discount ? `<div><dt>Coupon Savings</dt><dd style="color:var(--green)">&minus; ${rs(t.discount)}</dd></div>` : ''}
-            <div><dt>Home Delivery</dt><dd>${t.shipping ? rs(t.shipping) : '<span style="color:var(--green)">FREE</span>'}</dd></div>
-            <div class="grand"><dt>Total Payable</dt><dd>${rs(t.total)}</dd></div>
-          </dl>
-          <a class="btn full" href="#checkout">Proceed to Delivery Address &rarr;</a>
-          <button class="btn green full sm" data-a="wa">Or Send Order on WhatsApp</button>
+          <div class="note-box">${t.msg ? esc(t.msg) : `Use code <strong>MATASHRI10</strong> for 10% off orders from ${fmtMoney(499)}.`}</div>
+          <div style="font-size:14px;display:grid;gap:8px;border-top:1px solid var(--line);padding-top:12px">
+            <div style="display:flex;justify-content:space-between"><span>Items total</span><strong>${fmtMoney(t.sub)}</strong></div>
+            ${t.disc?`<div style="display:flex;justify-content:space-between"><span>Discount</span><strong style="color:var(--green)">&minus; ${fmtMoney(t.disc)}</strong></div>`:''}
+            <div style="display:flex;justify-content:space-between"><span>Delivery (${esc(getCountry().label)})</span><strong>${t.ship?fmtMoney(t.ship):'Free'}</strong></div>
+            <div style="display:flex;justify-content:space-between;font-size:18px;font-weight:800;border-top:1px solid var(--line);padding-top:10px"><span>Total</span><span>${fmtMoney(t.total)}</span></div>
+          </div>
+          <a class="btn-pri" style="height:46px;font-size:14px" href="#checkout">Proceed to checkout</a>
         </aside>
       </div>`}
     </div>
@@ -1370,67 +1018,47 @@ function viewCart(){
 function viewCheckout(){
   if(!state.cart.length){ location.hash = '#cart'; return ''; }
   const c = state.checkout;
+  const co = getCountry();
   const t = cartTotals();
+  const pays = co.cod ? ['Cash on delivery', 'UPI', 'Card'] : ['Card (International)'];
+  if(!pays.includes(c.pay)) c.pay = pays[0];
+
   return `
-  <section class="sec-sm">
+  <section class="page-wrap">
     <div class="wrap">
-      <div class="sec-head">
-        <div><span class="eyebrow">Step 2 of 2</span><h1 class="h2" style="margin-top:6px">Delivery Address &amp; Payment</h1></div>
-        <a class="btn soft sm" href="#cart">&larr; Edit Cart</a>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
+        <h1 class="sec-h" style="margin:0">Checkout (${esc(co.label)})</h1>
+        <a class="btn-out" style="height:38px" href="#cart">&larr; Back to cart</a>
       </div>
-
       <div class="split-2">
-        <form class="panel" id="checkoutForm" novalidate style="display:flex;flex-direction:column;gap:22px">
+        <form class="panel" id="checkoutForm" novalidate style="display:grid;gap:16px">
           ${c.err ? `<div class="err-box">${esc(c.err)}</div>` : ''}
-          <div>
-            <h2 class="h3" style="margin-bottom:14px">1. Where should we deliver?</h2>
-            <div style="display:grid;gap:14px">
-              <label class="fld">Full Name <input class="field" name="name" autocomplete="name" required value="${esc(c.name)}" placeholder="e.g., Padma Devi"></label>
-              <div style="display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">
-                <label class="fld">Mobile Number <input class="field" type="tel" inputmode="tel" autocomplete="tel" name="phone" required value="${esc(c.phone)}" placeholder="10-digit mobile"></label>
-                <label class="fld">Email (Optional) <input class="field" type="email" inputmode="email" autocomplete="email" name="email" value="${esc(c.email)}"></label>
-              </div>
-              <label class="fld">House No., Street, Landmark / Village <input class="field" name="address" autocomplete="street-address" required value="${esc(c.address)}" placeholder="House No., Street, Landmark"></label>
-              <div style="display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">
-                <label class="fld">Town / City <input class="field" name="city" autocomplete="address-level2" required value="${esc(c.city)}"></label>
-                <label class="fld">6-Digit PIN Code <input class="field" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="postal-code" name="pin" required maxlength="6" value="${esc(c.pin)}" placeholder="e.g., 522201"></label>
-              </div>
-            </div>
+          <strong style="font-size:16px">1. Delivery details</strong>
+          <label class="fld">Full name <input class="field" name="name" autocomplete="name" required value="${esc(c.name)}" placeholder="Your name"></label>
+          <label class="fld">Phone number <input class="field" type="tel" inputmode="tel" autocomplete="tel" name="phone" required value="${esc(c.phone)}" placeholder="+91 98765 43210"></label>
+          <label class="fld">Street / House / Village <input class="field" name="address" autocomplete="street-address" required value="${esc(c.address)}" placeholder="House no., street, landmark"></label>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+            <label class="fld">City / Town <input class="field" name="city" required value="${esc(c.city)}"></label>
+            <label class="fld">PIN / Postal code <input class="field" name="pin" required value="${esc(c.pin)}"></label>
           </div>
-
-          <div>
-            <h2 class="h3" style="margin-bottom:14px">2. How would you like to pay?</h2>
-            <div style="display:grid;gap:10px">
-              ${[
-                {id:'Cash on Delivery', sub:'Pay cash or UPI when the parcel reaches your home'},
-                {id:'UPI', sub:'Google Pay, PhonePe, Paytm or BHIM'},
-                {id:'Card', sub:'Debit Card, Credit Card or RuPay'}
-              ].map(pm => `
-                <label class="pay-opt ${c.pay===pm.id?'on':''}">
-                  <input type="radio" name="pay" value="${pm.id}" ${c.pay===pm.id?'checked':''}>
-                  <div><strong style="display:block">${pm.id}</strong><span class="mute" style="font-size:13px">${pm.sub}</span></div>
-                </label>`).join('')}
-            </div>
+          <strong style="font-size:16px;margin-top:6px">2. Payment method</strong>
+          <div style="display:grid;gap:10px">
+            ${pays.map(pm => `
+              <label class="pay-opt ${c.pay===pm?'on':''}">
+                <input type="radio" name="pay" value="${pm}" ${c.pay===pm?'checked':''}>
+                <strong>${pm}</strong>
+              </label>`).join('')}
           </div>
-
-          <div class="note-box">Demo mode: clicking "Confirm Order" saves a sample order in your Track Order page without charging real money.</div>
-          <button class="btn full" type="submit">Confirm Order &middot; ${rs(t.total)}</button>
+          <div class="note-box">Demo checkout: no real payment is taken. Order is saved to Orders.</div>
+          <button class="btn-pri" style="height:46px;font-size:14.5px" type="submit">Place demo order &middot; ${fmtMoney(t.total)}</button>
         </form>
-
-        <aside class="summary-box">
-          <h2 class="h3">Your Order (${state.cart.reduce((a,b)=>a+b.qty,0)} items)</h2>
-          <ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;font-size:14px">
-            ${state.cart.map(i => {
-              const p = getProduct(i.id);
-              return `<li style="display:flex;justify-content:space-between;gap:10px"><span>${esc(i.title||(p?p.name:'Item'))} (${esc(i.size)}) &times; ${i.qty}</span><strong>${rs(i.price*i.qty)}</strong></li>`;
-            }).join('')}
-          </ul>
-          <dl class="tot-list">
-            <div><dt>Items Total</dt><dd>${rs(t.subtotal)}</dd></div>
-            ${t.discount ? `<div><dt>Discount</dt><dd style="color:var(--green)">&minus; ${rs(t.discount)}</dd></div>` : ''}
-            <div><dt>Delivery</dt><dd>${t.shipping ? rs(t.shipping) : '<span style="color:var(--green)">FREE</span>'}</dd></div>
-            <div class="grand"><dt>Total Payable</dt><dd>${rs(t.total)}</dd></div>
-          </dl>
+        <aside class="panel" style="background:var(--blush);display:grid;gap:12px">
+          <h3 style="font-size:19px;font-weight:800">Items (${state.cart.reduce((a,b)=>a+b.qty,0)})</h3>
+          ${state.cart.map(i => {
+            const p = getProduct(i.id);
+            return `<div style="display:flex;justify-content:space-between;font-size:13.5px"><span>${esc(i.title||(p?p.name:'Item'))} (${esc(i.size)}) &times; ${i.qty}</span><strong>${fmtMoney(i.price*i.qty)}</strong></div>`;
+          }).join('')}
+          <div style="display:flex;justify-content:space-between;font-size:18px;font-weight:800;border-top:1px solid var(--line);padding-top:10px"><span>Total</span><span>${fmtMoney(t.total)}</span></div>
         </aside>
       </div>
     </div>
@@ -1439,85 +1067,31 @@ function viewCheckout(){
 
 function viewAccount(){
   const tab = state.accountTab || 'orders';
-  const tabs = [
-    {id:'orders', label:'Orders & Tracking'},
-    {id:'wishlist', label:`Saved Items (${state.wishlist.length})`},
-    {id:'addresses', label:'Saved Addresses'},
-    {id:'profile', label:'My Profile'}
-  ];
-
-  let content = '';
-  if(tab === 'orders'){
-    const steps = ['Order Placed', 'Freshly Packed', 'Out for Delivery', 'Delivered'];
-    content = state.orders.map((o, idx) => `
-      <div class="panel" style="margin-bottom:18px">
-        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:12px">
-          <div>
-            <span class="pill green">Order #${esc(o.id)}</span>
-            <h3 class="h3" style="margin-top:8px">${rs(o.total)} &middot; ${esc(o.payment)}</h3>
-            <p class="mute" style="font-size:13.5px;margin-top:4px">${esc(o.date)} &middot; ${esc(o.address)}</p>
-          </div>
-          <button class="btn soft sm" data-a="advance-order" data-i="${idx}">Update Demo Status</button>
-        </div>
-        <ol class="trackr">
-          ${steps.map((st, si) => `<li class="${si<=o.statusIndex?'done':''}">${st}</li>`).join('')}
-        </ol>
-        <div style="border-top:1px solid var(--line);padding-top:12px;font-size:14px;display:grid;gap:6px">
-          ${o.items.map(it => `<div style="display:flex;justify-content:space-between;gap:10px"><span>${esc(it.name)} &times; ${it.qty}</span><strong>${rs(it.price * it.qty)}</strong></div>`).join('')}
-        </div>
-      </div>`).join('');
-  } else if(tab === 'wishlist'){
-    const saved = state.wishlist.map(getProduct).filter(Boolean);
-    content = saved.length ? `<div class="grid-3 cards-2">${saved.map(productCard).join('')}</div>` : `
-      <div class="panel" style="text-align:center;padding:36px">
-        <p class="mute" style="margin-bottom:14px">You haven't saved any items yet.</p>
-        <a class="btn sm" href="#shop">Browse Menu</a>
-      </div>`;
-  } else if(tab === 'addresses'){
-    content = `
-      <div style="display:grid;gap:14px;margin-bottom:20px">
-        ${state.addresses.map(a => `
-          <div class="panel" style="padding:18px">
-            <span class="pill pri">${esc(a.label)}${a.def?' &middot; Default':''}</span>
-            <p style="margin-top:8px;font-weight:500">${esc(a.line)}, ${esc(a.city)} &ndash; ${esc(a.pin)}</p>
-          </div>`).join('')}
-      </div>
-      <form id="addrForm" class="panel" style="display:grid;gap:12px;max-width:520px">
-        <h3 class="h3">Add New Delivery Address</h3>
-        <label class="fld">Label <input class="field" name="label" placeholder="Home / Parents House" required></label>
-        <label class="fld">House No., Street, Landmark <input class="field" name="line" required></label>
-        <div style="display:grid;gap:12px;grid-template-columns:1fr 1fr">
-          <label class="fld">Town / City <input class="field" name="city" autocomplete="address-level2" required></label>
-          <label class="fld">PIN Code <input class="field" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="postal-code" name="pin" maxlength="6" required></label>
-        </div>
-        <button class="btn sm" type="submit">Save Address</button>
-      </form>`;
-  } else {
-    content = `
-      <form id="profileForm" class="panel" style="display:grid;gap:14px;max-width:520px">
-        <h3 class="h3">Your Details</h3>
-        <label class="fld">Full Name <input class="field" name="name" autocomplete="name" value="${esc(state.profile.name)}" required></label>
-        <label class="fld">Mobile Number <input class="field" type="tel" inputmode="tel" autocomplete="tel" name="phone" value="${esc(state.profile.phone)}" required></label>
-        <label class="fld">Email <input class="field" name="email" type="email" inputmode="email" autocomplete="email" value="${esc(state.profile.email)}"></label>
-        <div style="display:flex;gap:10px;flex-wrap:wrap">
-          <button class="btn sm" type="submit">Save Changes</button>
-          <button class="btn soft sm" type="button" data-a="reset-demo">Reset Demo</button>
-        </div>
-      </form>`;
-  }
-
+  const steps = ['Ordered', 'Packed', 'Shipped', 'Delivered'];
   return `
-  <section class="sec-sm">
+  <section class="page-wrap">
     <div class="wrap">
-      <div class="sec-head">
-        <div><span class="eyebrow">Your Account</span><h1 class="h2" style="margin-top:6px">Namaste, ${esc(state.profile.name)}</h1></div>
+      <div style="display:flex;gap:10px;margin-bottom:20px">
+        <button class="cat-pill ${tab==='orders'?'on':''}" style="padding:8px 16px" data-a="tab" data-v="orders"><strong>Orders (${state.orders.length})</strong></button>
+        <button class="cat-pill ${tab==='wishlist'?'on':''}" style="padding:8px 16px" data-a="tab" data-v="wishlist"><strong>Saved (${state.wishlist.length})</strong></button>
       </div>
-      <div class="acc-grid">
-        <nav class="tab-list" aria-label="Account sections">
-          ${tabs.map(t => `<button class="tab-btn ${tab===t.id?'on':''}" data-a="tab" data-v="${t.id}">${esc(t.label)}</button>`).join('')}
-        </nav>
-        <div>${content}</div>
-      </div>
+      ${tab === 'orders' ? state.orders.map((o, idx) => `
+        <div class="panel" style="margin-bottom:14px">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px">
+            <div>
+              <span class="sample-pill">Order #${esc(o.id)}</span>
+              <h3 style="margin-top:6px">${fmtMoney(o.total)} &middot; ${esc(o.payment)}</h3>
+              <p style="font-size:13px;color:var(--mute)">${esc(o.date)} &middot; ${esc(o.address)}</p>
+            </div>
+            <button class="btn-out" style="height:36px" data-a="adv-order" data-i="${idx}">Update status</button>
+          </div>
+          <ol class="trackr">${steps.map((st, si) => `<li class="${si<=o.statusIndex?'done':''}">${st}</li>`).join('')}</ol>
+          <div style="font-size:13.5px;border-top:1px solid var(--line);padding-top:10px">
+            ${o.items.map(it => `<div style="display:flex;justify-content:space-between"><span>${esc(it.name)} &times; ${it.qty}</span><strong>${fmtMoney(it.price*it.qty)}</strong></div>`).join('')}
+          </div>
+        </div>`).join('') : `
+        ${state.wishlist.length ? `<div class="pgrid">${state.wishlist.map(getProduct).filter(Boolean).map(productCard).join('')}</div>` : `
+          <div class="panel" style="text-align:center;padding:36px"><p style="margin-bottom:12px">No saved foods yet.</p><a class="btn-pri" style="height:40px" href="#home">Browse foods</a></div>`}`}
     </div>
   </section>`;
 }
@@ -1526,20 +1100,17 @@ function viewAccount(){
 function parseHash(){
   const raw = (location.hash || '#home').slice(1);
   if(raw.startsWith('p/')) return {route:'product', id:raw.slice(2)};
-  if(['home','shop','gift-box','help','cart','checkout','account'].includes(raw)) return {route:raw};
+  if(['home','gift-box','cart','checkout','account'].includes(raw)) return {route:raw};
   return {route:'home'};
 }
 
 function render(){
   const {route, id} = parseHash();
-  document.body.classList.toggle('has-pbar', route === 'product');
-  renderChrome(route);
+  updateHeader();
   const app = $('#app');
   if(route === 'home') app.innerHTML = viewHome();
-  else if(route === 'shop') app.innerHTML = viewShop();
   else if(route === 'product') app.innerHTML = viewProduct(id);
   else if(route === 'gift-box') app.innerHTML = viewGiftBox();
-  else if(route === 'help') app.innerHTML = viewHelp();
   else if(route === 'cart') app.innerHTML = viewCart();
   else if(route === 'checkout') app.innerHTML = viewCheckout();
   else if(route === 'account') app.innerHTML = viewAccount();
@@ -1547,13 +1118,18 @@ function render(){
 
 window.addEventListener('hashchange', () => { render(); window.scrollTo(0, 0); });
 
+$('#countrySel').addEventListener('change', e => {
+  state.country = e.target.value;
+  saveState(); render();
+  toast(`Currency & delivery set to ${getCountry().label}`);
+});
+
 $('#hsearch').addEventListener('submit', e => {
   e.preventDefault();
-  state.shop.q = e.target.q.value.trim();
-  state.shop.cat = 'All';
+  state.q = e.target.q.value.trim();
   saveState();
-  if(location.hash !== '#shop') location.hash = '#shop';
-  else render();
+  if(parseHash().route !== 'home') location.hash = '#home'; else render();
+  setTimeout(() => $('#shop-section')?.scrollIntoView({behavior:'smooth'}), 50);
 });
 
 document.addEventListener('click', e => {
@@ -1561,125 +1137,92 @@ document.addEventListener('click', e => {
   if(!el) return;
   const a = el.dataset.a;
 
-  if(a === 'go'){ location.hash = el.dataset.v; }
-  else if(a === 'cat'){
-    state.shop.cat = el.dataset.v;
-    state.shop.spice = 'All';
-    saveState();
-    if(location.hash !== '#shop') location.hash = '#shop';
-    else render();
-  }
-  else if(a === 'tab'){
-    state.accountTab = el.dataset.v;
-    saveState();
-    if(location.hash !== '#account') location.hash = '#account';
-    else render();
-  }
-  else if(a === 'info'){ toast(el.dataset.v); }
-  else if(a === 'wa'){
-    const items = state.cart.map(i => `${i.title || getProduct(i.id)?.name} (${i.size}) x${i.qty}`).join(', ');
-    toast(items ? `WhatsApp Order Ready: ${items}` : 'WhatsApp Ordering (+91 98765 43210) — demo button ready for your business number');
-  }
-  else if(a === 'wish'){ toggleWish(el.dataset.id); render(); }
-  else if(a === 'card-size'){ state.selectedSize[el.dataset.id] = Number(el.dataset.i); saveState(); render(); }
+  if(a === 'cat'){
+    state.cat = el.dataset.v; state.showAll = false; saveState();
+    if(parseHash().route !== 'home') location.hash = '#home'; else render();
+    setTimeout(() => $('#shop-section')?.scrollIntoView({behavior:'smooth'}), 40);
+  } else if(a === 'go-gb'){ location.hash = '#gift-box'; }
+  else if(a === 'scroll-shop'){
+    if(parseHash().route !== 'home') location.hash = '#home';
+    setTimeout(() => $('#shop-section')?.scrollIntoView({behavior:'smooth'}), 40);
+  } else if(a === 'scroll-how'){
+    if(parseHash().route !== 'home') location.hash = '#home';
+    setTimeout(() => $('#how-section')?.scrollIntoView({behavior:'smooth'}), 60);
+  } else if(a === 'scroll-reviews'){
+    if(parseHash().route !== 'home') location.hash = '#home';
+    setTimeout(() => $('#reviews-section')?.scrollIntoView({behavior:'smooth'}), 60);
+  } else if(a === 'slide'){
+    state.heroSlide = (state.heroSlide + Number(el.dataset.d) + HERO_SLIDES.length) % HERO_SLIDES.length;
+    saveState(); render();
+  } else if(a === 'slide-to'){
+    state.heroSlide = Number(el.dataset.i); saveState(); render();
+  } else if(a === 'slide-cta'){
+    const sl = HERO_SLIDES[state.heroSlide];
+    if(sl.action === 'promo'){ state.coupon = sl.code; saveState(); toast(`Code ${sl.code} applied!`); $('#shop-section')?.scrollIntoView({behavior:'smooth'}); }
+    else if(sl.cat){ state.cat = sl.cat; saveState(); render(); $('#shop-section')?.scrollIntoView({behavior:'smooth'}); }
+    else if(sl.route) location.hash = sl.route;
+  } else if(a === 'toggle-all'){ state.showAll = !state.showAll; saveState(); render(); }
+  else if(a === 'clear-q'){ state.q = ''; $('#hsearch input').value = ''; saveState(); render(); }
+  else if(a === 'wish'){
+    const id = el.dataset.id, i = state.wishlist.indexOf(id);
+    if(i > -1){ state.wishlist.splice(i,1); toast('Removed from saved'); }
+    else { state.wishlist.push(id); toast('Saved to your list'); }
+    saveState(); render();
+  } else if(a === 'card-size'){ state.selectedSize[el.dataset.id] = Number(el.dataset.i); saveState(); render(); }
+  else if(a === 'pdp-size'){ pdpState.sizeIdx = Number(el.dataset.i); state.selectedSize[pdpState.id] = pdpState.sizeIdx; saveState(); render(); }
   else if(a === 'card-qty'){
-    const p = getProduct(el.dataset.id);
-    if(!p) return;
+    const p = getProduct(el.dataset.id); if(!p) return;
     const sz = p.sizes[state.selectedSize[p.id] || 0] || p.sizes[0];
     changeItemQty(p.id, sz.label, sz.price, Number(el.dataset.d));
     render();
-  }
-  else if(a === 'fcat'){ state.shop.cat = el.dataset.v; filtersOpen = false; saveState(); render(); }
-  else if(a === 'fspice'){ state.shop.spice = el.dataset.v; filtersOpen = false; saveState(); render(); }
-  else if(a === 'toggle-filters'){ filtersOpen = !filtersOpen; render(); }
-  else if(a === 'freset'){
-    state.shop = defaultState().shop;
-    const inp = $('#hsearch input'); if(inp) inp.value = '';
-    saveState(); render();
-  }
-  else if(a === 'clearq'){
-    state.shop.q = '';
-    const inp = $('#hsearch input'); if(inp) inp.value = '';
-    saveState(); render();
-  }
-  else if(a === 'pdp-tab'){ pdpState.tabIdx = Number(el.dataset.i); render(); }
-  else if(a === 'pdp-size'){ pdpState.sizeIdx = Number(el.dataset.i); render(); }
-  else if(a === 'pdp-qty'){ pdpState.qty = Math.max(1, Math.min(20, pdpState.qty + Number(el.dataset.d))); render(); }
-  else if(a === 'pdp-add'){
-    const p = getProduct(pdpState.id);
-    if(!p) return;
-    const sz = p.sizes[pdpState.sizeIdx] || p.sizes[0];
-    changeItemQty(p.id, sz.label, sz.price, pdpState.qty);
-    render();
-  }
-  else if(a === 'gb-size'){
-    const sz = Number(el.dataset.v);
-    state.giftBox.size = sz;
+  } else if(a === 'tab'){
+    state.accountTab = el.dataset.v; saveState();
+    if(parseHash().route !== 'account') location.hash = '#account'; else render();
+  } else if(a === 'gb-size'){
+    const sz = Number(el.dataset.v); state.giftBox.size = sz;
     if(state.giftBox.items.length > sz) state.giftBox.items = state.giftBox.items.slice(0, sz);
     saveState(); render();
-  }
-  else if(a === 'gb-add'){
-    if(state.giftBox.items.length < state.giftBox.size){
-      state.giftBox.items.push(el.dataset.id); saveState(); render();
-    }
-  }
-  else if(a === 'gb-rem'){
+  } else if(a === 'gb-add'){
+    if(state.giftBox.items.length < state.giftBox.size){ state.giftBox.items.push(el.dataset.id); saveState(); render(); }
+  } else if(a === 'gb-rem'){
     const idx = state.giftBox.items.lastIndexOf(el.dataset.id);
-    if(idx > -1){ state.giftBox.items.splice(idx, 1); saveState(); render(); }
-  }
-  else if(a === 'gb-del'){ state.giftBox.items.splice(Number(el.dataset.i), 1); saveState(); render(); }
-  else if(a === 'gb-cart'){
-    const gb = state.giftBox;
-    const prods = gb.items.map(getProduct).filter(Boolean);
+    if(idx > -1){ state.giftBox.items.splice(idx,1); saveState(); render(); }
+  } else if(a === 'gb-cart'){
+    const gb = state.giftBox, prods = gb.items.map(getProduct).filter(Boolean);
     if(prods.length !== gb.size) return;
     const raw = prods.reduce((s,p) => s + p.sizes[0].price, 0);
-    const pct = gb.size === 3 ? 10 : (gb.size === 4 ? 12 : 15);
+    const pct = gb.size===3?10:(gb.size===4?12:15);
     const price = raw - Math.round(raw * pct / 100);
-    state.cart.push({
-      key:'gift|' + Date.now(),
-      id:'box-trio',
-      art:'gift',
-      img:PHOTOS.giftFestive,
-      title:`Custom ${gb.size}-Item Gift Box`,
-      size:gb.wrap,
-      meta:prods.map(p => p.name).join(', ') + (gb.note ? ` · Note: "${gb.note}"` : ''),
-      price,
-      qty:1
-    });
-    saveState(); updateBadges();
-    toast(`Added Custom ${gb.size}-Item Gift Box to cart`);
-    location.hash = '#cart';
-  }
-  else if(a === 'cqty'){
-    const idx = Number(el.dataset.i);
-    const it = state.cart[idx];
-    if(!it) return;
-    it.qty += Number(el.dataset.d);
-    if(it.qty <= 0) state.cart.splice(idx, 1);
+    state.cart.push({key:'gift|'+Date.now(), id:'box-trio', img:PHOTOS.giftFestive, title:`Custom ${gb.size}-Item Gift Box`, size:gb.wrap, meta:prods.map(p=>p.name).join(', ')+(gb.note?` · "${gb.note}"`:''), price, qty:1});
+    saveState(); toast('Gift box added to cart'); location.hash = '#cart';
+  } else if(a === 'cqty'){
+    const idx = Number(el.dataset.i), it = state.cart[idx]; if(!it) return;
+    it.qty += Number(el.dataset.d); if(it.qty <= 0) state.cart.splice(idx, 1);
     saveState(); render();
+  } else if(a === 'crem'){ state.cart.splice(Number(el.dataset.i), 1); saveState(); render(); }
+  else if(a === 'adv-order'){
+    const o = state.orders[Number(el.dataset.i)]; if(o){ o.statusIndex = (o.statusIndex + 1) % 4; saveState(); render(); }
+  } else if(a === 'wa'){
+    const items = state.cart.map(i => `${i.title || getProduct(i.id)?.name} (${i.size}) x${i.qty}`).join(', ');
+    toast(items ? `WhatsApp Order Ready: ${items}` : 'WhatsApp Ordering (+91 98765 43210) — demo button');
+  } else if(a === 'open-rev'){
+    $('#revProdSel').innerHTML = PRODUCTS.map(p => `<option value="${esc(p.id)}">${esc(p.name)}</option>`).join('');
+    $('#revModal').hidden = false;
   }
-  else if(a === 'crem'){ state.cart.splice(Number(el.dataset.i), 1); saveState(); render(); }
-  else if(a === 'advance-order'){
-    const o = state.orders[Number(el.dataset.i)];
-    if(o){ o.statusIndex = (o.statusIndex + 1) % 4; saveState(); render(); }
-  }
-  else if(a === 'reset-demo'){ state = defaultState(); saveState(); render(); toast('Demo reset'); }
 });
 
-document.addEventListener('change', e => {
-  const t = e.target;
-  if(t.dataset.a === 'fgarlic'){ state.shop.noGarlic = t.checked; saveState(); render(); }
-  else if(t.id === 'sortSel'){ state.shop.sort = t.value; saveState(); render(); }
-  else if(t.id === 'gbWrap'){ state.giftBox.wrap = t.value; saveState(); }
-  else if(t.name === 'pay' && t.closest('#checkoutForm')){
-    state.checkout.pay = t.value;
-    t.closest('form').querySelectorAll('.pay-opt').forEach(l => l.classList.toggle('on', l.contains(t)));
-    saveState();
-  }
-});
+$('#closeRev').addEventListener('click', () => { $('#revModal').hidden = true; });
+$('#revModal').addEventListener('click', e => { if(e.target.id === 'revModal') $('#revModal').hidden = true; });
 
 document.addEventListener('input', e => {
   if(e.target.id === 'gbNote'){ state.giftBox.note = e.target.value; saveState(); }
+});
+document.addEventListener('change', e => {
+  if(e.target.name === 'pay' && e.target.closest('#checkoutForm')){
+    state.checkout.pay = e.target.value;
+    e.target.closest('form').querySelectorAll('.pay-opt').forEach(l => l.classList.toggle('on', l.contains(e.target)));
+    saveState();
+  }
 });
 
 document.addEventListener('submit', e => {
@@ -1691,44 +1234,30 @@ document.addEventListener('submit', e => {
   } else if(e.target.id === 'checkoutForm'){
     e.preventDefault();
     const f = e.target;
-    const vals = {
-      name:f.name.value.trim(), phone:f.phone.value.trim(), email:f.email.value.trim(),
-      address:f.address.value.trim(), city:f.city.value.trim(), pin:f.pin.value.trim(),
-      pay:state.checkout.pay
-    };
-    if(!vals.name || !vals.phone || !vals.address || !vals.city || !/^\d{6}$/.test(vals.pin)){
-      state.checkout = Object.assign(state.checkout, vals, {err:'Please enter your name, mobile number, address, town/city, and a 6-digit PIN code.'});
-      render();
-      return;
+    const vals = {name:f.name.value.trim(), phone:f.phone.value.trim(), address:f.address.value.trim(), city:f.city.value.trim(), pin:f.pin.value.trim(), pay:state.checkout.pay};
+    if(!vals.name || !vals.phone || !vals.address || !vals.city || !vals.pin){
+      state.checkout = Object.assign(state.checkout, vals, {err:'Please fill in all delivery fields.'});
+      render(); return;
     }
     const tot = cartTotals();
     const order = {
-      id:'MS-' + Math.floor(1100 + Math.random() * 8800),
-      date:'17 Dec 2026',
-      statusIndex:0,
-      payment:vals.pay,
+      id:'MS-' + Math.floor(1100 + Math.random()*8800),
+      date:'27 Dec 2026', statusIndex:0, country:getCountry().label, payment:vals.pay,
       address:`${vals.address}, ${vals.city} - ${vals.pin}`,
       items:state.cart.map(i => ({name:`${i.title || getProduct(i.id)?.name} (${i.size})`, qty:i.qty, price:i.price})),
       total:tot.total
     };
-    state.orders.unshift(order);
-    state.cart = [];
-    state.coupon = '';
-    state.checkout = Object.assign(vals, {err:''});
-    state.accountTab = 'orders';
-    saveState();
-    toast(`Order #${order.id} placed!`);
-    location.hash = '#account';
-  } else if(e.target.id === 'addrForm'){
+    state.orders.unshift(order); state.cart = []; state.coupon = ''; state.checkout = Object.assign(vals, {err:''}); state.accountTab = 'orders';
+    saveState(); toast(`Order #${order.id} placed!`); location.hash = '#account';
+  } else if(e.target.id === 'revForm'){
     e.preventDefault();
     const f = e.target;
-    state.addresses.push({id:'a'+Date.now(), label:f.label.value.trim(), line:f.line.value.trim(), city:f.city.value.trim(), pin:f.pin.value.trim(), def:false});
-    saveState(); render(); toast('Address saved');
-  } else if(e.target.id === 'profileForm'){
-    e.preventDefault();
-    const f = e.target;
-    state.profile = {name:f.name.value.trim(), phone:f.phone.value.trim(), email:f.email.value.trim()};
-    saveState(); render(); toast('Profile saved');
+    state.reviews.unshift({
+      stars:Number(f.stars.value), text:f.text.value.trim(), name:f.author.value.trim(),
+      place:f.place.value.trim(), prodId:f.prodId.value, sample:false
+    });
+    saveState(); $('#revModal').hidden = true; f.reset(); render();
+    toast('Thank you! Your review has been added.');
   }
 });
 
