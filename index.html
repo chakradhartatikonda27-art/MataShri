@@ -70,12 +70,16 @@ header{position:sticky;top:0;z-index:40;background:var(--surface);border-bottom:
 .hdr-link .badge{background:var(--pri);color:#fff}
 
 .hdr-row2{border-top:1px solid #F2ECE6;background:var(--surface)}
-.nav-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;height:44px}
-.nav-links{display:flex;align-items:center;gap:4px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-.nav-links::-webkit-scrollbar{display:none}
-.nav-btn{border:0;background:none;padding:6px 11px;border-radius:7px;font-size:13px;font-weight:600;color:var(--mute);white-space:nowrap}
-.nav-btn:hover{color:var(--ink);background:var(--soft)}
-.nav-btn.on{color:var(--pri);font-weight:700}
+.nav-bar{display:flex;align-items:center;justify-content:flex-start;gap:12px;height:44px}
+.nav-links{display:flex;align-items:center;gap:6px;position:relative}
+.nav-btn{border:0;background:none;height:44px;padding:0 10px;border-bottom:2px solid transparent;font-size:13px;font-weight:600;color:var(--mute);white-space:nowrap;display:inline-flex;align-items:center;gap:5px}
+.nav-btn:hover{color:var(--ink)}
+.nav-btn.on{color:var(--ink);font-weight:700;border-bottom-color:var(--pri)}
+.nav-drop{position:relative}
+.shop-menu{position:absolute;top:44px;left:0;min-width:190px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px;box-shadow:var(--shadow-lg);z-index:50;display:grid;gap:2px}
+.shop-menu[hidden]{display:none}
+.shop-menu button{border:0;background:none;text-align:left;padding:9px 12px;border-radius:8px;font-size:13.5px;font-weight:600;display:flex;justify-content:space-between;color:var(--ink)}
+.shop-menu button:hover{background:var(--soft);color:var(--pri)}
 
 /* Hero Split Banner */
 .hero{display:grid;grid-template-columns:1fr 1fr;min-height:460px;background:var(--pri)}
@@ -123,7 +127,7 @@ header{position:sticky;top:0;z-index:40;background:var(--surface);border-bottom:
   transition:all .15s;
 }
 .cat-pill:hover{border-color:#CBBFB4}
-.cat-pill.on{background:var(--pri);border-color:var(--pri);color:#fff}
+.cat-pill.on{border:1.5px solid var(--pri);background:var(--surface);color:var(--ink);box-shadow:0 2px 8px rgba(109,35,46,.10)}
 .cat-pill-img{width:38px;height:38px;border-radius:8px;overflow:hidden;background:var(--soft);flex-shrink:0}
 .cat-pill-img img{width:100%;height:100%;object-fit:cover;display:block}
 .cat-pill strong{display:block;font-size:13.5px;font-weight:700;line-height:1.15}
@@ -281,6 +285,8 @@ label.fld{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:
   .hdr-search input,.field{font-size:16px}
   .deliver-pill span{display:none}
   .hdr-link .lbl{display:none}
+  .nav-links{overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .nav-links::-webkit-scrollbar{display:none}
   .pgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
   .pcard-media{height:142px}
   .pcard-body{padding:11px 11px 12px;gap:7px}
@@ -339,9 +345,8 @@ label.fld{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:
     </div>
   </div>
   <div class="hdr-row2">
-    <nav class="wrap nav-bar" aria-label="Categories">
+    <nav class="wrap nav-bar" aria-label="Main">
       <div class="nav-links" id="navLinks"></div>
-      <button class="nav-btn" data-a="scroll-how">How to order</button>
     </nav>
   </div>
 </header>
@@ -365,14 +370,16 @@ label.fld{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:
         <li><button data-a="cat" data-v="Masalas">Masalas and powders</button></li>
         <li><button data-a="cat" data-v="Sweets">Sweets</button></li>
         <li><button data-a="cat" data-v="Gift boxes">Gift boxes</button></li>
+        <li><a href="#offers">Offers</a></li>
       </ul>
     </div>
     <div>
       <h3>Help</h3>
       <ul>
-        <li><button data-a="scroll-how">How to order</button></li>
+        <li><a href="#about">About us</a></li>
+        <li><a href="#reviews">Customer reviews</a></li>
+        <li><a href="#help">How to order</a></li>
         <li><button data-a="tab" data-v="orders">Track your order</button></li>
-        <li><button data-a="scroll-reviews">Customer reviews</button></li>
         <li><button data-a="tab" data-v="wishlist">Saved items</button></li>
       </ul>
     </div>
@@ -451,28 +458,28 @@ const COUNTRIES = [
 
 /* ---------- 23 Pan-India Items (8 Pickles, 7 Masalas, 6 Sweets, 2 Gift boxes) ---------- */
 const PRODUCTS = [
-  // 8 visible first in the 4x2 screenshot grid
+  // 8 visible first in Popular foods grid matching reference order
   {id:'punjabi-mango', name:'Punjabi Mango Achar', cat:'Pickles', img:PHOTOS.punjabiMango, tag:'Bestseller', spice:'Medium', level:2, noGarlic:false, sizes:[{label:'250g',price:220},{label:'500g',price:410},{label:'1kg',price:780}], desc:'North-style raw green mangoes cured with fennel, kalonji, mustard oil and whole spices.'},
   {id:'classic-avakai', name:'Classic Mango Avakai', cat:'Pickles', img:PHOTOS.avakai, tag:'Bestseller', spice:'Spicy', level:3, noGarlic:false, sizes:[{label:'250g',price:230},{label:'500g',price:420},{label:'1kg',price:790}], desc:'Coastal Andhra raw mango cubes tossed with Guntur red chilli, mustard and gingelly oil.'},
+  {id:'mysore-pak', name:'Soft Ghee Mysore Pak', cat:'Sweets', img:PHOTOS.mysorePak, tag:'Bestseller', spice:'Sweet', level:0, noGarlic:true, sizes:[{label:'250g',price:280},{label:'500g',price:530}], desc:'Melt-in-mouth besan fudge slow-cooked in generous pure cow ghee.'},
+  {id:'karivepaku-podi', name:'Curry Leaf Podi', cat:'Masalas', img:PHOTOS.curryLeafPodi, tag:'Bestseller', spice:'Mild', level:1, noGarlic:false, sizes:[{label:'200g',price:170},{label:'400g',price:315}], desc:'Shade-dried curry leaves roasted with black urad dal, tamarind and garlic.'},
   {id:'kaju-katli', name:'Kaju Katli', cat:'Sweets', img:PHOTOS.kajuKatli, tag:'Festive favourite', spice:'Sweet', level:0, noGarlic:true, sizes:[{label:'250g',price:340},{label:'500g',price:650}], desc:'Silky diamond-cut cashew fudge slow-cooked in small batches with pure cardamom.'},
   {id:'garam-masala', name:'Punjabi Garam Masala', cat:'Masalas', img:PHOTOS.garamMasala, tag:'Kitchen essential', spice:'Medium', level:2, noGarlic:true, sizes:[{label:'100g',price:160},{label:'200g',price:295}], desc:'Aromatic slow-roasted black cardamom, cloves, cinnamon and cumin ground fresh.'},
   {id:'mango-chhundo', name:'Gujarati Mango Chhundo', cat:'Pickles', img:PHOTOS.chhundo, tag:'Popular', spice:'Sweet', level:0, noGarlic:true, sizes:[{label:'250g',price:230},{label:'500g',price:430}], desc:'Sun-cooked grated raw mango preserve sweetened gently with sugar, cumin and mild chilli.'},
   {id:'gongura-pickle', name:'Gongura Pickle', cat:'Pickles', img:PHOTOS.gongura, tag:'', spice:'Spicy', level:3, noGarlic:false, sizes:[{label:'250g',price:215},{label:'500g',price:395},{label:'1kg',price:740}], desc:'Tangy red sorrel leaves sun-wilted and tempered with garlic and cold-pressed sesame oil.'},
-  {id:'besan-laddu', name:'Besan Laddu', cat:'Sweets', img:PHOTOS.besanLaddu, tag:'Festive favourite', spice:'Sweet', level:0, noGarlic:true, sizes:[{label:'250g',price:250},{label:'500g',price:475}], desc:'Coarse chickpea flour roasted patiently in pure cow ghee and rolled with cashews.'},
-  {id:'jalpai-achar', name:'Bengali Jalpai Achar', cat:'Pickles', img:PHOTOS.jalpai, tag:'', spice:'Medium', level:2, noGarlic:true, sizes:[{label:'250g',price:225},{label:'500g',price:420}], desc:'East Indian pickled olives in tangy jaggery, panch phoron and roasted red chilli.'},
 
   // Remaining 15 items (total 23: Pickles 8, Masalas 7, Sweets 6, Gift boxes 2)
+  {id:'besan-laddu', name:'Besan Laddu', cat:'Sweets', img:PHOTOS.besanLaddu, tag:'Festive favourite', spice:'Sweet', level:0, noGarlic:true, sizes:[{label:'250g',price:250},{label:'500g',price:475}], desc:'Coarse chickpea flour roasted patiently in pure cow ghee and rolled with cashews.'},
+  {id:'jalpai-achar', name:'Bengali Jalpai Achar', cat:'Pickles', img:PHOTOS.jalpai, tag:'', spice:'Medium', level:2, noGarlic:true, sizes:[{label:'250g',price:225},{label:'500g',price:420}], desc:'East Indian pickled olives in tangy jaggery, panch phoron and roasted red chilli.'},
   {id:'aged-lime', name:'Aged Lime (Nimmakaya)', cat:'Pickles', img:PHOTOS.nimbu, tag:'No garlic', spice:'Mild', level:1, noGarlic:true, sizes:[{label:'250g',price:200},{label:'500g',price:370},{label:'1kg',price:690}], desc:'Paper-thin yellow limes cured 90 days in lime juice and sea salt — oil-light.'},
   {id:'tomato-pickle', name:'Sun-Ripe Tomato Pickle', cat:'Pickles', img:PHOTOS.tomato, tag:'', spice:'Medium', level:2, noGarlic:true, sizes:[{label:'250g',price:210},{label:'500g',price:385}], desc:'Country tomatoes reduced slowly with tamarind, mustard and hing.'},
   {id:'ker-sangri', name:'Rajasthani Ker Sangri Achar', cat:'Pickles', img:PHOTOS.punjabiMango, tag:'Regional', spice:'Medium', level:2, noGarlic:true, sizes:[{label:'250g',price:260},{label:'500g',price:490}], desc:'Desert berries and beans cured with amchur, fennel and pure mustard oil.'},
-  {id:'karivepaku-podi', name:'Karivepaku (Curry Leaf) Podi', cat:'Masalas', img:PHOTOS.curryLeafPodi, tag:'Bestseller', spice:'Mild', level:1, noGarlic:false, sizes:[{label:'200g',price:170},{label:'400g',price:315}], desc:'Shade-dried curry leaves roasted with black urad dal, tamarind and garlic.'},
   {id:'kandi-podi', name:'Toor Dal Kandi Podi', cat:'Masalas', img:PHOTOS.kandiPodi, tag:'Kids favourite', spice:'Mild', level:1, noGarlic:true, sizes:[{label:'200g',price:160},{label:'400g',price:295}], desc:'Nutty roasted toor and chana dal powder — comforting with hot rice and ghee.'},
   {id:'idli-karam', name:'Idli Nalla Karam', cat:'Masalas', img:PHOTOS.idliKaram, tag:'', spice:'Spicy', level:3, noGarlic:false, sizes:[{label:'200g',price:175},{label:'400g',price:325}], desc:'Coarse roasted lentil & sesame powder with Guntur chillies for idli and dosa.'},
   {id:'sambar-powder', name:'Homemade Sambar Powder', cat:'Masalas', img:PHOTOS.sambarPowder, tag:'Kitchen essential', spice:'Medium', level:2, noGarlic:true, sizes:[{label:'200g',price:185},{label:'400g',price:345}], desc:'Coriander seeds, fenugreek and lentils stone-ground weekly in small batches.'},
   {id:'methia-masala', name:'Gujarati Methia Sambhar Masala', cat:'Masalas', img:PHOTOS.kandiPodi, tag:'Regional', spice:'Medium', level:2, noGarlic:true, sizes:[{label:'150g',price:165},{label:'300g',price:305}], desc:'Split mustard seeds, fenugreek and Kashmiri chilli blend for instant pickles.'},
   {id:'panch-phoron', name:'Bengali Panch Phoron Blend', cat:'Masalas', img:PHOTOS.sambarPowder, tag:'', spice:'Mild', level:1, noGarlic:true, sizes:[{label:'150g',price:145},{label:'300g',price:270}], desc:'Whole five-spice tempering of nigella, fennel, cumin, fenugreek and mustard.'},
   {id:'motichoor-laddu', name:'Pure Ghee Motichoor Laddu', cat:'Sweets', img:PHOTOS.ladduPlatter, tag:'Festive favourite', spice:'Sweet', level:0, noGarlic:true, sizes:[{label:'250g',price:270},{label:'500g',price:510}], desc:'Fine golden boondi pearls steeped in saffron syrup and studded with pistachios.'},
-  {id:'mysore-pak', name:'Soft Ghee Mysore Pak', cat:'Sweets', img:PHOTOS.mysorePak, tag:'Bestseller', spice:'Sweet', level:0, noGarlic:true, sizes:[{label:'250g',price:280},{label:'500g',price:530}], desc:'Melt-in-mouth besan fudge slow-cooked in generous pure cow ghee.'},
   {id:'bellam-sunnunda', name:'Bellam Sunnunda (Urad Laddu)', cat:'Sweets', img:PHOTOS.ravaLaddu, tag:'No refined sugar', spice:'Sweet', level:0, noGarlic:true, sizes:[{label:'250g',price:260},{label:'500g',price:490}], desc:'Roasted black urad dal blended with organic jaggery and cow ghee.'},
   {id:'coconut-laddu', name:'Fresh Coconut Laddu', cat:'Sweets', img:PHOTOS.coconutLaddu, tag:'', spice:'Sweet', level:0, noGarlic:true, sizes:[{label:'250g',price:220},{label:'500g',price:410}], desc:'Tender grated coconut simmered with green cardamom and pure ghee.'},
   {id:'box-trio', name:'Taste of India Gift Box (3 Items)', cat:'Gift boxes', img:PHOTOS.giftTwine, tag:'Gift ready', spice:'Mixed', level:0, noGarlic:false, sizes:[{label:'3-Item Box',price:620}], desc:'Punjabi Mango Achar, Punjabi Garam Masala & Besan Laddu in a ribbon gift box.'},
@@ -518,6 +525,7 @@ const defaultState = () => ({
 
 let state = loadState();
 let pdpState = {id:'', sizeIdx:0};
+let shopMenuOpen = false;
 
 function loadState(){
   try{
@@ -560,12 +568,24 @@ function updateHeader(){
   cEl.textContent = cc; cEl.hidden = cc === 0;
   wEl.textContent = wc; wEl.hidden = wc === 0;
 
-  const navItems = ['All items', 'Pickles', 'Masalas', 'Sweets', 'Gift boxes', 'Build your own box'];
   const route = parseHash().route;
-  $('#navLinks').innerHTML = navItems.map(n => {
-    const active = (n === 'Build your own box' && route === 'gift-box') || (route === 'home' && state.cat === n);
-    return `<button class="nav-btn ${active?'on':''}" data-a="${n==='Build your own box'?'go-gb':'cat'}" data-v="${esc(n)}">${esc(n)}</button>`;
-  }).join('');
+  const shopCats = ['All items', 'Pickles', 'Masalas', 'Sweets', 'Gift boxes'];
+  $('#navLinks').innerHTML = `
+    <a class="nav-btn ${route==='home' && state.cat==='All items' && !state.showAll ? 'on' : ''}" href="#home">Home</a>
+    <div class="nav-drop">
+      <button class="nav-btn ${(route==='home' && (state.cat!=='All items' || state.showAll)) ? 'on' : ''}" data-a="toggle-shop-menu" aria-expanded="${shopMenuOpen}">Shop &#8964;</button>
+      <div class="shop-menu" ${shopMenuOpen?'':'hidden'}>
+        ${shopCats.map(c => {
+          const cnt = c==='All items' ? PRODUCTS.length : PRODUCTS.filter(p=>p.cat===c).length;
+          return `<button data-a="cat" data-v="${esc(c)}"><span>${esc(c)}</span><span style="color:var(--mute)">${cnt}</span></button>`;
+        }).join('')}
+      </div>
+    </div>
+    <a class="nav-btn ${route==='gift-box'?'on':''}" href="#gift-box">Gift boxes</a>
+    <a class="nav-btn ${route==='offers'?'on':''}" href="#offers">Offers</a>
+    <a class="nav-btn ${route==='reviews'?'on':''}" href="#reviews">Reviews</a>
+    <a class="nav-btn ${route==='about'?'on':''}" href="#about">About us</a>
+    <a class="nav-btn ${route==='help'?'on':''}" href="#help">Help</a>`;
 }
 
 function spiceHtml(p){
@@ -696,7 +716,7 @@ function viewHome(){
 
   <section class="sec" id="shop-section">
     <div class="wrap">
-      <h2 class="sec-h">Shop our foods</h2>
+      <h2 class="sec-h">Popular foods</h2>
       <div class="cat-pills">
         ${cats.map(c => `
           <button class="cat-pill ${state.cat===c.id?'on':''}" data-a="cat" data-v="${esc(c.id)}">
@@ -731,11 +751,14 @@ function viewHome(){
             <span style="color:var(--mute)">${state.reviews.length} ${state.reviews.length===3?'sample reviews':'reviews'}</span>
           </div>
         </div>
-        <button class="btn-out" data-a="open-rev">Write a review</button>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <a class="btn-pri" style="height:40px;padding:0 18px;font-size:13.5px" href="#reviews">See all reviews</a>
+          <button class="btn-out" data-a="open-rev">Write a review</button>
+        </div>
       </div>
 
       <div class="rev-grid">
-        ${state.reviews.slice(0, 6).map(r => {
+        ${state.reviews.slice(0, 3).map(r => {
           const p = getProduct(r.prodId) || PRODUCTS[0];
           const stars = '&#9733;'.repeat(r.stars) + '<span style="color:#DDD3C8">' + '&#9733;'.repeat(5 - r.stars) + '</span>';
           return `
@@ -760,39 +783,109 @@ function viewHome(){
         }).join('')}
       </div>
     </div>
-  </section>
+  </section>`;
+}
 
-  <section class="sec" id="how-section">
+function viewOffers(){
+  return `
+  <section class="page-wrap">
+    <div class="wrap">
+      <h1 class="sec-h">Offers &amp; Bundles</h1>
+      <div class="rev-grid">
+        <div class="panel" style="display:grid;gap:10px">
+          <span class="sample-pill" style="justify-self:start">10% OFF</span>
+          <h3 style="font-size:20px;font-weight:800">Code: MATASHRI10</h3>
+          <p style="font-size:14px;color:var(--mute)">Save 10% on orders from ${fmtMoney(499)} across pickles, masalas and sweets.</p>
+          <button class="btn-pri" data-a="apply-code" data-code="MATASHRI10">Apply MATASHRI10</button>
+        </div>
+        <div class="panel" style="display:grid;gap:10px">
+          <span class="sample-pill" style="justify-self:start">FLAT SAVINGS</span>
+          <h3 style="font-size:20px;font-weight:800">Code: SWEET50</h3>
+          <p style="font-size:14px;color:var(--mute)">Save ${fmtMoney(50)} on orders from ${fmtMoney(399)} on homemade sweets and gift boxes.</p>
+          <button class="btn-pri" data-a="apply-code" data-code="SWEET50">Apply SWEET50</button>
+        </div>
+        <div class="panel" style="display:grid;gap:10px">
+          <span class="sample-pill" style="justify-self:start">BUNDLE</span>
+          <h3 style="font-size:20px;font-weight:800">Build a Gift Box</h3>
+          <p style="font-size:14px;color:var(--mute)">Mix any 3, 4 or 6 homemade jars and sweets and save 10% to 15% automatically.</p>
+          <a class="btn-out" href="#gift-box">Build your box</a>
+        </div>
+      </div>
+    </div>
+  </section>`;
+}
+
+function viewReviews(){
+  const avg = (state.reviews.reduce((s,r) => s + r.stars, 0) / state.reviews.length).toFixed(1);
+  return `
+  <section class="page-wrap">
+    <div class="wrap">
+      <div class="rev-head">
+        <div>
+          <h1 class="sec-h" style="margin-bottom:4px">Customer reviews</h1>
+          <div class="rev-stat"><strong>${avg}</strong> <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span> <span style="color:var(--mute)">${state.reviews.length} reviews</span></div>
+        </div>
+        <button class="btn-pri" data-a="open-rev">Write a review</button>
+      </div>
+      <div class="rev-grid">
+        ${state.reviews.map(r => {
+          const p = getProduct(r.prodId) || PRODUCTS[0];
+          const stars = '&#9733;'.repeat(r.stars) + '<span style="color:#DDD3C8">' + '&#9733;'.repeat(5 - r.stars) + '</span>';
+          return `
+          <article class="rev-card">
+            <div class="rev-top"><span class="stars">${stars}</span>${r.sample?'<span class="sample-pill">Sample</span>':'<span class="sample-pill" style="background:var(--green-tint);color:var(--green)">Verified</span>'}</div>
+            <p class="rev-text">${esc(r.text)}</p>
+            <div class="rev-user"><span class="rev-avatar">${esc((r.name||'C')[0].toUpperCase())}</span><div><strong style="display:block;font-size:13.5px">${esc(r.name)}</strong><span style="font-size:12px;color:var(--mute)">${esc(r.place)}</span></div></div>
+            <a class="rev-prod" href="#p/${esc(p.id)}">${photoTag(p.img, p.name)}<span>${esc(p.name)}</span></a>
+          </article>`;
+        }).join('')}
+      </div>
+    </div>
+  </section>`;
+}
+
+function viewAbout(){
+  return `
+  <section class="page-wrap">
+    <div class="wrap split-2">
+      <div class="panel" style="display:grid;gap:14px">
+        <span class="sample-pill" style="justify-self:start">About MataShri Foods</span>
+        <h1 class="sec-h" style="margin:0">Homemade taste from every corner of India</h1>
+        <p style="color:var(--mute)">MataShri Foods brings together heirloom family recipes from North, South, West and East India — from Punjabi Mango Achar and Garam Masala to Andhra Avakai, Bengali Jalpai Achar, Gujarati Chhundo, and pure ghee Mysore Pak.</p>
+        <p style="color:var(--mute)">Everything is prepared in small, 100% vegetarian batches without artificial preservatives and packed in leak-proof containers for delivery across India and overseas.</p>
+        <div><a class="btn-pri" href="#home">Browse Popular foods</a></div>
+      </div>
+      <div class="panel" style="padding:0;overflow:hidden">
+        <img src="${esc(PHOTOS.ladduPlatter)}" alt="Homemade Indian sweets" style="width:100%;height:340px;object-fit:cover;display:block">
+      </div>
+    </div>
+  </section>`;
+}
+
+function viewHelp(){
+  return `
+  <section class="page-wrap">
     <div class="wrap info-grid">
       <div>
-        <h2 class="sec-h" style="margin-bottom:6px">Ordering is simple</h2>
+        <h1 class="sec-h" style="margin-bottom:6px">Ordering is simple</h1>
         <div class="simple-list">
           <div class="simple-row">
             <span class="simple-ico" aria-hidden="true">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg>
             </span>
-            <div>
-              <strong>Pick your items</strong>
-              <p>Choose a pack size and tap Add. Change the quantity any time.</p>
-            </div>
+            <div><strong>Pick your items</strong><p>Choose a pack size and tap Add. Change the quantity any time.</p></div>
           </div>
           <div class="simple-row">
             <span class="simple-ico" aria-hidden="true">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="13" height="10" rx="1"/><path d="M15 9h4l3 3v4h-7z"/><circle cx="7" cy="18" r="1.5"/><circle cx="18" cy="18" r="1.5"/></svg>
             </span>
-            <div>
-              <strong>Tell us where to send it</strong>
-              <p>Choose your country, then add your name, number and address. No account needed.</p>
-            </div>
+            <div><strong>Tell us where to send it</strong><p>Choose your country, then add your name, number and address. No account needed.</p></div>
           </div>
           <div class="simple-row">
             <span class="simple-ico" aria-hidden="true">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 12 2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg>
             </span>
-            <div>
-              <strong>Pay your way</strong>
-              <p>Cash on delivery, UPI or card in India. Card for orders from overseas.</p>
-            </div>
+            <div><strong>Pay your way</strong><p>Cash on delivery, UPI or card in India. Card for orders from overseas.</p></div>
           </div>
         </div>
       </div>
@@ -800,22 +893,10 @@ function viewHome(){
       <div>
         <h2 class="sec-h" style="margin-bottom:6px">Common questions</h2>
         <div class="faq-list">
-          <details open>
-            <summary>Do you deliver to villages and remote PIN codes?</summary>
-            <p>Yes. We ship across India to metro cities, taluk towns and rural PIN codes, in leak-proof double-sealed jars.</p>
-          </details>
-          <details>
-            <summary>Do you deliver outside India?</summary>
-            <p>Yes. Switch the Deliver to selector at the top to USA, UK, UAE, Singapore or Australia to view prices and ship internationally.</p>
-          </details>
-          <details>
-            <summary>How much is delivery?</summary>
-            <p>Delivery in India is free on orders from ${fmtMoney(799)}, or ${fmtMoney(60)} flat for smaller baskets. International shipping is calculated by country.</p>
-          </details>
-          <details>
-            <summary>Is everything vegetarian?</summary>
-            <p>Yes. Every pickle, masala, podi and sweet is prepared in a 100% vegetarian kitchen with zero artificial preservatives.</p>
-          </details>
+          <details open><summary>Do you deliver to villages and remote PIN codes?</summary><p>Yes. We ship across India to metro cities, taluk towns and rural PIN codes, in leak-proof double-sealed jars.</p></details>
+          <details><summary>Do you deliver outside India?</summary><p>Yes. Switch the Deliver to selector at the top to USA, UK, UAE, Singapore or Australia to view prices and ship internationally.</p></details>
+          <details><summary>How much is delivery?</summary><p>Delivery in India is free on orders from ${fmtMoney(799)}, or ${fmtMoney(60)} flat for smaller baskets. International shipping is calculated by country.</p></details>
+          <details><summary>Is everything vegetarian?</summary><p>Yes. Every pickle, masala, podi and sweet is prepared in a 100% vegetarian kitchen with zero artificial preservatives.</p></details>
         </div>
       </div>
     </div>
@@ -1101,7 +1182,7 @@ function viewAccount(){
 function parseHash(){
   const raw = (location.hash || '#home').slice(1);
   if(raw.startsWith('p/')) return {route:'product', id:raw.slice(2)};
-  if(['home','gift-box','cart','checkout','account'].includes(raw)) return {route:raw};
+  if(['home','gift-box','offers','reviews','about','help','cart','checkout','account'].includes(raw)) return {route:raw};
   return {route:'home'};
 }
 
@@ -1112,6 +1193,10 @@ function render(){
   if(route === 'home') app.innerHTML = viewHome();
   else if(route === 'product') app.innerHTML = viewProduct(id);
   else if(route === 'gift-box') app.innerHTML = viewGiftBox();
+  else if(route === 'offers') app.innerHTML = viewOffers();
+  else if(route === 'reviews') app.innerHTML = viewReviews();
+  else if(route === 'about') app.innerHTML = viewAbout();
+  else if(route === 'help') app.innerHTML = viewHelp();
   else if(route === 'cart') app.innerHTML = viewCart();
   else if(route === 'checkout') app.innerHTML = viewCheckout();
   else if(route === 'account') app.innerHTML = viewAccount();
@@ -1135,13 +1220,19 @@ $('#hsearch').addEventListener('submit', e => {
 
 document.addEventListener('click', e => {
   const el = e.target.closest('[data-a]');
-  if(!el) return;
+  if(!el){
+    if(shopMenuOpen && !e.target.closest('.nav-drop')){ shopMenuOpen = false; updateHeader(); }
+    return;
+  }
   const a = el.dataset.a;
 
+  if(a === 'toggle-shop-menu'){ shopMenuOpen = !shopMenuOpen; updateHeader(); return; }
   if(a === 'cat'){
-    state.cat = el.dataset.v; state.showAll = false; saveState();
+    state.cat = el.dataset.v; state.showAll = false; shopMenuOpen = false; saveState();
     if(parseHash().route !== 'home') location.hash = '#home'; else render();
     setTimeout(() => $('#shop-section')?.scrollIntoView({behavior:'smooth'}), 40);
+  } else if(a === 'apply-code'){
+    state.coupon = el.dataset.code; saveState(); toast(`Coupon ${el.dataset.code} applied to cart!`); location.hash = '#cart';
   } else if(a === 'go-gb'){ location.hash = '#gift-box'; }
   else if(a === 'scroll-shop'){
     if(parseHash().route !== 'home') location.hash = '#home';
