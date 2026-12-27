@@ -71,7 +71,6 @@ header{position:sticky;top:0;z-index:40;background:var(--surface);border-bottom:
 .badge[hidden]{display:none}
 .hdr-link .badge{background:var(--pri);color:#fff}
 .hdr-break{display:none}
-.mobile-only{display:none}
 
 .hdr-row2{border-top:1px solid #F2ECE6;background:var(--surface)}
 .nav-bar{display:flex;align-items:center;justify-content:flex-start;gap:12px;height:44px}
@@ -364,6 +363,7 @@ dialog.sheet-dialog::backdrop{background:rgba(30,23,21,.5);overflow:hidden;overs
 .drawer-actions{display:grid;gap:10px}
 .pgrid-mob-only{display:none}
 .pcard-add-lbl-mob{display:none}
+.mobile-only,.m-inline{display:none}
 .desk-only-block{display:block}
 .m-hero-dots{display:none}
 .m-shop-toolbar{display:none}
@@ -384,6 +384,8 @@ dialog.sheet-dialog::backdrop{background:rgba(30,23,21,.5);overflow:hidden;overs
 @media (max-width:760px){
   html{scroll-padding-top:116px}
   .mobile-only{display:block}
+  .m-inline{display:inline}
+  .hero-btns .mobile-only{display:inline-flex}
   .desktop-only,.desk-only-block{display:none!important}
 
   /* Header Mobile: Brand + Heart + Cart on row 1; Search + Country on row 2 */
@@ -1332,7 +1334,7 @@ function viewGiftBox(){
       <h2 style="font-size:18px;font-weight:800;margin-bottom:14px">Build your own box</h2>
       <div class="gb-grid">
         <div class="panel">
-          <strong style="font-size:13.5px;display:block;margin-bottom:10px"><span class="mobile-only" style="display:inline">1. </span>Box size</strong>
+          <strong style="font-size:13.5px;display:block;margin-bottom:10px"><span class="m-inline">1. </span>Box size</strong>
           <div class="box-sizes">
             ${[{sz:3,d:'10% off'},{sz:4,d:'12% off'},{sz:6,d:'15% off'}].map(b => `
               <button class="bsz ${gb.size===b.sz?'on':''}" data-a="gb-size" data-v="${b.sz}">
@@ -1340,7 +1342,7 @@ function viewGiftBox(){
                 <span style="font-size:12px;opacity:.85">${b.d}</span>
               </button>`).join('')}
           </div>
-          <strong style="font-size:13.5px;display:block;margin-bottom:10px"><span class="mobile-only" style="display:inline">2. </span>Choose ${gb.size} items</strong>
+          <strong style="font-size:13.5px;display:block;margin-bottom:10px"><span class="m-inline">2. </span>Choose ${gb.size} items</strong>
           <div class="m-gb-tabs">
             ${['Pickles','Masalas','Sweets'].map(cat => {
               const selCnt = selected.filter(p => p.cat === cat).length;
