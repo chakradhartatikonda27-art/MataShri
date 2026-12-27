@@ -70,6 +70,8 @@ header{position:sticky;top:0;z-index:40;background:var(--surface);border-bottom:
 .badge{min-width:18px;height:18px;border-radius:999px;background:var(--sand);color:var(--ink);font-size:11px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;padding:0 5px}
 .badge[hidden]{display:none}
 .hdr-link .badge{background:var(--pri);color:#fff}
+.hdr-break{display:none}
+.mobile-only{display:none}
 
 .hdr-row2{border-top:1px solid #F2ECE6;background:var(--surface)}
 .nav-bar{display:flex;align-items:center;justify-content:flex-start;gap:12px;height:44px}
@@ -273,6 +275,7 @@ details p{padding-bottom:14px;font-size:13.5px;color:var(--mute);line-height:1.5
 .rc-collage{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:2px;width:100%;height:100%}
 .rc-collage img{width:100%;height:100%;object-fit:cover;display:block}
 .gb-grid{display:grid;grid-template-columns:1.35fr .85fr;gap:24px;align-items:start}
+.gb-summary-aside{grid-column:2;grid-row:1 / span 2}
 .box-sizes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}
 .bsz{border:1px solid var(--line);border-radius:10px;padding:10px;background:#fff;text-align:center}
 .bsz.on{background:var(--pri);border-color:var(--pri);color:#fff}
@@ -333,6 +336,44 @@ footer{background:var(--pri);color:#fff}
 #toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,16px);background:var(--ink);color:#fff;padding:11px 20px;border-radius:9px;font-size:13.5px;font-weight:600;opacity:0;pointer-events:none;transition:.2s;z-index:90;max-width:90vw;text-align:center}
 #toast.show{opacity:1;transform:translate(-50%,0)}
 
+/* Native Bottom Sheet Dialogs (iOS & Android optimized) */
+dialog.sheet-dialog{
+  border:0;padding:0;margin:auto 0 0;width:100%;max-width:100%;
+  background:#fff;border-radius:20px 20px 0 0;
+  box-shadow:0 -8px 30px rgba(30,23,21,.22);
+  max-height:88dvh;overflow-y:auto;
+  padding-bottom:calc(18px + env(safe-area-inset-bottom));
+}
+dialog.sheet-dialog:modal{overscroll-behavior:contain}
+dialog.sheet-dialog::backdrop{background:rgba(30,23,21,.5);overflow:hidden;overscroll-behavior:contain}
+.sheet-hd{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px 12px;border-bottom:1px solid var(--line)}
+.sheet-hd-prod{display:flex;align-items:center;gap:10px;min-width:0}
+.sheet-hd-prod img{width:42px;height:42px;border-radius:9px;object-fit:cover;flex-shrink:0}
+.sheet-close{border:0;background:none;width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;font-size:22px;color:var(--ink);flex-shrink:0}
+.sheet-body{padding:14px 18px 6px;display:grid;gap:10px}
+.size-opt-row{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;
+}
+.filter-opt-row{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-size:14px;font-weight:600;
+}
+.filter-opt-row input{width:18px;height:18px;accent-color:var(--pri)}
+
+.drawer-actions{display:grid;gap:10px}
+.pgrid-mob-only{display:none}
+.pcard-add-lbl-mob{display:none}
+.desk-only-block{display:block}
+.m-hero-dots{display:none}
+.m-shop-toolbar{display:none}
+.m-gb-tabs{display:none}
+.m-pdp-heart{display:none}
+.ftr-mobile{display:none}
+.m-bottom-nav{display:none}
+.m-sticky-bar{display:none}
+.m-floating-cart{display:none}
+
 @media (max-width:1024px){
   .pgrid,.hcards-4{grid-template-columns:repeat(2,minmax(0,1fr))}
   .rev-grid,.info-grid,.split-2,.rev-split,.offers-grid,.ready-grid,.gb-grid,.clean-grid{grid-template-columns:1fr}
@@ -340,31 +381,204 @@ footer{background:var(--pri);color:#fff}
   .hero-left{padding:36px 24px}
   .hero-right{min-height:320px;height:340px}
 }
-@media (max-width:680px){
-  html{scroll-padding-top:154px}
-  .hdr-row1{flex-wrap:wrap;gap:8px}
-  .hdr-search{order:3;flex:1 0 100%;max-width:none;height:42px}
-  .hdr-search input,.field{font-size:16px}
+@media (max-width:760px){
+  html{scroll-padding-top:116px}
+  .mobile-only{display:block}
+  .desktop-only,.desk-only-block{display:none!important}
+
+  /* Header Mobile: Brand + Heart + Cart on row 1; Search + Country on row 2 */
+  .hdr-row1{flex-wrap:wrap;gap:10px 8px;padding:10px 14px}
+  .brand{order:1;margin-right:auto;gap:8px}
+  .brand-mark{width:30px;height:30px;border-radius:8px}
+  .brand-name{font-size:17px}
+  .hdr-right{display:contents}
+  .hdr-orders{display:none!important}
+  .hdr-saved{order:2;padding:0 6px;height:38px}
+  .hdr-link .lbl,.cart-btn .lbl{display:none}
+  .cart-btn{order:3;height:38px;min-width:42px;padding:0 11px;border-radius:10px;gap:6px}
+  .hdr-break{display:block;order:4;flex:0 0 100%;height:0}
+  .hdr-search{order:5;flex:1 1 0;min-width:0;max-width:none;height:40px;border-radius:10px}
+  .deliver-pill{order:6;height:40px;border-radius:10px;padding:0 4px 0 8px;flex-shrink:0}
   .deliver-pill span{display:none}
-  .hdr-link .lbl{display:none}
-  .nav-links{overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-  .nav-links::-webkit-scrollbar{display:none}
-  .pgrid,.hcards-4,.pick-2col{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-  .pick-2col{grid-template-columns:1fr}
-  .offer-card,.ready-card{grid-template-columns:1fr}
-  .pcard-media{height:142px}
-  .pcard-body{padding:11px 11px 12px;gap:7px}
-  .pcard-title{font-size:14.5px}
-  .pcard-foot{flex-direction:column;align-items:stretch;gap:7px}
-  .btn-pri,.stepper{width:100%;justify-content:center}
-  .stepper{justify-content:space-between}
-  .cat-pills{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:4px}
+  .deliver-pill select{font-size:13px;padding:4px 22px 4px 2px}
+  .hdr-search input,.field,input,select,textarea{font-size:16px}
+  .hdr-row2{display:none}
+  body.is-checkout .hdr-break,body.is-checkout .hdr-search,body.is-checkout .deliver-pill{display:none!important}
+
+  /* Compact Hero Card on Home */
+  .hero{
+    margin:12px 14px 0;border-radius:14px;overflow:hidden;
+    grid-template-columns:1.18fr .82fr;min-height:184px;background:var(--pri);
+  }
+  .hero-left{padding:16px 14px;justify-content:center}
+  .hero-left h1{font-size:20px;line-height:1.12;margin-bottom:8px;max-width:14ch}
+  .hero-left p{font-size:12px;line-height:1.4;margin-bottom:14px;max-width:24ch}
+  .hero-btns{gap:8px}
+  .hero-btns .btn-sand{height:34px;padding:0 16px;font-size:13px;border-radius:8px}
+  .hero-btns .btn-hero-out{display:none}
+  .hero-right{min-height:184px;height:auto}
+  .hero-arrows,.hero-float,.hero-dots{display:none}
+  .m-hero-dots{display:flex;justify-content:center;align-items:center;gap:6px;padding-top:10px}
+  .m-hero-dots .hdot{background:#DDD2C8}
+  .m-hero-dots .hdot.on{background:var(--pri);width:16px}
+
+  /* White 2x2 Trust Strip */
+  .trust-strip{background:var(--bg);font-size:12px;font-weight:500;color:var(--ink)}
+  .trust-in{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;padding:14px 14px 6px}
+  .trust-item{align-items:flex-start;line-height:1.3}
+
+  /* Sections */
+  .sec{padding-block:20px 28px}
+  .page-wrap{padding-block:18px 34px}
+  .wrap{padding-inline:14px}
+  .sec-h{font-size:23px;margin-bottom:14px}
+
+  /* Story-style Category Photo Tiles */
+  .cat-pills{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;gap:10px;margin-bottom:16px;padding-bottom:2px}
   .cat-pills::-webkit-scrollbar{display:none}
-  .cat-pill{flex:0 0 auto}
-  .hero-right{min-height:290px;height:290px}
-  .hero-float{left:14px;right:14px;bottom:14px;width:auto;max-width:none;padding:14px 16px}
-  .hero-dots{display:none}
-  .ftr-cols{grid-template-columns:1fr;gap:24px}
+  .cat-pill,.cat-pill.fill{
+    flex:0 0 auto;flex-direction:column;align-items:center;gap:6px;
+    padding:0;border:0!important;background:none!important;box-shadow:none!important;color:var(--ink)!important;text-align:center;
+  }
+  .cat-pill-img{width:60px;height:60px;border-radius:12px;border:1.5px solid var(--line);padding:2px;background:#fff}
+  .cat-pill-img img{border-radius:9px}
+  .cat-pill.on .cat-pill-img,.cat-pill.fill.on .cat-pill-img{border:2px solid var(--pri)}
+  .cat-pill strong{font-size:11.5px;font-weight:600;color:var(--ink)}
+  .cat-pill.on strong,.cat-pill.fill.on strong{color:var(--pri);font-weight:700}
+  .cat-pill span span{display:none}
+
+  /* Shop Toolbar & Product Cards */
+  .m-shop-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+  .m-filter-btn{
+    display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;
+    border:1px solid var(--line);border-radius:9px;background:#fff;font-size:13px;font-weight:700;
+  }
+  .pgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .pcard{border-radius:14px}
+  .pcard-media{height:136px}
+  .pcard-body{padding:10px 10px 12px;gap:6px}
+  .pcard-title{font-size:14.5px;line-height:1.2}
+  .pcard-meta{font-size:11.5px}
+  .sizes{display:none}
+  .pcard-foot{flex-direction:column;align-items:stretch;gap:8px;padding-top:2px}
+  .pcard-price-row{display:flex;align-items:baseline;gap:5px;flex-wrap:wrap}
+  .pcard-price{font-size:15.5px}
+  .pcard-wt{font-size:12px;color:var(--mute);font-weight:500}
+  .pcard-foot .btn-pri,.pcard-foot .stepper{width:100%;height:36px;justify-content:center}
+  .pcard-foot .stepper{justify-content:space-between;padding-inline:4px}
+  .pcard-add-lbl-desk{display:none}
+  .pcard-add-lbl-mob{display:inline}
+
+  /* Horizontal Swipeable Reviews on Home */
+  .reviews-band{padding-block:26px 30px}
+  .rev-head{margin-bottom:14px}
+  .rev-head .rev-actions{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .rev-head .rev-actions a{width:100%;justify-content:center}
+  .reviews-band .rev-grid{
+    display:grid;grid-auto-flow:column;grid-auto-columns:84%;grid-template-columns:none;
+    overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;gap:12px;padding-bottom:4px;
+  }
+  .reviews-band .rev-grid::-webkit-scrollbar{display:none}
+  .reviews-band .rev-card{scroll-snap-align:start}
+
+  /* PDP Mobile */
+  .m-pdp-media{position:relative;aspect-ratio:1/1!important;border-radius:14px}
+  .m-pdp-heart{
+    display:flex;position:absolute;top:10px;right:10px;width:36px;height:36px;border-radius:50%;
+    background:rgba(255,255,255,.94);border:0;align-items:center;justify-content:center;color:var(--ink);box-shadow:0 2px 6px rgba(0,0,0,.14);
+  }
+  .m-pdp-heart.on{color:var(--pri)}
+  .pdp-packs-3{display:grid!important;grid-template-columns:repeat(3,1fr);gap:8px;width:100%}
+  .pdp-pack{padding:9px 6px}
+  .pdp-rev-list{display:grid;gap:12px}
+
+  /* Offers, About, Gift Box, Write Review, Checkout Mobile */
+  .offers-grid{grid-template-columns:1fr;gap:12px}
+  .offer-card{grid-template-columns:96px 1fr;gap:12px;padding:12px;align-items:start}
+  .offer-card img{height:96px;border-radius:10px}
+  .ready-grid{grid-template-columns:1fr;gap:12px;margin-bottom:24px}
+  .ready-card{grid-template-columns:108px 1fr;gap:12px;padding:12px}
+  .ready-card .rc-img{height:108px}
+  .pick-2col{grid-template-columns:1fr;gap:8px}
+  .m-gb-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+  .gb-tab-btn{
+    height:34px;border-radius:8px;border:1px solid var(--line);background:#fff;
+    font-size:12.5px;font-weight:700;color:var(--ink);
+  }
+  .gb-tab-btn.on{border:1.5px solid var(--pri);color:var(--pri)}
+  .gb-grid{display:flex;flex-direction:column;gap:16px}
+  .gb-summary-aside{position:static!important;order:2}
+  .gb-finish-panel{order:1}
+
+  .about-split{display:flex!important;flex-direction:column;gap:18px}
+  .about-img{order:-1;width:100%}
+  .hcards-4{grid-template-columns:1fr 1fr;gap:12px}
+  .hcard img{height:112px}
+  .clean-grid{grid-template-columns:1fr 1fr;gap:12px}
+  .clean-grid .panel{grid-column:1 / -1}
+  .clean-ph{min-height:116px}
+
+  .form-2col-mob1{grid-template-columns:1fr!important}
+  .rev-filter-row select{width:100%!important}
+  .chk-row3{grid-template-columns:1fr 1fr!important}
+  .chk-row3 > :last-child{grid-column:1 / -1}
+  .btn-row-mob-hide{display:none!important}
+
+  /* Cart Bottom Sheet on Mobile */
+  .drawer-bg{align-items:flex-end;justify-content:center}
+  .drawer{
+    width:100%;height:auto;max-height:92dvh;border-radius:20px 20px 0 0;
+    overscroll-behavior:contain;
+  }
+  .drawer-foot{padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+  .drawer-actions{grid-template-columns:1fr 1.35fr}
+  .drawer-actions .btn-out{order:1}
+  .drawer-actions .btn-pri{order:2}
+
+  /* Compact Centered Mobile Footer */
+  .ftr-cols,.ftr-base{display:none}
+  .ftr-mobile{
+    display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px;
+    padding:26px 16px 22px;
+  }
+  .ftr-m-links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 22px;font-size:14px;font-weight:600}
+  .ftr-m-copy{
+    width:100%;border-top:1px solid rgba(255,255,255,.16);padding-top:14px;
+    font-size:11.5px;color:rgba(255,255,255,.8);line-height:1.45;max-width:44ch;
+  }
+  body.is-checkout footer{display:none}
+
+  /* Mobile Fixed Bottom Nav & Sticky Action Bars */
+  .m-bottom-nav{
+    display:grid;grid-template-columns:repeat(4,1fr);
+    position:fixed;left:0;right:0;bottom:0;z-index:45;
+    background:#fff;border-top:1px solid var(--line);
+    padding:6px 4px calc(6px + env(safe-area-inset-bottom));
+  }
+  .m-bnav-btn{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+    font-size:11px;font-weight:600;color:var(--ink);padding:2px 0;min-height:44px;
+  }
+  .m-bnav-btn.on{color:var(--pri);font-weight:700}
+
+  .m-floating-cart{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    position:fixed;left:12px;right:12px;bottom:calc(66px + env(safe-area-inset-bottom));z-index:44;
+    background:var(--pri);color:#fff;border:0;border-radius:12px;padding:12px 16px;
+    box-shadow:0 8px 24px rgba(30,23,21,.22);font-size:14px;font-weight:700;
+  }
+  .m-sticky-bar{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    position:fixed;left:0;right:0;bottom:0;z-index:46;
+    background:#fff;border-top:1px solid var(--line);
+    padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+  }
+  .m-sticky-bar.above-nav{bottom:calc(57px + env(safe-area-inset-bottom));z-index:44}
+
+  body.pad-nav{padding-bottom:calc(62px + env(safe-area-inset-bottom))}
+  body.pad-nav-bar{padding-bottom:calc(126px + env(safe-area-inset-bottom))}
+  body.pad-sticky{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
+  #toast{bottom:calc(82px + env(safe-area-inset-bottom))}
 }
 </style>
 </head>
@@ -384,26 +598,28 @@ footer{background:var(--pri);color:#fff}
 
     <form class="hdr-search" id="hsearch" role="search">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#695E59" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-      <input type="search" name="q" placeholder="Search foods" aria-label="Search foods">
+      <input type="search" name="q" placeholder="Search foods" aria-label="Search foods" inputmode="search" enterkeyhint="search">
     </form>
+
+    <div class="hdr-break" aria-hidden="true"></div>
 
     <div class="hdr-right">
       <label class="deliver-pill">
         <span>Deliver to</span>
         <select id="countrySel" aria-label="Delivery country and currency"></select>
       </label>
-      <button class="hdr-link" data-a="go" data-v="#orders" aria-label="Orders">
+      <button class="hdr-link hdr-orders" data-a="go" data-v="#orders" aria-label="Orders">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="6" width="13" height="11" rx="1"/><path d="M16 10h4l2 3v4h-6z"/><circle cx="7.5" cy="18.5" r="1.5"/><circle cx="18.5" cy="18.5" r="1.5"/></svg>
         <span class="lbl">Orders</span>
       </button>
-      <button class="hdr-link" data-a="go" data-v="#saved" aria-label="Saved">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10Z"/></svg>
+      <button class="hdr-link hdr-saved" data-a="go" data-v="#saved" aria-label="Saved">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10Z"/></svg>
         <span class="lbl">Saved</span>
         <span class="badge" id="wcount" hidden>0</span>
       </button>
-      <button class="cart-btn" data-a="open-cart">
+      <button class="cart-btn" data-a="open-cart" aria-label="Cart">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
-        <span>Cart</span>
+        <span class="lbl">Cart</span>
         <span class="badge" id="ccount" hidden>0</span>
       </button>
     </div>
@@ -451,12 +667,33 @@ footer{background:var(--pri);color:#fff}
   <div class="wrap ftr-base">
     &copy; 2026 MataShri Foods. Demo store: the catalogue, prices, exchange rates and delivery charges are samples, and no payment is taken.
   </div>
+  <div class="ftr-mobile">
+    <button class="wa-outline" style="margin-top:0;border-radius:10px;padding:0 18px" data-a="wa">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.4 14.2c-.2.6-1.3 1.1-1.8 1.2-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.7-3-1.3-4.9-4.3-5-4.5-.2-.2-1.2-1.6-1.2-3 0-1.4.7-2.1 1-2.4.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5.2.6.8 1.9.8 2.1.1.1.1.3 0 .5l-.4.6c-.1.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l.8-.9c.2-.3.4-.2.7-.1l2 .9c.3.1.5.2.5.4.1.2.1.8-.1 1.4Z"/></svg>
+      <span>Order on WhatsApp</span>
+    </button>
+    <div class="ftr-m-links">
+      <a href="#offers">Offers</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#about">About us</a>
+      <a href="#help">Help</a>
+      <a href="#orders" style="flex-basis:100%;text-align:center">Track order</a>
+    </div>
+    <div class="ftr-m-copy">
+      &copy; 2026 MataShri Foods. Demo store: the catalogue, prices, exchange rates and delivery charges are samples, and no payment is taken.
+    </div>
+  </div>
 </footer>
 
-<!-- Slide-Over Cart Drawer -->
+<div id="mobileStickyRoot"></div>
+
+<!-- Slide-Over Cart Drawer (Desktop) / Bottom Sheet (Mobile) -->
 <div class="drawer-bg" id="cartDrawer" hidden>
   <aside class="drawer" aria-label="Your cart" id="cartDrawerContent"></aside>
 </div>
+
+<dialog class="sheet-dialog" id="sizeDialog" closedby="any" aria-labelledby="sizeDialogTitle"></dialog>
+<dialog class="sheet-dialog" id="filterDialog" closedby="any" aria-labelledby="filterDialogTitle"></dialog>
 
 <div id="toast" role="status" aria-live="polite"></div>
 
@@ -568,6 +805,8 @@ let pdpState = {id:'', sizeIdx:0};
 let shopMenuOpen = false;
 let cartOpen = false;
 let writeRevStars = 4;
+let gbMobCat = 'Pickles';
+let activeSizeProdId = '';
 
 function loadState(){
   try{
@@ -727,8 +966,10 @@ function renderDrawer(){
         <div style="display:flex;justify-content:space-between"><span>Delivery to ${esc(c.label.split(' ')[0])}</span><span>${t.ship?fmtMoney(t.ship):'Free'}</span></div>
         <div style="display:flex;justify-content:space-between;font-size:16.5px;font-weight:800;border-top:1px solid var(--line);padding-top:8px"><span>To pay</span><span>${fmtMoney(t.total)}</span></div>
       </div>
-      <a class="btn-pri" style="height:44px;font-size:14px" href="#checkout" data-a="close-cart">Go to checkout</a>
-      <button class="btn-out" style="height:42px" data-a="wa">Send order on WhatsApp</button>
+      <div class="drawer-actions">
+        <a class="btn-pri" style="height:44px;font-size:14px" href="#checkout" data-a="close-cart"><span class="desktop-only">Go to checkout</span><span class="mobile-only">Checkout</span></a>
+        <button class="btn-out" style="height:42px;display:inline-flex;align-items:center;justify-content:center;gap:6px" data-a="wa"><svg class="mobile-only" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.4 14.2c-.2.6-1.3 1.1-1.8 1.2-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.7-3-1.3-4.9-4.3-5-4.5-.2-.2-1.2-1.6-1.2-3 0-1.4.7-2.1 1-2.4.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5.2.6.8 1.9.8 2.1.1.1.1.3 0 .5l-.4.6c-.1.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l.8-.9c.2-.3.4-.2.7-.1l2 .9c.3.1.5.2.5.4.1.2.1.8-.1 1.4Z"/></svg><span class="desktop-only">Send order on WhatsApp</span><span class="mobile-only">WhatsApp</span></button>
+      </div>
     </div>` : `
     <div class="drawer-body" style="justify-content:center;align-items:center;text-align:center">
       <p style="font-weight:700;font-size:16px">Your cart is empty</p>
@@ -760,9 +1001,10 @@ function productCard(p){
         ${p.sizes.map((s, idx) => `<button class="sz-btn ${idx===sIdx?'on':''}" data-a="card-size" data-id="${esc(p.id)}" data-i="${idx}">${esc(s.label)}</button>`).join('')}
       </div>
       <div class="pcard-foot">
-        <div>
+        <div class="pcard-price-row">
           <span class="pcard-price">${fmtMoney(sz.price)}</span>
           ${sz.oldPrice ? `<span class="old-price">${fmtMoney(sz.oldPrice)}</span>` : ''}
+          <span class="pcard-wt mobile-only">${esc(sz.label)}</span>
         </div>
         ${qty > 0 ? `
           <div class="stepper">
@@ -770,7 +1012,7 @@ function productCard(p){
             <span>${qty}</span>
             <button data-a="card-qty" data-id="${esc(p.id)}" data-d="1" aria-label="Increase">+</button>
           </div>` : `
-          <button class="btn-pri" data-a="card-qty" data-id="${esc(p.id)}" data-d="1">Add to cart</button>`}
+          <button class="btn-pri" data-a="card-add" data-id="${esc(p.id)}"><span class="pcard-add-lbl-desk">Add to cart</span><span class="pcard-add-lbl-mob">Add</span></button>`}
       </div>
     </div>
   </article>`;
@@ -826,10 +1068,12 @@ function viewHome(){
   <section class="hero">
     <div class="hero-left">
       <h1>Homemade taste from every corner of India</h1>
-      <p>Pickles, masalas and sweets in small batches, with recipes from North, South, West and East India. Delivered across India and overseas.</p>
+      <p class="desk-only-block">Pickles, masalas and sweets in small batches, with recipes from North, South, West and East India. Delivered across India and overseas.</p>
+      <p class="mobile-only">${esc(slide.subInr ? `10% off from ${fmtMoney(slide.subInr)}. Code ${slide.code}` : slide.sub)}</p>
       <div class="hero-btns">
-        <a class="btn-sand" href="#shop">Start shopping</a>
-        <a class="btn-hero-out" href="#gift-box">Build a gift box</a>
+        <a class="btn-sand desktop-only" href="#shop">Start shopping</a>
+        <a class="btn-hero-out desktop-only" href="#gift-box">Build a gift box</a>
+        <button class="btn-sand mobile-only" data-a="slide-cta">${esc(slide.cta)}</button>
       </div>
     </div>
     <div class="hero-right">
@@ -848,6 +1092,9 @@ function viewHome(){
       </div>
     </div>
   </section>
+  <div class="m-hero-dots">
+    ${HERO_SLIDES.map((_, i) => `<button class="hdot ${i===state.heroSlide?'on':''}" data-a="slide-to" data-i="${i}" aria-label="Slide ${i+1}"></button>`).join('')}
+  </div>
 
   <div class="trust-strip">
     <div class="wrap trust-in">
@@ -876,7 +1123,7 @@ function viewHome(){
           <h2 class="sec-h" style="margin-bottom:4px">Customer reviews</h2>
           <div class="rev-stat"><strong>${avg}</strong><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span style="color:var(--mute)">${state.reviews.length} ${state.reviews.length===3?'sample reviews':'reviews'}</span></div>
         </div>
-        <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <div class="rev-actions" style="display:flex;gap:10px;flex-wrap:wrap">
           <a class="btn-pri" style="height:40px;padding:0 18px;font-size:13.5px" href="#reviews">See all reviews</a>
           <a class="btn-out" href="#write-review">Write a review</a>
         </div>
@@ -915,6 +1162,14 @@ function viewShop(){
     <div class="wrap">
       <h1 class="sec-h">${esc(state.shopCat)}</h1>
       ${catPillsHtml(state.shopCat, true)}
+      <div class="m-shop-toolbar">
+        <strong style="font-size:14px">${list.length} items${q ? ` · "${esc(state.q)}"` : ''}</strong>
+        <button class="m-filter-btn" data-a="open-filter">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><circle cx="9" cy="7" r="2" fill="#fff"/><line x1="4" y1="17" x2="20" y2="17"/><circle cx="15" cy="17" r="2" fill="#fff"/></svg>
+          <span>Filter${state.noGarlic || state.sort!=='popular' ? ' •' : ''}</span>
+        </button>
+      </div>
+      <div class="desk-only-block">
       <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px">
         <div style="display:flex;align-items:center;gap:10px">
           <strong style="font-size:14px">${list.length} items</strong>
@@ -932,6 +1187,7 @@ function viewShop(){
             <option value="az" ${state.sort==='az'?'selected':''}>Name: A to Z</option>
           </select>
         </div>
+      </div>
       </div>
       <div class="pgrid">${list.map(productCard).join('')}</div>
     </div>
@@ -952,37 +1208,44 @@ function viewProduct(id){
     <div class="wrap">
       <p style="margin-bottom:18px"><button style="border:0;background:none;padding:0;font-size:13.5px;font-weight:700;color:var(--pri);text-decoration:underline" data-a="shop-cat" data-v="${esc(p.cat)}">&larr; ${esc(p.cat)}</button></p>
       <div class="split-2">
-        <div style="border-radius:14px;overflow:hidden;border:1px solid var(--line);aspect-ratio:4/3;background:var(--soft)">${photoTag(p.img, p.name)}</div>
+        <div class="m-pdp-media" style="border-radius:14px;overflow:hidden;border:1px solid var(--line);aspect-ratio:4/3;background:var(--soft)">
+          ${photoTag(p.img, p.name)}
+          <button class="m-pdp-heart ${wished?'on':''}" data-a="wish" data-id="${esc(p.id)}" aria-label="Save ${esc(p.name)}">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="${wished?'currentColor':'none'}" stroke="currentColor" stroke-width="2"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10Z"/></svg>
+          </button>
+        </div>
         <div style="display:grid;gap:14px">
-          <div class="pcard-meta">
+          <div class="pcard-meta" style="flex-wrap:wrap">
             <span class="veg"></span>
             <span>${esc(p.region)}</span>
             ${spiceHtml(p)}
             <span>Vegetarian${p.noGarlic?', no onion or garlic':''}</span>
           </div>
-          <h1 style="font-size:32px;font-weight:800">${esc(p.name)}</h1>
+          <h1 style="font-size:30px;font-weight:800">${esc(p.name)}</h1>
           <div style="display:flex;align-items:center;gap:8px;font-size:13.5px">
             <strong>${avg}</strong> <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span> <span style="color:var(--mute)">${state.reviews.length} sample reviews</span>
           </div>
           <p style="color:var(--mute);font-size:14.5px">${esc(p.desc)}</p>
-          <div class="sizes" style="gap:10px">
+          <div class="sizes pdp-packs-3" style="gap:10px;display:flex">
             ${p.sizes.map((s, i) => `
               <button class="pdp-pack ${i===pdpState.sizeIdx?'on':''}" data-a="pdp-size" data-i="${i}">
                 <strong style="display:block;font-size:13px">${esc(s.label)}</strong>
                 <span style="font-size:12.5px">${fmtMoney(s.price)}</span>
               </button>`).join('')}
           </div>
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:4px">
-            <strong style="font-size:26px;font-weight:800">${fmtMoney(sz.price)}</strong>
-            ${qty > 0 ? `
-              <div class="stepper" style="height:40px">
-                <button style="height:38px;width:34px" data-a="card-qty" data-id="${esc(p.id)}" data-d="-1">&minus;</button>
-                <span style="min-width:26px">${qty}</span>
-                <button style="height:38px;width:34px" data-a="card-qty" data-id="${esc(p.id)}" data-d="1">+</button>
-              </div>` : `
-              <button class="btn-pri" style="height:40px;padding:0 24px" data-a="card-qty" data-id="${esc(p.id)}" data-d="1">Add to cart</button>`}
+          <div class="desk-only-block">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:4px;margin-bottom:12px">
+              <strong style="font-size:26px;font-weight:800">${fmtMoney(sz.price)}</strong>
+              ${qty > 0 ? `
+                <div class="stepper" style="height:40px">
+                  <button style="height:38px;width:34px" data-a="card-qty" data-id="${esc(p.id)}" data-d="-1">&minus;</button>
+                  <span style="min-width:26px">${qty}</span>
+                  <button style="height:38px;width:34px" data-a="card-qty" data-id="${esc(p.id)}" data-d="1">+</button>
+                </div>` : `
+                <button class="btn-pri" style="height:40px;padding:0 24px" data-a="card-qty" data-id="${esc(p.id)}" data-d="1">Add to cart</button>`}
+            </div>
+            <div><button class="btn-out" style="height:38px;font-size:13px" data-a="wish" data-id="${esc(p.id)}">&#9825; ${wished?'Saved':'Save for later'}</button></div>
           </div>
-          <div><button class="btn-out" style="height:38px;font-size:13px" data-a="wish" data-id="${esc(p.id)}">&#9825; ${wished?'Saved':'Save for later'}</button></div>
           <div>
             <details open><summary>Ingredients</summary><p>${esc(p.ing)}</p></details>
             <details><summary>Delivery and payment</summary><p>Leak-proof double-sealed jars shipped across India and overseas. Cash on delivery, UPI and cards in India.</p></details>
@@ -990,23 +1253,44 @@ function viewProduct(id){
         </div>
       </div>
 
-      <div style="margin-top:52px">
-        <h2 class="sec-h">Customer reviews</h2>
-        <div class="rev-split">
-          ${revBreakdownHtml()}
-          <div style="display:grid;gap:14px">
-            ${state.reviews.slice(0,3).map(r => `
+      <div style="margin-top:38px">
+        <h2 class="sec-h" style="margin-bottom:8px">Customer reviews</h2>
+        <div class="mobile-only" style="margin-bottom:16px">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;font-size:13.5px">
+            <strong style="font-size:20px;font-weight:800">${avg}</strong>
+            <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+            <span style="color:var(--mute)">${state.reviews.length} sample reviews</span>
+          </div>
+          <a class="btn-out" style="height:38px;margin-bottom:14px" href="#write-review">Write a review</a>
+          <div class="pdp-rev-list">
+            ${state.reviews.slice(0,2).map(r => `
               <article class="rev-card">
                 <div class="rev-top"><span class="stars">${'&#9733;'.repeat(r.stars)}<span style="color:#DDD3C8">${'&#9733;'.repeat(5-r.stars)}</span></span>${r.sample?'<span class="sample-pill">Sample</span>':''}</div>
                 <p class="rev-text">${esc(r.text)}</p>
                 <div class="rev-user"><span class="rev-avatar">${esc((r.name||'C')[0].toUpperCase())}</span><div><strong style="display:block;font-size:13.5px">${esc(r.name)}</strong><span style="font-size:12px;color:var(--mute)">${esc(r.place)}</span></div></div>
               </article>`).join('')}
           </div>
+          <a class="btn-out" style="width:100%;margin-top:14px" href="#reviews">See all ${state.reviews.length} reviews</a>
+        </div>
+        <div class="desk-only-block">
+          <div class="rev-split">
+            ${revBreakdownHtml()}
+            <div style="display:grid;gap:14px">
+              ${state.reviews.slice(0,3).map(r => `
+                <article class="rev-card">
+                  <div class="rev-top"><span class="stars">${'&#9733;'.repeat(r.stars)}<span style="color:#DDD3C8">${'&#9733;'.repeat(5-r.stars)}</span></span>${r.sample?'<span class="sample-pill">Sample</span>':''}</div>
+                  <p class="rev-text">${esc(r.text)}</p>
+                  <div class="rev-user"><span class="rev-avatar">${esc((r.name||'C')[0].toUpperCase())}</span><div><strong style="display:block;font-size:13.5px">${esc(r.name)}</strong><span style="font-size:12px;color:var(--mute)">${esc(r.place)}</span></div></div>
+                </article>`).join('')}
+            </div>
+          </div>
         </div>
       </div>
 
-      <h2 class="sec-h" style="margin-top:52px">Goes well with</h2>
-      <div class="pgrid">${related.map(productCard).join('')}</div>
+      <div class="desk-only-block">
+        <h2 class="sec-h" style="margin-top:52px">Goes well with</h2>
+        <div class="pgrid">${related.map(productCard).join('')}</div>
+      </div>
     </div>
   </section>`;
 }
@@ -1036,9 +1320,9 @@ function viewGiftBox(){
             <div>
               <strong style="font-size:16px;display:block;margin-bottom:4px">${esc(b.name)}</strong>
               <p style="font-size:12.5px;color:var(--mute);margin-bottom:12px">${esc(b.desc)}</p>
-              <div style="display:flex;align-items:center;justify-content:space-between">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
                 <div><strong>${fmtMoney(sz.price)}</strong>${sz.oldPrice?`<span class="old-price">${fmtMoney(sz.oldPrice)}</span>`:''}</div>
-                <button class="btn-pri" data-a="card-qty" data-id="${esc(b.id)}" data-d="1">Add to cart</button>
+                <button class="btn-pri" data-a="card-qty" data-id="${esc(b.id)}" data-d="1"><span class="pcard-add-lbl-desk">Add to cart</span><span class="pcard-add-lbl-mob">Add</span></button>
               </div>
             </div>
           </div>`;
@@ -1048,7 +1332,7 @@ function viewGiftBox(){
       <h2 style="font-size:18px;font-weight:800;margin-bottom:14px">Build your own box</h2>
       <div class="gb-grid">
         <div class="panel">
-          <strong style="font-size:13.5px;display:block;margin-bottom:10px">Box size</strong>
+          <strong style="font-size:13.5px;display:block;margin-bottom:10px"><span class="mobile-only" style="display:inline">1. </span>Box size</strong>
           <div class="box-sizes">
             ${[{sz:3,d:'10% off'},{sz:4,d:'12% off'},{sz:6,d:'15% off'}].map(b => `
               <button class="bsz ${gb.size===b.sz?'on':''}" data-a="gb-size" data-v="${b.sz}">
@@ -1056,12 +1340,19 @@ function viewGiftBox(){
                 <span style="font-size:12px;opacity:.85">${b.d}</span>
               </button>`).join('')}
           </div>
-          <strong style="font-size:13.5px;display:block;margin-bottom:10px">Choose ${gb.size} items</strong>
+          <strong style="font-size:13.5px;display:block;margin-bottom:10px"><span class="mobile-only" style="display:inline">2. </span>Choose ${gb.size} items</strong>
+          <div class="m-gb-tabs">
+            ${['Pickles','Masalas','Sweets'].map(cat => {
+              const selCnt = selected.filter(p => p.cat === cat).length;
+              return `<button class="gb-tab-btn ${gbMobCat===cat?'on':''}" data-a="gb-cat" data-v="${cat}">${cat} (${selCnt})</button>`;
+            }).join('')}
+          </div>
           <div class="pick-2col">
             ${pickable.map(p => {
               const cnt = gb.items.filter(x => x === p.id).length;
+              const hideMob = p.cat !== gbMobCat;
               return `
-              <div class="pick-row">
+              <div class="pick-row ${hideMob?'desk-only-block':''}">
                 <img src="${esc(p.img)}" alt="">
                 <div style="flex:1;min-width:0">
                   <strong style="font-size:13px;display:block;line-height:1.2">${esc(p.name)}</strong>
@@ -1079,7 +1370,7 @@ function viewGiftBox(){
           </div>
         </div>
 
-        <aside class="panel" style="position:sticky;top:118px">
+        <aside class="panel gb-summary-aside" style="position:sticky;top:118px">
           <strong style="font-size:16px;display:block;margin-bottom:12px">Your ${gb.size}-item box</strong>
           <div class="slot-grid">
             ${Array.from({length:gb.size}).map((_, idx) => {
@@ -1093,22 +1384,22 @@ function viewGiftBox(){
             <div style="display:flex;justify-content:space-between;color:var(--pri);font-weight:700"><span>Box saving, ${pct}%</span><span>&minus;${fmtMoney(discount)}</span></div>
             <div style="display:flex;justify-content:space-between;font-size:17px;font-weight:800;border-top:1px solid var(--line);padding-top:10px"><span>Box price</span><span>${fmtMoney(boxTotal)}</span></div>
           </div>
-          <button class="btn-pri" style="width:100%;height:42px;margin-top:14px" data-a="gb-cart" ${selected.length===gb.size?'':'disabled'}>
+          <button class="btn-pri desk-only-block" style="width:100%;height:42px;margin-top:14px" data-a="gb-cart" ${selected.length===gb.size?'':'disabled'}>
             ${selected.length===gb.size ? 'Add box to cart' : `Select ${gb.size - selected.length} more`}
           </button>
         </aside>
-      </div>
 
-      <div class="panel" style="margin-top:24px;max-width:700px;display:grid;gap:14px">
-        <strong style="font-size:16px">Finishing touches</strong>
-        <label class="fld">Box style
-          <select class="field" id="gbWrap">
-            ${['Festive maroon and gold box', 'Traditional kraft and twine box', 'Wedding return gift box'].map(w => `<option ${gb.wrap===w?'selected':''}>${w}</option>`).join('')}
-          </select>
-        </label>
-        <label class="fld">Message on the card, optional
-          <textarea class="field" id="gbNote" style="height:80px;padding:10px 12px;resize:vertical">${esc(gb.note)}</textarea>
-        </label>
+        <div class="panel gb-finish-panel" style="display:grid;gap:14px">
+          <strong style="font-size:16px"><span class="desktop-only">Finishing touches</span><span class="mobile-only">3. Message</span></strong>
+          <label class="fld">Box style
+            <select class="field" id="gbWrap">
+              ${['Festive maroon and gold box', 'Traditional kraft and twine box', 'Wedding return gift box'].map(w => `<option ${gb.wrap===w?'selected':''}>${w}</option>`).join('')}
+            </select>
+          </label>
+          <label class="fld">Message on the card, optional
+            <textarea class="field" id="gbNote" style="height:80px;padding:10px 12px;resize:vertical">${esc(gb.note)}</textarea>
+          </label>
+        </div>
       </div>
     </div>
   </section>`;
@@ -1167,7 +1458,7 @@ function viewReviews(){
       <div class="rev-split">
         ${revBreakdownHtml()}
         <div>
-          <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px">
+          <div class="rev-filter-row" style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:16px">
             <strong style="font-size:13.5px">Show reviews for</strong>
             <select class="field" id="revFilterSel" style="width:auto;height:38px;font-size:13.5px">
               <option value="All items" ${state.revFilter==='All items'?'selected':''}>All items</option>
@@ -1211,9 +1502,9 @@ function viewWriteReview(){
         <label class="fld">Your review
           <textarea class="field" name="text" required style="height:104px;padding:10px 12px;resize:vertical"></textarea>
         </label>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
-          <label class="fld">Your name <input class="field" name="author" required></label>
-          <label class="fld">City, optional <input class="field" name="place"></label>
+        <div class="form-2col-mob1" style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+          <label class="fld">Your name <input class="field" name="author" autocomplete="name" required></label>
+          <label class="fld">City, optional <input class="field" name="place" autocomplete="address-level2"></label>
         </div>
         <div><button class="btn-pri" type="submit" style="height:42px;padding:0 22px">Post review</button></div>
         <p style="font-size:12px;color:var(--mute)">Demo store: your review is saved only on this device.</p>
@@ -1226,7 +1517,7 @@ function viewAbout(){
   return `
   <section class="page-wrap">
     <div class="wrap">
-      <div class="split-2" style="align-items:center;margin-bottom:48px">
+      <div class="split-2 about-split" style="align-items:center;margin-bottom:48px">
         <div>
           <h1 class="sec-h" style="margin-bottom:10px">About us</h1>
           <p style="color:var(--mute);max-width:44ch">MataShri Foods makes pickles, masalas and sweets in small batches, with recipes from North, South, West and East India.</p>
@@ -1235,7 +1526,7 @@ function viewAbout(){
             <p style="font-size:13.5px;margin-top:8px;color:#38302C">Your story goes here: who started MataShri Foods, where it began, and why.</p>
           </div>
         </div>
-        <div style="border-radius:16px;overflow:hidden;border:1px solid var(--line);aspect-ratio:4/3">${photoTag(PHOTOS.punjabiMango, 'MataShri Foods traditional pickles')}</div>
+        <div class="about-img" style="border-radius:16px;overflow:hidden;border:1px solid var(--line);aspect-ratio:4/3">${photoTag(PHOTOS.punjabiMango, 'MataShri Foods traditional pickles')}</div>
       </div>
 
       <h2 class="sec-h" style="font-size:24px;margin-bottom:6px">How we make it</h2>
@@ -1324,15 +1615,15 @@ function viewCheckout(){
           <label class="fld">Country
             <select class="field" id="chkCountry">${COUNTRIES.map(x => `<option value="${x.id}" ${x.id===state.country?'selected':''}>${x.label}</option>`).join('')}</select>
           </label>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
-            <label class="fld">Full name <input class="field" name="name" required value="${esc(c.name)}"></label>
-            <label class="fld">Mobile number (${esc(co.dial)}) <input class="field" name="phone" required value="${esc(c.phone)}"></label>
+          <div class="form-2col-mob1" style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+            <label class="fld">Full name <input class="field" name="name" autocomplete="name" required value="${esc(c.name)}"></label>
+            <label class="fld">Mobile number (${esc(co.dial)}) <input class="field" name="phone" type="tel" inputmode="tel" autocomplete="tel" required value="${esc(c.phone)}"></label>
           </div>
-          <label class="fld">House, street and area <input class="field" name="address" required value="${esc(c.address)}"></label>
-          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px">
-            <label class="fld">${esc(co.zipLbl)} <input class="field" name="pin" required value="${esc(c.pin)}"></label>
-            <label class="fld">Town or city <input class="field" name="city" required value="${esc(c.city)}"></label>
-            <label class="fld">${esc(co.stateLbl)} <input class="field" name="state" required value="${esc(c.state)}"></label>
+          <label class="fld">House, street and area <input class="field" name="address" autocomplete="street-address" required value="${esc(c.address)}"></label>
+          <div class="chk-row3" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px">
+            <label class="fld">${esc(co.zipLbl)} <input class="field" name="pin" inputmode="${co.id==='IN'?'numeric':'text'}" autocomplete="postal-code" required value="${esc(c.pin)}"></label>
+            <label class="fld">Town or city <input class="field" name="city" autocomplete="address-level2" required value="${esc(c.city)}"></label>
+            <label class="fld">${esc(co.stateLbl)} <input class="field" name="state" autocomplete="address-level1" required value="${esc(c.state)}"></label>
           </div>
           <strong style="font-size:16px;margin-top:8px">Payment</strong>
           ${pays.map(pm => `
@@ -1355,7 +1646,7 @@ function viewCheckout(){
             <div style="display:flex;justify-content:space-between"><span>Delivery to ${esc(co.label.split(' ')[0])}</span><span>${t.ship?fmtMoney(t.ship):'Free'}</span></div>
             <div style="display:flex;justify-content:space-between;font-size:17px;font-weight:800;border-top:1px solid var(--line);padding-top:8px"><span>To pay</span><span>${fmtMoney(t.total)}</span></div>
           </div>
-          <button class="btn-pri" style="width:100%;height:42px" type="submit" form="checkoutForm">Place order, ${fmtMoney(t.total)}</button>
+          <button class="btn-pri btn-row-mob-hide" style="width:100%;height:42px" type="submit" form="checkoutForm">Place order, ${fmtMoney(t.total)}</button>
           <button class="btn-out" style="width:100%;height:42px" data-a="open-cart">Edit cart</button>
         </aside>
       </div>
@@ -1411,6 +1702,161 @@ function parseHash(){
   return {route:'home'};
 }
 
+function renderSizeSheet(prodId){
+  const p = getProduct(prodId); if(!p) return;
+  const dlg = $('#sizeDialog');
+  dlg.innerHTML = `
+    <div class="sheet-hd">
+      <div class="sheet-hd-prod">
+        <img src="${esc(p.img)}" alt="">
+        <h2 id="sizeDialogTitle" style="font-size:16.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(p.name)}</h2>
+      </div>
+      <button type="button" class="sheet-close" data-a="close-sheet" data-target="sizeDialog" aria-label="Close">&times;</button>
+    </div>
+    <div class="sheet-body">
+      <div style="font-size:13px;color:var(--mute);margin-bottom:2px">Choose a size</div>
+      ${p.sizes.map((s, idx) => {
+        const q = getCartQty(`${p.id}|${s.label}`);
+        return `
+        <div class="size-opt-row">
+          <strong style="font-size:14.5px">${esc(s.label)}</strong>
+          <div style="display:flex;align-items:center;gap:12px">
+            <strong style="font-size:15px">${fmtMoney(s.price)}</strong>
+            ${q > 0 ? `
+              <div class="stepper" style="height:34px">
+                <button style="height:32px;width:28px" data-a="sheet-qty" data-id="${esc(p.id)}" data-i="${idx}" data-d="-1">&minus;</button>
+                <span>${q}</span>
+                <button style="height:32px;width:28px" data-a="sheet-qty" data-id="${esc(p.id)}" data-i="${idx}" data-d="1">+</button>
+              </div>` : `
+              <button class="btn-pri" style="height:34px;padding:0 16px" data-a="sheet-qty" data-id="${esc(p.id)}" data-i="${idx}" data-d="1">Add</button>`}
+          </div>
+        </div>`;
+      }).join('')}
+    </div>`;
+}
+
+function openSizeSheet(prodId){
+  activeSizeProdId = prodId;
+  renderSizeSheet(prodId);
+  const dlg = $('#sizeDialog');
+  if(!dlg.open) dlg.showModal();
+}
+
+function openFilterSheet(){
+  const dlg = $('#filterDialog');
+  const sorts = [
+    {v:'popular', l:'Popular first'},
+    {v:'low', l:'Price: Low to high'},
+    {v:'high', l:'Price: High to low'},
+    {v:'az', l:'Name: A to Z'}
+  ];
+  dlg.innerHTML = `
+    <div class="sheet-hd">
+      <h2 id="filterDialogTitle" style="font-size:17px;font-weight:800">Filter &amp; sort</h2>
+      <button type="button" class="sheet-close" data-a="close-sheet" data-target="filterDialog" aria-label="Close">&times;</button>
+    </div>
+    <div class="sheet-body">
+      <label class="filter-opt-row">
+        <span>No onion or garlic</span>
+        <input type="checkbox" id="mobFilterGarlic" ${state.noGarlic?'checked':''}>
+      </label>
+      <div style="font-size:12.5px;font-weight:700;color:var(--mute);margin-top:6px">Sort by</div>
+      ${sorts.map(s => `
+        <label class="filter-opt-row">
+          <span>${s.l}</span>
+          <input type="radio" name="mobSort" value="${s.v}" ${state.sort===s.v?'checked':''}>
+        </label>`).join('')}
+      <div style="display:grid;grid-template-columns:1fr 1.4fr;gap:10px;margin-top:8px">
+        <button type="button" class="btn-out" data-a="reset-filter">Reset</button>
+        <button type="button" class="btn-pri" style="height:40px" data-a="apply-filter">Apply</button>
+      </div>
+    </div>`;
+  if(!dlg.open) dlg.showModal();
+}
+
+function renderMobileChrome(route, id){
+  const cc = state.cart.reduce((a,b) => a + b.qty, 0);
+  const tot = cartTotals();
+  document.body.classList.toggle('is-checkout', route === 'checkout');
+  document.body.classList.remove('pad-nav', 'pad-nav-bar', 'pad-sticky');
+
+  let html = '';
+  const showBottomNav = route !== 'product' && route !== 'checkout';
+
+  if(route === 'product'){
+    const p = getProduct(id) || PRODUCTS[0];
+    const sz = p.sizes[pdpState.sizeIdx] || p.sizes[0];
+    const qty = getCartQty(`${p.id}|${sz.label}`);
+    document.body.classList.add('pad-sticky');
+    html += `
+      <div class="m-sticky-bar">
+        ${qty > 0 ? `
+          <div class="stepper" style="height:42px;border-radius:10px">
+            <button style="height:40px;width:36px" data-a="card-qty" data-id="${esc(p.id)}" data-d="-1">&minus;</button>
+            <span style="min-width:28px">${qty}</span>
+            <button style="height:40px;width:36px" data-a="card-qty" data-id="${esc(p.id)}" data-d="1">+</button>
+          </div>
+          <button class="btn-pri" style="flex:1;height:42px;border-radius:10px;font-size:14px" data-a="open-cart">View cart</button>` : `
+          <div><strong style="font-size:18px;font-weight:800;display:block;line-height:1.1">${fmtMoney(sz.price)}</strong><span style="font-size:11.5px;color:var(--mute)">${esc(sz.label)}</span></div>
+          <button class="btn-pri" style="min-width:170px;height:42px;border-radius:10px;font-size:14px" data-a="card-qty" data-id="${esc(p.id)}" data-d="1">Add to cart</button>`}
+      </div>`;
+  } else if(route === 'checkout' && state.cart.length){
+    document.body.classList.add('pad-sticky');
+    html += `
+      <div class="m-sticky-bar">
+        <div><strong style="font-size:17px;font-weight:800;display:block;line-height:1.1">${fmtMoney(tot.total)}</strong><span style="font-size:11.5px;color:var(--mute)">To pay</span></div>
+        <button class="btn-pri" style="min-width:180px;height:42px;border-radius:10px;font-size:14px" type="submit" form="checkoutForm">Place order</button>
+      </div>`;
+  } else if(route === 'gift-box'){
+    const gb = state.giftBox;
+    const selected = gb.items.map(getProduct).filter(Boolean);
+    const rawTotal = selected.reduce((s,p) => s + p.sizes[0].price, 0);
+    const pct = gb.size === 3 ? 10 : (gb.size === 4 ? 12 : 15);
+    const discount = selected.length === gb.size ? Math.round(rawTotal * pct / 100) : 0;
+    const boxTotal = rawTotal - discount;
+    document.body.classList.add('pad-nav-bar');
+    html += `
+      <div class="m-sticky-bar above-nav">
+        <div><strong style="font-size:17px;font-weight:800;display:block;line-height:1.1">${fmtMoney(boxTotal)}</strong><span style="font-size:11.5px;color:var(--mute)">${selected.length} of ${gb.size} chosen</span></div>
+        <button class="btn-pri" style="min-width:170px;height:42px;border-radius:10px;font-size:14px" data-a="gb-cart" ${selected.length===gb.size?'':'disabled'}>${selected.length===gb.size?'Add box to cart':`Select ${gb.size - selected.length} more`}</button>
+      </div>`;
+  } else if(cc > 0 && !cartOpen){
+    document.body.classList.add('pad-nav-bar');
+    html += `
+      <button class="m-floating-cart" data-a="open-cart">
+        <span>${cc} ${cc===1?'item':'items'}, ${fmtMoney(tot.sub)}</span>
+        <span>View cart</span>
+      </button>`;
+  } else if(showBottomNav){
+    document.body.classList.add('pad-nav');
+  }
+
+  if(showBottomNav){
+    const menuOn = route === 'shop';
+    html += `
+      <nav class="m-bottom-nav" aria-label="Mobile navigation">
+        <a class="m-bnav-btn ${route==='home'?'on':''}" href="#home">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5Z"/></svg>
+          <span>Home</span>
+        </a>
+        <a class="m-bnav-btn ${menuOn?'on':''}" href="#shop">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <span>Menu</span>
+        </a>
+        <a class="m-bnav-btn ${route==='gift-box'?'on':''}" href="#gift-box">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v8h14v-8M12 8v12M12 8c-1.5-3-5-3-5-1s3.5 1 5 1Zm0 0c1.5-3 5-3 5-1s-3.5 1-5 1Z"/></svg>
+          <span>Gift box</span>
+        </a>
+        <a class="m-bnav-btn ${route==='orders'?'on':''}" href="#orders">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="6" width="13" height="11" rx="1"/><path d="M16 10h4l2 3v4h-6z"/><circle cx="7.5" cy="18.5" r="1.5"/><circle cx="18.5" cy="18.5" r="1.5"/></svg>
+          <span>Orders</span>
+        </a>
+      </nav>`;
+  }
+
+  $('#mobileStickyRoot').innerHTML = html;
+}
+
 function render(){
   const {route, id} = parseHash();
   updateHeader();
@@ -1429,6 +1875,7 @@ function render(){
   else if(route === 'saved') app.innerHTML = viewSaved();
   $('#cartDrawer').hidden = !cartOpen;
   if(cartOpen) renderDrawer();
+  renderMobileChrome(route, id);
 }
 
 window.addEventListener('hashchange', () => { shopMenuOpen = false; render(); window.scrollTo(0, 0); });
@@ -1457,7 +1904,39 @@ document.addEventListener('click', e => {
   else if(a === 'shop-cat'){ state.shopCat = el.dataset.v; shopMenuOpen = false; saveState(); if(parseHash().route!=='shop') location.hash = '#shop'; else render(); }
   else if(a === 'home-cat'){ state.shopCat = el.dataset.v; saveState(); location.hash = '#shop'; }
   else if(a === 'open-cart'){ cartOpen = true; render(); }
-  else if(a === 'close-cart'){ cartOpen = false; $('#cartDrawer').hidden = true; }
+  else if(a === 'close-cart'){ cartOpen = false; render(); }
+  else if(a === 'open-filter'){ openFilterSheet(); }
+  else if(a === 'close-sheet'){ document.getElementById(el.dataset.target)?.close(); }
+  else if(a === 'apply-filter'){
+    state.noGarlic = !!$('#mobFilterGarlic')?.checked;
+    const chosenSort = document.querySelector('input[name="mobSort"]:checked')?.value;
+    if(chosenSort) state.sort = chosenSort;
+    saveState(); $('#filterDialog').close(); render();
+  }
+  else if(a === 'reset-filter'){
+    state.noGarlic = false; state.sort = 'popular';
+    saveState(); $('#filterDialog').close(); render();
+  }
+  else if(a === 'card-add'){
+    const p = getProduct(el.dataset.id); if(!p) return;
+    if(window.innerWidth <= 760 && p.sizes.length > 1){
+      openSizeSheet(p.id);
+    } else {
+      const sz = p.sizes[state.selectedSize[p.id] || 0] || p.sizes[0];
+      changeItemQty(p.id, sz.label, sz.price, 1);
+      render();
+    }
+  }
+  else if(a === 'sheet-qty'){
+    const p = getProduct(el.dataset.id); if(!p) return;
+    const i = Number(el.dataset.i);
+    const sz = p.sizes[i] || p.sizes[0];
+    state.selectedSize[p.id] = i;
+    changeItemQty(p.id, sz.label, sz.price, Number(el.dataset.d));
+    render();
+    if($('#sizeDialog').open) renderSizeSheet(p.id);
+  }
+  else if(a === 'gb-cat'){ gbMobCat = el.dataset.v; render(); }
   else if(a === 'slide'){ state.heroSlide = (state.heroSlide + Number(el.dataset.d) + HERO_SLIDES.length) % HERO_SLIDES.length; saveState(); render(); }
   else if(a === 'slide-to'){ state.heroSlide = Number(el.dataset.i); saveState(); render(); }
   else if(a === 'slide-cta'){
@@ -1517,8 +1996,21 @@ document.addEventListener('click', e => {
 });
 
 $('#cartDrawer').addEventListener('click', e => {
-  if(e.target.id === 'cartDrawer'){ cartOpen = false; $('#cartDrawer').hidden = true; }
+  if(e.target.id === 'cartDrawer'){ cartOpen = false; render(); }
 });
+
+/* Light-dismiss fallback for <dialog closedby="any"> on iOS Safari */
+if(!('closedBy' in HTMLDialogElement.prototype)){
+  const outside = (e, dlg) => {
+    const r = dlg.getBoundingClientRect();
+    return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+  };
+  for(const dlg of document.querySelectorAll('dialog[closedby="any"]')){
+    let pressedOut = false;
+    dlg.addEventListener('pointerdown', e => { pressedOut = outside(e, dlg); });
+    dlg.addEventListener('pointerup', e => { if(pressedOut && outside(e, dlg)) dlg.close(); });
+  }
+}
 
 document.addEventListener('change', e => {
   const t = e.target;
