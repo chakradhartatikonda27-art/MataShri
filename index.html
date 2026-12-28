@@ -1601,8 +1601,8 @@ function viewWriteReview(){
         </label>
         <div>
           <span style="font-size:12.5px;font-weight:700;display:block;margin-bottom:6px">Your rating</span>
-          <div style="display:flex;gap:6px">
-            ${[1,2,3,4,5].map(n => `<button type="button" data-a="set-star" data-v="${n}" style="border:0;background:none;padding:0;font-size:28px;color:${n<=writeRevStars?'var(--star)':'#333'}">${n<=writeRevStars?'&#9733;':'&#9734;'}</button>`).join('')}
+          <div id="revStarsWrap" style="display:flex;gap:6px">
+            ${[1,2,3,4,5].map(n => `<button type="button" data-a="set-star" data-v="${n}" aria-label="${n} stars" aria-pressed="${n<=writeRevStars}" style="border:0;background:none;padding:0;font-size:28px;color:${n<=writeRevStars?'var(--star)':'#333'}">${n<=writeRevStars?'&#9733;':'&#9734;'}</button>`).join('')}
           </div>
         </div>
         <label class="fld">Your review
@@ -2297,7 +2297,14 @@ $('#countrySel').addEventListener('change', e => {
 $('#hsearch').addEventListener('submit', e => {
   e.preventDefault();
   state.q = e.target.q.value.trim(); state.shopCat = 'All items'; saveState();
-  location.hash = '#shop';
+  if(parseHash().route === 'shop') render(); else location.hash = '#shop';
+});
+$('#hsearch input').addEventListener('search', e => {
+  const val = e.target.value.trim();
+  if(val !== state.q){
+    state.q = val; state.shopCat = 'All items'; saveState();
+    if(parseHash().route === 'shop') render(); else if(val) location.hash = '#shop';
+  }
 });
 
 document.addEventListener('click', e => {
@@ -2419,7 +2426,19 @@ document.addEventListener('click', e => {
     state.cart.push({key:'gift|'+Date.now(), id:'box-trio', img:PHOTOS.giftFestive, title:`Custom ${gb.size}-item box`, size:gb.wrap, meta:prods.map(p=>p.name).join(', '), price, qty:1});
     saveState(); cartOpen = true; render();
   }
-  else if(a === 'set-star'){ writeRevStars = Number(el.dataset.v); render(); }
+  else if(a === 'set-star'){
+    writeRevStars = Number(el.dataset.v);
+    const wrap = $('#revStarsWrap');
+    if(wrap){
+      wrap.querySelectorAll('[data-a="set-star"]').forEach(btn => {
+        const val = Number(btn.dataset.v);
+        const active = val <= writeRevStars;
+        btn.style.color = active ? 'var(--star)' : '#333';
+        btn.innerHTML = active ? '&#9733;' : '&#9734;';
+        btn.setAttribute('aria-pressed', String(active));
+      });
+    } else render();
+  }
   else if(a === 'wa'){ openWhatsAppDialog(); }
   else if(a === 'wa-copy'){
     const txt = buildWhatsAppText();
