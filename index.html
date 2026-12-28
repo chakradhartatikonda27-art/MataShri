@@ -2086,16 +2086,16 @@ function renderRazorpayDialog(){
   if(!methods.includes(rzpMethod)) rzpMethod = methods[0];
   dlg.innerHTML = `
     <div class="rzp-hd">
-      <div style="display:flex;align-items:center;gap:10px">
-        <img src="logo.png" alt="Matashri" style="height:32px;width:auto;background:#fff;border-radius:6px;padding:2px">
-        <div>
+      <div style="display:flex;align-items:center;gap:10px;min-width:0;flex:1">
+        <img src="logo.png" alt="Matashri" style="width:52px;height:33px;flex-shrink:0;object-fit:contain;background:#fff;border-radius:6px;padding:2px">
+        <div style="min-width:0">
           <h2 id="rzpDialogTitle" style="font-size:15.5px;font-weight:800;line-height:1.15">MataShri Foods</h2>
           <span style="font-size:11.5px;opacity:.82">Razorpay Trusted Business</span>
         </div>
       </div>
-      <div style="text-align:right">
-        <strong style="font-size:17px;display:block;line-height:1.1">${fmtMoney(tot.total)}</strong>
-        <button type="button" class="sheet-close" style="color:#fff;width:28px;height:28px" data-a="close-sheet" data-target="razorpayDialog" aria-label="Close">&times;</button>
+      <div style="display:flex;align-items:center;gap:8px;flex-shrink:0">
+        <strong style="font-size:17px;line-height:1.1">${fmtMoney(tot.total)}</strong>
+        <button type="button" class="sheet-close" style="color:#fff;width:30px;height:30px" data-a="close-sheet" data-target="razorpayDialog" aria-label="Close">&times;</button>
       </div>
     </div>
     <div class="sheet-body" style="gap:12px">
