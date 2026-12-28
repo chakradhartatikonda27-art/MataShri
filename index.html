@@ -982,6 +982,8 @@ function cartTotals(){
       disc = cp.type === 'pct' ? Math.round(sub * cp.value / 100) : cp.value;
       msg = `${code} applied.`;
     } else msg = `Add ${fmtMoney(cp.min - sub)} more for ${code}.`;
+  } else if(code){
+    msg = 'Invalid code. Try MATASHRI10 or SWEET50.';
   }
   const after = Math.max(0, sub - disc);
   const ship = sub === 0 ? 0 : (c.id==='IN' && after >= c.freeMin ? 0 : c.ship);
@@ -991,6 +993,8 @@ function cartTotals(){
 function updateHeader(){
   const cSel = $('#countrySel');
   cSel.innerHTML = COUNTRIES.map(c => `<option value="${c.id}" ${c.id===state.country?'selected':''}>${c.label}</option>`).join('');
+  const sIn = $('#hsearch input');
+  if(sIn && sIn.value !== (state.q || '')) sIn.value = state.q || '';
 
   const cc = state.cart.reduce((a,b) => a + b.qty, 0);
   const cEl = $('#ccount');
@@ -1257,7 +1261,10 @@ function viewShop(){
       <h1 class="sec-h">${esc(state.shopCat)}</h1>
       ${catPillsHtml(state.shopCat, true)}
       <div class="m-shop-toolbar">
-        <strong style="font-size:14px">${list.length} items${q ? ` · "${esc(state.q)}"` : ''}</strong>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <strong style="font-size:14px">${list.length} items</strong>
+          ${q ? `<span class="sample-pill">"${esc(state.q)}" <button data-a="clear-q" style="border:0;background:none;font-weight:700" aria-label="Clear search">&times;</button></span>` : ''}
+        </div>
         <button class="m-filter-btn" data-a="open-filter">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><circle cx="9" cy="7" r="2" fill="#fff"/><line x1="4" y1="17" x2="20" y2="17"/><circle cx="15" cy="17" r="2" fill="#fff"/></svg>
           <span>Filter${state.noGarlic || state.sort!=='popular' ? ' •' : ''}</span>
@@ -1283,7 +1290,12 @@ function viewShop(){
         </div>
       </div>
       </div>
-      <div class="pgrid">${list.map(productCard).join('')}</div>
+      ${list.length ? `<div class="pgrid">${list.map(productCard).join('')}</div>` : `
+        <div class="panel" style="text-align:center;padding:38px">
+          <p style="font-weight:700;margin-bottom:8px">No matching foods found</p>
+          <p style="font-size:13.5px;color:var(--mute);margin-bottom:14px">Try clearing your search or filter selection.</p>
+          <button class="btn-pri" data-a="reset-all-shop">Show all ${PRODUCTS.length} items</button>
+        </div>`}
     </div>
   </section>`;
 }
@@ -1317,7 +1329,7 @@ function viewProduct(id){
           </div>
           <h1 style="font-size:30px;font-weight:800">${esc(p.name)}</h1>
           <div style="display:flex;align-items:center;gap:8px;font-size:13.5px">
-            <strong>${avg}</strong> <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span> <span style="color:var(--mute)">${state.reviews.length} sample reviews</span>
+            <strong>${avg}</strong> <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span> <span style="color:var(--mute)">${state.reviews.length} ${state.reviews.length===3?'sample reviews':'reviews'}</span>
           </div>
           <p style="color:var(--mute);font-size:14.5px">${esc(p.desc)}</p>
           <div class="sizes pdp-packs-3" style="gap:10px;display:flex">
@@ -1353,7 +1365,7 @@ function viewProduct(id){
           <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;font-size:13.5px">
             <strong style="font-size:20px;font-weight:800">${avg}</strong>
             <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
-            <span style="color:var(--mute)">${state.reviews.length} sample reviews</span>
+            <span style="color:var(--mute)">${state.reviews.length} ${state.reviews.length===3?'sample reviews':'reviews'}</span>
           </div>
           <a class="btn-out" style="height:38px;margin-bottom:14px" href="#write-review">Write a review</a>
           <div class="pdp-rev-list">
@@ -2269,7 +2281,13 @@ function render(){
   renderMobileChrome(route, id);
 }
 
-window.addEventListener('hashchange', () => { shopMenuOpen = false; render(); window.scrollTo(0, 0); });
+window.addEventListener('hashchange', () => {
+  shopMenuOpen = false;
+  cartOpen = false;
+  document.querySelectorAll('dialog[open]').forEach(d => d.close());
+  render();
+  window.scrollTo(0, 0);
+});
 
 $('#countrySel').addEventListener('change', e => {
   state.country = e.target.value; saveState(); render();
@@ -2325,6 +2343,10 @@ document.addEventListener('click', e => {
   else if(a === 'reset-filter'){
     state.noGarlic = false; state.sort = 'popular';
     saveState(); $('#filterDialog').close(); render();
+  }
+  else if(a === 'reset-all-shop'){
+    state.shopCat = 'All items'; state.noGarlic = false; state.sort = 'popular'; state.q = '';
+    saveState(); render();
   }
   else if(a === 'card-add'){
     const p = getProduct(el.dataset.id); if(!p) return;
@@ -2440,10 +2462,16 @@ document.addEventListener('change', e => {
 });
 
 document.addEventListener('input', e => {
-  if(e.target.id === 'gbNote'){ state.giftBox.note = e.target.value; saveState(); }
-  else if(e.target.id === 'setRzpKey'){ state.razorpayKey = e.target.value.trim(); saveState(); }
-  else if(e.target.id === 'setRzpLink'){ state.razorpayLink = e.target.value.trim(); saveState(); }
-  else if(e.target.id === 'setWaPhone'){ state.whatsappPhone = e.target.value.trim(); saveState(); }
+  const t = e.target;
+  if(t.id === 'gbNote'){ state.giftBox.note = t.value; saveState(); }
+  else if(t.id === 'setRzpKey'){ state.razorpayKey = t.value.trim(); saveState(); }
+  else if(t.id === 'setRzpLink'){ state.razorpayLink = t.value.trim(); saveState(); }
+  else if(t.id === 'setWaPhone'){ state.whatsappPhone = t.value.trim(); saveState(); }
+  else if(t.closest('#checkoutForm') && t.name){
+    state.checkout[t.name] = t.value;
+    if(state.checkout.err) state.checkout.err = '';
+    saveState();
+  }
 });
 
 document.addEventListener('submit', e => {
@@ -2468,8 +2496,10 @@ document.addEventListener('submit', e => {
   } else if(e.target.id === 'revForm'){
     e.preventDefault();
     const f = e.target;
+    const text = f.text.value.trim(), author = f.author.value.trim();
+    if(!text || !author){ toast('Please enter your name and review.'); return; }
     state.reviews.unshift({
-      stars:writeRevStars, text:f.text.value.trim(), name:f.author.value.trim(),
+      stars:writeRevStars, text, name:author,
       place:f.place.value.trim() || 'India', prodId:f.prodId.value, sample:false
     });
     saveState(); toast('Review posted!'); location.hash = '#reviews';
