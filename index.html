@@ -411,12 +411,17 @@ dialog.sheet-dialog::backdrop{background:rgba(30,23,21,.5);overflow:hidden;overs
   .hero-left{padding:36px 24px}
   .hero-right{min-height:320px;height:340px}
 }
+@media (hover:none){
+  .btn-pri:active,.btn-out:active,.btn-sand:active,.cat-pill:active,.m-bnav-btn:active,.theme-card:active,.pdp-pack:active,.bsz:active{opacity:.82;transform:scale(.98)}
+}
 @media (max-width:760px){
   html{scroll-padding-top:116px}
+  body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right);-webkit-touch-callout:none}
+  button,.m-bnav-btn,.nav-btn,.cat-pill,.stepper,.chip{-webkit-user-select:none;user-select:none}
   .mobile-only{display:block}
   .m-inline{display:inline}
   .hero-btns .mobile-only{display:inline-flex}
-  .desktop-only,.desk-only-block{display:none!important}
+  .desktop-only,.desk-only-block,.theme-bar,.desk-only-toggle{display:none!important}
 
   /* Header Mobile: Brand + Heart + Cart on row 1; Search + Country on row 2 */
   .hdr-row1{flex-wrap:wrap;gap:10px 8px;padding:10px 14px}
@@ -450,8 +455,9 @@ dialog.sheet-dialog::backdrop{background:rgba(30,23,21,.5);overflow:hidden;overs
   .hero-btns .btn-hero-out{display:none}
   .hero-right{min-height:184px;height:auto}
   .hero-arrows,.hero-dots{display:none}
-  .m-hero-dots{display:flex;justify-content:center;align-items:center;gap:6px;padding-top:10px}
-  .m-hero-dots .hdot{background:#DDD2C8}
+  .m-hero-dots{display:flex;justify-content:center;align-items:center;gap:8px;padding-top:10px}
+  .m-hero-dots .hdot{background:#DDD2C8;position:relative}
+  .m-hero-dots .hdot::before{content:'';position:absolute;inset:-10px -5px}
   .m-hero-dots .hdot.on{background:var(--pri);width:16px}
 
   /* White 2x2 Trust Strip */
@@ -556,12 +562,18 @@ dialog.sheet-dialog::backdrop{background:rgba(30,23,21,.5);overflow:hidden;overs
   .chk-row3 > :last-child{grid-column:1 / -1}
   .btn-row-mob-hide{display:none!important}
 
-  /* Cart Bottom Sheet on Mobile */
+  /* Cart & Sheet Dialogs Bottom Sheet Polish */
   .drawer-bg{align-items:flex-end;justify-content:center}
   .drawer{
     width:100%;height:auto;max-height:92dvh;border-radius:20px 20px 0 0;
     overscroll-behavior:contain;
   }
+  .drawer-head{position:relative;padding-top:22px}
+  .drawer-head::before,dialog.sheet-dialog::before{
+    content:'';display:block;width:38px;height:4px;border-radius:999px;background:#DDD3C8;
+    margin:10px auto 0;
+  }
+  .drawer-head::before{position:absolute;top:8px;left:50%;transform:translateX(-50%);margin:0}
   .drawer-foot{padding-bottom:calc(16px + env(safe-area-inset-bottom))}
   .drawer-actions{grid-template-columns:1fr 1.35fr}
   .drawer-actions .btn-out{order:1}
@@ -570,10 +582,11 @@ dialog.sheet-dialog::backdrop{background:rgba(30,23,21,.5);overflow:hidden;overs
   /* Compact Centered Mobile Footer */
   .ftr-cols,.ftr-base{display:none}
   .ftr-mobile{
-    display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px;
+    display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;
     padding:26px 16px 22px;
   }
-  .ftr-m-links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 22px;font-size:14px;font-weight:600}
+  .ftr-m-links{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;font-size:14px;font-weight:600}
+  .ftr-m-links a,.ftr-m-links button{min-height:36px;display:inline-flex;align-items:center;padding:0 4px}
   .ftr-m-copy{
     width:100%;border-top:1px solid rgba(255,255,255,.16);padding-top:14px;
     font-size:11.5px;color:rgba(255,255,255,.8);line-height:1.45;max-width:44ch;
@@ -585,7 +598,7 @@ dialog.sheet-dialog::backdrop{background:rgba(30,23,21,.5);overflow:hidden;overs
     display:grid;grid-template-columns:repeat(4,1fr);
     position:fixed;left:0;right:0;bottom:0;z-index:45;
     background:#fff;border-top:1px solid var(--line);
-    padding:6px 4px calc(6px + env(safe-area-inset-bottom));
+    padding:6px max(4px, env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) max(4px, env(safe-area-inset-left));
   }
   .m-bnav-btn{
     display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
@@ -603,7 +616,7 @@ dialog.sheet-dialog::backdrop{background:rgba(30,23,21,.5);overflow:hidden;overs
     display:flex;align-items:center;justify-content:space-between;gap:12px;
     position:fixed;left:0;right:0;bottom:0;z-index:46;
     background:#fff;border-top:1px solid var(--line);
-    padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+    padding:10px max(14px, env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
   }
   .m-sticky-bar.above-nav{bottom:calc(57px + env(safe-area-inset-bottom));z-index:44}
 
@@ -611,6 +624,14 @@ dialog.sheet-dialog::backdrop{background:rgba(30,23,21,.5);overflow:hidden;overs
   body.pad-nav-bar{padding-bottom:calc(126px + env(safe-area-inset-bottom))}
   body.pad-sticky{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
   #toast{bottom:calc(82px + env(safe-area-inset-bottom))}
+}
+@media (max-width:380px){
+  .hero-left{padding:14px 12px}
+  .hero-left h1{font-size:18.5px}
+  .cat-pill-img{width:54px;height:54px}
+  .pgrid{gap:10px}
+  .pcard-media{height:124px}
+  .m-sticky-bar .btn-pri{min-width:146px!important}
 }
 </style>
 </head>
@@ -1109,11 +1130,11 @@ function viewHome(){
     <div class="hero-left">
       <h1>Homemade taste from every corner of India</h1>
       <p class="desk-only-block">Pickles, masalas and sweets in small batches, with recipes from North, South, West and East India. Delivered across India and overseas.</p>
-      <p class="mobile-only">${esc(slide.subInr ? `10% off from ${fmtMoney(slide.subInr)}. Code ${slide.code}` : slide.sub)}</p>
+      <p class="mobile-only">${esc(slide.subInr ? 'Pickles, masalas & sweets in small batches across India.' : slide.sub)}</p>
       <div class="hero-btns">
         <a class="btn-sand desktop-only" href="#shop">Start shopping</a>
         <a class="btn-hero-out desktop-only" href="#gift-box">Build a gift box</a>
-        <button class="btn-sand mobile-only" data-a="slide-cta">${esc(slide.cta)}</button>
+        <button class="btn-sand mobile-only" data-a="${slide.subInr?'go':'slide-cta'}" data-v="#shop">${esc(slide.subInr?'Start shopping':slide.cta)}</button>
       </div>
     </div>
     <div class="hero-right">
@@ -1938,7 +1959,7 @@ function renderSettingsDialog(){
             </button>`).join('')}
         </div>
       </div>
-      <label class="filter-opt-row">
+      <label class="filter-opt-row desk-only-toggle">
         <span>Show colour theme bar at top</span>
         <input type="checkbox" id="setShowThemeBar" ${state.showThemeBar!==false?'checked':''}>
       </label>
@@ -2171,6 +2192,33 @@ document.addEventListener('submit', e => {
     saveState(); toast('Review posted!'); location.hash = '#reviews';
   }
 });
+
+/* Touch swipe support for Hero Carousel and Mobile Bottom Sheets (iOS & Android) */
+let touchStartX = 0, touchStartY = 0, touchTargetKind = '';
+document.addEventListener('touchstart', e => {
+  const t = e.changedTouches[0]; if(!t) return;
+  touchStartX = t.clientX; touchStartY = t.clientY;
+  if(e.target.closest('.hero')) touchTargetKind = 'hero';
+  else if(e.target.closest('dialog.sheet-dialog')) touchTargetKind = 'dialog';
+  else if(e.target.closest('#cartDrawer .drawer')) touchTargetKind = 'drawer';
+  else touchTargetKind = '';
+}, {passive:true});
+
+document.addEventListener('touchend', e => {
+  const t = e.changedTouches[0]; if(!t || !touchTargetKind) return;
+  const dx = t.clientX - touchStartX, dy = t.clientY - touchStartY;
+  if(touchTargetKind === 'hero' && Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.4){
+    state.heroSlide = (state.heroSlide + (dx < 0 ? 1 : -1) + HERO_SLIDES.length) % HERO_SLIDES.length;
+    saveState(); render();
+  } else if(touchTargetKind === 'dialog' && dy > 72 && Math.abs(dy) > Math.abs(dx) * 1.4){
+    const openDlg = document.querySelector('dialog.sheet-dialog[open]');
+    if(openDlg && openDlg.scrollTop <= 2) openDlg.close();
+  } else if(touchTargetKind === 'drawer' && window.innerWidth <= 760 && dy > 72 && Math.abs(dy) > Math.abs(dx) * 1.4){
+    const body = $('#cartDrawer .drawer-body');
+    if(!body || body.scrollTop <= 2){ cartOpen = false; render(); }
+  }
+  touchTargetKind = '';
+}, {passive:true});
 
 render();
 </script>
