@@ -445,19 +445,21 @@ dialog.sheet-dialog::backdrop{background:rgba(30,23,21,.5);overflow:hidden;overs
   .hero-btns .mobile-only{display:inline-flex}
   .desktop-only,.desk-only-block,.theme-bar,.desk-only-toggle{display:none!important}
 
-  /* Header Mobile: Brand + Heart + Cart on row 1; Search + Country on row 2 */
-  .hdr-row1{flex-wrap:wrap;gap:10px 8px;padding:10px 14px}
-  .brand{order:1;margin-right:auto;gap:8px}
-  .brand-logo{height:34px}
-  .brand-name{font-size:16.5px}
+  /* Header Mobile: Brand + Login + Settings + Cart on row 1; Search + Country on row 2 */
+  .hdr-row1{flex-wrap:wrap;gap:10px 6px;padding:10px 14px}
+  .brand{order:1;margin-right:auto;gap:7px;min-width:0}
+  .brand-logo{height:32px}
+  .brand-name{font-size:15.5px}
   .hdr-right{display:contents}
   .hdr-orders{display:none!important}
-  .hdr-settings{order:2;padding:0 6px;height:38px}
+  .hdr-auth{order:2;padding:0 8px;height:36px;gap:5px;border:1px solid var(--line);border-radius:9px;background:#fff}
+  .hdr-auth .lbl{display:inline!important;font-size:12px;font-weight:700;max-width:74px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .hdr-settings{order:3;padding:0 6px;height:36px}
   .hdr-link .lbl,.cart-btn .lbl{display:none}
-  .cart-btn{order:3;height:38px;min-width:42px;padding:0 11px;border-radius:10px;gap:6px}
-  .hdr-break{display:block;order:4;flex:0 0 100%;height:0}
-  .hdr-search{order:5;flex:1 1 0;min-width:0;max-width:none;height:40px;border-radius:10px}
-  .deliver-pill{order:6;height:40px;border-radius:10px;padding:0 4px 0 8px;flex-shrink:0}
+  .cart-btn{order:4;height:36px;min-width:40px;padding:0 10px;border-radius:10px;gap:5px}
+  .hdr-break{display:block;order:5;flex:0 0 100%;height:0}
+  .hdr-search{order:6;flex:1 1 0;min-width:0;max-width:none;height:40px;border-radius:10px}
+  .deliver-pill{order:7;height:40px;border-radius:10px;padding:0 4px 0 8px;flex-shrink:0}
   .deliver-pill span{display:none}
   .deliver-pill select{font-size:13px;padding:4px 22px 4px 2px}
   .hdr-search input,.field,input,select,textarea{font-size:16px}
@@ -656,6 +658,10 @@ dialog.sheet-dialog::backdrop{background:rgba(30,23,21,.5);overflow:hidden;overs
   body.pad-sticky .wa-fab{bottom:calc(76px + env(safe-area-inset-bottom))}
 }
 @media (max-width:380px){
+  .brand-logo{height:30px}
+  .brand-name{font-size:14.5px}
+  .hdr-auth{padding:0 7px}
+  .hdr-auth .lbl{font-size:11.5px;max-width:58px}
   .hero-left{padding:14px 12px}
   .hero-left h1{font-size:18.5px}
   .cat-pill-img{width:54px;height:54px}
@@ -663,6 +669,23 @@ dialog.sheet-dialog::backdrop{background:rgba(30,23,21,.5);overflow:hidden;overs
   .pcard-media{height:124px}
   .m-sticky-bar .btn-pri{min-width:146px!important}
 }
+
+/* Login, Mobile & Email Registration, and Account UI */
+.auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--soft);padding:4px;border-radius:11px;margin-bottom:2px}
+.auth-tab{height:38px;border:0;border-radius:8px;background:transparent;font-size:13.5px;font-weight:700;color:var(--mute)}
+.auth-tab.on{background:#fff;color:var(--pri);box-shadow:0 1px 4px rgba(30,23,21,.08)}
+.auth-subtabs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.auth-subtab{height:34px;border:1px solid var(--line);border-radius:8px;background:#fff;font-size:12.5px;font-weight:700;color:var(--mute)}
+.auth-subtab.on{border-color:var(--pri);background:var(--pri-tint);color:var(--pri)}
+.pw-wrap{position:relative;display:flex;align-items:center}
+.pw-wrap .field{padding-right:64px}
+.pw-toggle{position:absolute;right:6px;height:32px;padding:0 10px;border:0;border-radius:6px;background:var(--soft);font-size:12px;font-weight:700;color:var(--pri)}
+.phone-row{display:flex;align-items:center;gap:8px}
+.dial-chip{height:42px;padding:0 11px;border:1px solid var(--line);border-radius:8px;background:var(--soft);font-size:13.5px;font-weight:700;display:inline-flex;align-items:center;flex-shrink:0;color:var(--ink)}
+.otp-code-input{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:18px;letter-spacing:.35em;min-height:46px}
+.verified-tag{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--green-tint);color:var(--green)}
+.acct-banner{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.acct-avatar{width:46px;height:46px;border-radius:50%;background:var(--pri);color:#fff;font-size:18px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
 </style>
 </head>
 <body>
@@ -689,6 +712,10 @@ dialog.sheet-dialog::backdrop{background:rgba(30,23,21,.5);overflow:hidden;overs
       <button class="hdr-link hdr-orders" data-a="go" data-v="#orders" aria-label="Orders">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="6" width="13" height="11" rx="1"/><path d="M16 10h4l2 3v4h-6z"/><circle cx="7.5" cy="18.5" r="1.5"/><circle cx="18.5" cy="18.5" r="1.5"/></svg>
         <span class="lbl">Orders</span>
+      </button>
+      <button class="hdr-link hdr-auth" id="hdrAuthBtn" data-a="auth-entry" aria-label="Login or account">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
+        <span class="lbl">Login</span>
       </button>
       <button class="hdr-link hdr-settings" data-a="open-settings" aria-label="Settings">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.78 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.73 0-1.25.4-1.51 1Z"/></svg>
@@ -740,6 +767,7 @@ dialog.sheet-dialog::backdrop{background:rgba(30,23,21,.5);overflow:hidden;overs
         <li><a href="#terms">Terms &amp; Conditions</a></li>
         <li><a href="#orders">Track your order</a></li>
         <li><a href="#saved">Saved items</a></li>
+        <li><button data-a="auth-entry">Login / Account</button></li>
         <li><button data-a="open-settings">Settings &amp; Razorpay</button></li>
       </ul>
     </div>
@@ -760,6 +788,7 @@ dialog.sheet-dialog::backdrop{background:rgba(30,23,21,.5);overflow:hidden;overs
       <a href="#returns">Returns</a>
       <a href="#terms">Terms</a>
       <a href="#orders">Track order</a>
+      <button data-a="auth-entry" style="background:none;border:0;color:inherit;font-weight:inherit;padding:0">Login / Account</button>
       <button data-a="open-settings" style="background:none;border:0;color:inherit;font-weight:inherit;padding:0">Settings</button>
     </div>
     <div class="ftr-m-copy">
@@ -780,6 +809,7 @@ dialog.sheet-dialog::backdrop{background:rgba(30,23,21,.5);overflow:hidden;overs
 <dialog class="sheet-dialog settings-dialog" id="settingsDialog" closedby="any" aria-labelledby="settingsDialogTitle"></dialog>
 <dialog class="sheet-dialog settings-dialog" id="razorpayDialog" closedby="any" aria-labelledby="rzpDialogTitle"></dialog>
 <dialog class="sheet-dialog settings-dialog" id="waDialog" closedby="any" aria-labelledby="waDialogTitle"></dialog>
+<dialog class="sheet-dialog settings-dialog" id="authDialog" closedby="any" aria-labelledby="authDialogTitle"></dialog>
 
 <button type="button" class="wa-fab" id="waFab" data-a="wa" aria-label="Order directly on WhatsApp">
   <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.4 14.2c-.2.6-1.3 1.1-1.8 1.2-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.7-3-1.3-4.9-4.3-5-4.5-.2-.2-1.2-1.6-1.2-3 0-1.4.7-2.1 1-2.4.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5.2.6.8 1.9.8 2.1.1.1.1.3 0 .5l-.4.6c-.1.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l.8-.9c.2-.3.4-.2.7-.1l2 .9c.3.1.5.2.5.4.1.2.1.8-.1 1.4Z"/></svg>
@@ -901,8 +931,10 @@ const defaultState = () => ({
   ],
   orders:[],
   lastOrderId:'',
+  users:[],
+  user:null,
   giftBox:{size:3, items:['punjabi-mango','kaju-katli','garam-masala'], wrap:'Festive maroon and gold box', note:'With love from home'},
-  checkout:{name:'Asha Rao', phone:'98765 43210', address:'12-4 Temple Street', pin:'530001', city:'Visakhapatnam', state:'Andhra Pradesh', pay:'Razorpay', err:''}
+  checkout:{name:'Asha Rao', phone:'98765 43210', email:'', address:'12-4 Temple Street', pin:'530001', city:'Visakhapatnam', state:'Andhra Pradesh', pay:'Razorpay', err:''}
 });
 
 let state = loadState();
@@ -912,11 +944,34 @@ let cartOpen = false;
 let writeRevStars = 4;
 let gbMobCat = 'Pickles';
 let activeSizeProdId = '';
+let authUi = {tab:'login', loginMode:'password', err:'', loginId:'', otpId:'', otpSentTo:'', otpCode:'', regName:'', regPhone:'', regEmail:'', verifiedChannel:''};
+let otpAbortController = null;
+
+function normDigits(s){ return String(s || '').replace(/\D/g, ''); }
+function matchPhone(a, b){
+  const da = normDigits(a), db = normDigits(b);
+  if(da.length < 7 || db.length < 7) return false;
+  return da === db || (da.length >= 10 && db.length >= 10 && da.slice(-10) === db.slice(-10));
+}
+function findUserByIdentifier(idStr){
+  const v = String(idStr || '').trim();
+  if(!v) return null;
+  const low = v.toLowerCase();
+  return (state.users || []).find(u => (u.email && u.email.toLowerCase() === low) || matchPhone(u.phone, v)) || null;
+}
+function syncUserToCheckout(u){
+  if(!u) return;
+  state.checkout.name = u.name || state.checkout.name;
+  state.checkout.phone = u.phone || state.checkout.phone;
+  state.checkout.email = u.email || '';
+}
 
 function loadState(){
   try{
     const raw = localStorage.getItem(STORAGE_KEY);
-    return raw ? Object.assign(defaultState(), JSON.parse(raw)) : defaultState();
+    const parsed = raw ? Object.assign(defaultState(), JSON.parse(raw)) : defaultState();
+    if(!Array.isArray(parsed.users)) parsed.users = [];
+    return parsed;
   }catch(e){ return defaultState(); }
 }
 function saveState(){
@@ -999,6 +1054,19 @@ function updateHeader(){
   const cc = state.cart.reduce((a,b) => a + b.qty, 0);
   const cEl = $('#ccount');
   cEl.textContent = cc; cEl.hidden = cc === 0;
+
+  const authBtn = $('#hdrAuthBtn');
+  if(authBtn){
+    const lblEl = authBtn.querySelector('.lbl');
+    if(state.user && state.user.name){
+      const first = state.user.name.trim().split(/\s+/)[0];
+      if(lblEl) lblEl.textContent = first;
+      authBtn.setAttribute('aria-label', `Account (${state.user.name})`);
+    } else {
+      if(lblEl) lblEl.textContent = 'Login';
+      authBtn.setAttribute('aria-label', 'Login or register');
+    }
+  }
 
   const route = parseHash().route;
   const shopCats = ['All items', 'Pickles', 'Masalas', 'Sweets', 'Gift boxes'];
@@ -1715,6 +1783,15 @@ function viewCheckout(){
       <h1 class="sec-h">Checkout</h1>
       <div class="split-2">
         <form id="checkoutForm" novalidate style="display:grid;gap:14px">
+          ${state.user ? `
+            <div class="acct-banner">
+              <div style="font-size:13px"><strong>Signed in as ${esc(state.user.name)}</strong><div style="color:var(--mute);margin-top:2px">${esc(state.user.dial || '+91')} ${esc(state.user.phone)} &middot; ${esc(state.user.email)}</div></div>
+              <a class="btn-out" style="height:32px;padding:0 12px;font-size:12.5px" href="#account">Account</a>
+            </div>` : `
+            <div class="acct-banner">
+              <div style="font-size:13px"><strong>Have a MataShri account?</strong><div style="color:var(--mute);margin-top:2px">Login or register with your mobile number &amp; email, or continue below.</div></div>
+              <button type="button" class="btn-out" style="height:34px;padding:0 14px;font-size:12.5px" data-a="open-auth" data-v="login">Login / Register</button>
+            </div>`}
           ${c.err ? `<div class="err-box">${esc(c.err)}</div>` : ''}
           <strong style="font-size:16px">Delivery address</strong>
           <label class="fld">Country
@@ -1724,6 +1801,7 @@ function viewCheckout(){
             <label class="fld">Full name <input class="field" name="name" autocomplete="name" required value="${esc(c.name)}"></label>
             <label class="fld">Mobile number (${esc(co.dial)}) <input class="field" name="phone" type="tel" inputmode="tel" autocomplete="tel" required value="${esc(c.phone)}"></label>
           </div>
+          <label class="fld">Email address (optional, for order updates) <input class="field" name="email" type="email" autocomplete="email" spellcheck="false" autocapitalize="none" placeholder="you@example.com" value="${esc(c.email||'')}"></label>
           <label class="fld">House, street and area <input class="field" name="address" autocomplete="street-address" required value="${esc(c.address)}"></label>
           <div class="chk-row3" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px">
             <label class="fld">${esc(co.zipLbl)} <input class="field" name="pin" inputmode="${co.id==='IN'?'numeric':'text'}" autocomplete="postal-code" required value="${esc(c.pin)}"></label>
@@ -1803,6 +1881,68 @@ function viewSaved(){
   </section>`;
 }
 
+function viewAccount(){
+  const u = state.user;
+  const co = getCountry();
+  if(!u){
+    return `
+    <section class="page-wrap">
+      <div class="wrap" style="max-width:640px">
+        <h1 class="sec-h">Account</h1>
+        <div class="panel" style="text-align:center;padding:36px 24px;display:grid;gap:12px;justify-items:center">
+          <strong style="font-size:18px">Sign in or create an account</strong>
+          <p style="font-size:14px;color:var(--mute);max-width:40ch">Register with your mobile number and email address to save your delivery details and check out faster.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:4px">
+            <button type="button" class="btn-pri" style="height:42px;padding:0 22px" data-a="open-auth" data-v="login">Login</button>
+            <button type="button" class="btn-out" style="height:42px;padding:0 22px" data-a="open-auth" data-v="register">Register with Mobile &amp; Email</button>
+          </div>
+        </div>
+      </div>
+    </section>`;
+  }
+  return `
+  <section class="page-wrap">
+    <div class="wrap" style="max-width:780px">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px">
+        <div style="display:flex;align-items:center;gap:14px">
+          <span class="acct-avatar">${esc((u.name||'U')[0].toUpperCase())}</span>
+          <div>
+            <h1 style="font-size:24px;font-weight:800;line-height:1.15">${esc(u.name)}</h1>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px">
+              <span class="verified-tag">&#10003; Mobile verified</span>
+              <span class="verified-tag">&#10003; Email verified</span>
+            </div>
+          </div>
+        </div>
+        <button type="button" class="btn-out" style="height:38px" data-a="logout">Log out</button>
+      </div>
+
+      <div class="split-2" style="grid-template-columns:1.2fr .8fr">
+        <form id="profileForm" class="panel" style="display:grid;gap:14px" novalidate>
+          <h2 style="font-size:17px;font-weight:800">Profile details</h2>
+          <label class="fld">Full name
+            <input class="field" name="name" autocomplete="name" required value="${esc(u.name)}">
+          </label>
+          <label class="fld">Mobile number (${esc(u.dial || co.dial)})
+            <input class="field" name="phone" type="tel" inputmode="tel" autocomplete="tel" required value="${esc(u.phone)}">
+          </label>
+          <label class="fld">Email address
+            <input class="field" name="email" type="email" autocomplete="email" spellcheck="false" autocapitalize="none" required value="${esc(u.email)}">
+          </label>
+          <div><button type="submit" class="btn-pri" style="height:40px;padding:0 20px">Save profile</button></div>
+        </form>
+
+        <div class="panel" style="display:grid;gap:10px;align-content:start">
+          <h2 style="font-size:17px;font-weight:800">Quick links</h2>
+          <a class="btn-out" style="justify-content:space-between" href="#orders"><span>My orders</span><span>${state.orders.length}</span></a>
+          <a class="btn-out" style="justify-content:space-between" href="#saved"><span>Saved items</span><span>${state.wishlist.length}</span></a>
+          <a class="btn-pri" style="height:40px" href="#shop">Continue shopping</a>
+        </div>
+      </div>
+    </div>
+  </section>`;
+}
+
 function viewTerms(){
   return `
   <section class="page-wrap">
@@ -1876,7 +2016,7 @@ function viewReturns(){
 function parseHash(){
   const raw = (location.hash || '#home').slice(1);
   if(raw.startsWith('p/')) return {route:'product', id:raw.slice(2)};
-  if(['home','shop','gift-box','offers','reviews','write-review','about','help','terms','returns','checkout','orders','saved'].includes(raw)) return {route:raw};
+  if(['home','shop','gift-box','offers','reviews','write-review','about','help','terms','returns','checkout','orders','saved','account'].includes(raw)) return {route:raw};
   return {route:'home'};
 }
 
@@ -2175,7 +2315,7 @@ function launchRazorpay(vals, tot){
           name: 'MataShri Foods',
           description: state.cart.map(i => `${i.title || getProduct(i.id)?.name} x${i.qty}`).join(', '),
           image: 'logo.png',
-          prefill: { name: vals.name, contact: `${co.dial}${vals.phone.replace(/\D/g,'')}` },
+          prefill: { name: vals.name, email: vals.email || state.user?.email || '', contact: `${co.dial}${vals.phone.replace(/\D/g,'')}` },
           theme: { color: tObj.pri },
           handler(res){
             finalizeOrder(vals, tot, `Razorpay (${res.razorpay_payment_id})`);
@@ -2251,11 +2391,154 @@ function openWhatsAppDialog(){
   if(!dlg.open) dlg.showModal();
 }
 
+function stopSmsOtpListener(){
+  if(otpAbortController){
+    otpAbortController.abort();
+    otpAbortController = null;
+  }
+}
+
+async function startSmsOtpListener(){
+  const otpForm = $('#otpVerifyForm');
+  const otpInput = $('#otpCodeInput');
+  if(!otpInput || !('OTPCredential' in window)) return;
+  stopSmsOtpListener();
+  const ac = new AbortController();
+  otpAbortController = ac;
+  try{
+    const otp = await navigator.credentials.get({otp:{transport:['sms']}, signal:ac.signal});
+    if(!otp) return;
+    otpInput.value = otp.code;
+    if(otpForm) otpForm.requestSubmit();
+  }catch(err){
+    if(err && err.name === 'AbortError') return;
+  }
+}
+
+function renderAuthDialog(){
+  const dlg = $('#authDialog');
+  const co = getCountry();
+  const isReg = authUi.tab === 'register';
+  const title = isReg ? 'Create your account' : 'Login to MataShri Foods';
+
+  let bodyHtml = '';
+  if(!isReg){
+    bodyHtml = `
+      <div class="auth-subtabs">
+        <button type="button" class="auth-subtab ${authUi.loginMode==='password'?'on':''}" data-a="auth-subtab" data-v="password">Password Login</button>
+        <button type="button" class="auth-subtab ${authUi.loginMode==='otp'?'on':''}" data-a="auth-subtab" data-v="otp">OTP (Mobile / Email)</button>
+      </div>
+      ${authUi.loginMode === 'password' ? `
+        <form id="loginForm" method="POST" novalidate style="display:grid;gap:12px">
+          <div>
+            <label class="fld" for="loginId">Mobile number or Email</label>
+            <input class="field" id="loginId" name="identifier" type="text" autocomplete="username" spellcheck="false" autocorrect="off" autocapitalize="none" enterkeyhint="next" placeholder="98765 43210 or you@example.com" required value="${esc(authUi.loginId)}">
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px">
+              <label for="loginPass" style="font-size:12.5px;font-weight:700">Password</label>
+              <button type="button" data-a="auth-subtab" data-v="otp" style="border:0;background:none;padding:0;font-size:12px;font-weight:700;color:var(--pri)">Forgot password / Use OTP</button>
+            </div>
+            <div class="pw-wrap">
+              <input class="field" id="loginPass" name="password" type="password" autocomplete="current-password" enterkeyhint="done" placeholder="Enter your password" required>
+              <button type="button" class="pw-toggle" data-a="toggle-pw" data-target="loginPass" aria-pressed="false" aria-label="Show password">Show</button>
+            </div>
+          </div>
+          <button type="submit" class="btn-pri" style="height:44px;font-size:14px">Sign In</button>
+        </form>` : (authUi.otpSentTo ? `
+        <form id="otpVerifyForm" method="POST" novalidate style="display:grid;gap:12px">
+          <div style="background:var(--sand-soft);border:1px solid #EAD7AF;border-radius:10px;padding:10px 12px;font-size:12.5px">
+            <strong>Demo OTP sent to ${esc(authUi.otpSentTo)}:</strong> <code style="font-size:14px;font-weight:800;color:var(--pri)">${esc(authUi.otpCode)}</code>
+          </div>
+          <div>
+            <label class="fld" for="otpCodeInput">6-digit verification code</label>
+            <span id="otpHint" style="font-size:12px;color:var(--mute);display:block;margin:2px 0 6px">Enter the 6-digit code sent to your mobile or email.</span>
+            <input class="field otp-code-input" id="otpCodeInput" name="otp" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="\\d{6}" maxlength="6" aria-describedby="otpHint" enterkeyhint="done" placeholder="000000" required>
+          </div>
+          <button type="submit" class="btn-pri" style="height:44px;font-size:14px">Verify &amp; Login</button>
+          <div style="display:flex;justify-content:space-between;align-items:center;font-size:12.5px">
+            <button type="button" data-a="otp-change" style="border:0;background:none;padding:0;color:var(--mute);font-weight:600;text-decoration:underline">Change mobile / email</button>
+            <button type="button" data-a="resend-otp" style="border:0;background:none;padding:0;color:var(--pri);font-weight:700">Resend OTP</button>
+          </div>
+        </form>` : `
+        <form id="otpSendForm" method="POST" novalidate style="display:grid;gap:12px">
+          <div>
+            <label class="fld" for="otpId">Mobile number or Email</label>
+            <input class="field" id="otpId" name="identifier" type="text" autocomplete="username" spellcheck="false" autocorrect="off" autocapitalize="none" enterkeyhint="done" placeholder="98765 43210 or you@example.com" required value="${esc(authUi.otpId)}">
+          </div>
+          <button type="submit" class="btn-pri" style="height:44px;font-size:14px">Send OTP</button>
+        </form>`)}
+      <p style="font-size:12.5px;color:var(--mute);text-align:center">New to MataShri Foods? <button type="button" data-a="auth-tab" data-v="register" style="border:0;background:none;padding:0;color:var(--pri);font-weight:700;text-decoration:underline">Register with Mobile &amp; Email</button></p>`;
+  } else {
+    bodyHtml = `
+      <form id="registerForm" method="POST" novalidate style="display:grid;gap:12px">
+        <div>
+          <label class="fld" for="regName">Full name</label>
+          <input class="field" id="regName" name="name" type="text" autocomplete="name" enterkeyhint="next" placeholder="Your full name" required value="${esc(authUi.regName)}">
+        </div>
+        <div>
+          <label class="fld" for="regPhone">Mobile number (${esc(co.dial)})</label>
+          <div class="phone-row">
+            <span class="dial-chip">${esc(co.dial)}</span>
+            <input class="field" id="regPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next" placeholder="98765 43210" required value="${esc(authUi.regPhone)}">
+          </div>
+        </div>
+        <div>
+          <label class="fld" for="regEmail">Email address</label>
+          <input class="field" id="regEmail" name="email" type="email" autocomplete="username" spellcheck="false" autocorrect="off" autocapitalize="none" enterkeyhint="next" placeholder="you@example.com" required value="${esc(authUi.regEmail)}">
+        </div>
+        <div>
+          <label class="fld" for="regPass">Create password</label>
+          <div class="pw-wrap">
+            <input class="field" id="regPass" name="password" type="password" autocomplete="new-password" minlength="6" enterkeyhint="done" placeholder="Minimum 6 characters" required>
+            <button type="button" class="pw-toggle" data-a="toggle-pw" data-target="regPass" aria-pressed="false" aria-label="Show password">Show</button>
+          </div>
+        </div>
+        <button type="submit" class="btn-pri" style="height:44px;font-size:14px">Create Account</button>
+      </form>
+      <p style="font-size:12.5px;color:var(--mute);text-align:center">Already have an account? <button type="button" data-a="auth-tab" data-v="login" style="border:0;background:none;padding:0;color:var(--pri);font-weight:700;text-decoration:underline">Sign in</button></p>`;
+  }
+
+  dlg.innerHTML = `
+    <div class="sheet-hd">
+      <div style="display:flex;align-items:center;gap:10px;min-width:0">
+        <img src="logo.png" alt="" style="width:44px;height:28px;object-fit:contain;flex-shrink:0">
+        <h2 id="authDialogTitle" style="font-size:17px;font-weight:800;line-height:1.15">${title}</h2>
+      </div>
+      <button type="button" class="sheet-close" data-a="close-sheet" data-target="authDialog" aria-label="Close">&times;</button>
+    </div>
+    <div class="sheet-body" style="gap:12px">
+      <div class="auth-tabs" role="tablist" aria-label="Authentication options">
+        <button type="button" role="tab" aria-selected="${!isReg}" class="auth-tab ${!isReg?'on':''}" data-a="auth-tab" data-v="login">Login</button>
+        <button type="button" role="tab" aria-selected="${isReg}" class="auth-tab ${isReg?'on':''}" data-a="auth-tab" data-v="register">Register</button>
+      </div>
+      ${authUi.err ? `<div class="err-box" role="alert">${esc(authUi.err)}</div>` : ''}
+      ${bodyHtml}
+      <p style="font-size:11.5px;color:var(--mute);text-align:center;line-height:1.4">By continuing you agree to our <a href="#terms" style="text-decoration:underline;color:var(--pri);font-weight:600">Terms</a> &amp; <a href="#returns" style="text-decoration:underline;color:var(--pri);font-weight:600">Return Policy</a>.</p>
+    </div>`;
+
+  if(!isReg && authUi.loginMode === 'otp' && authUi.otpSentTo){
+    startSmsOtpListener();
+  } else {
+    stopSmsOtpListener();
+  }
+}
+
+function openAuthDialog(tab='login'){
+  authUi.tab = tab;
+  authUi.err = '';
+  renderAuthDialog();
+  const dlg = $('#authDialog');
+  if(!dlg.open) dlg.showModal();
+}
+
 function openSettingsSheet(){
   renderSettingsDialog();
   const dlg = $('#settingsDialog');
   if(!dlg.open) dlg.showModal();
 }
+
+$('#authDialog')?.addEventListener('close', stopSmsOtpListener);
 
 function render(){
   const {route, id} = parseHash();
@@ -2276,6 +2559,7 @@ function render(){
   else if(route === 'checkout') app.innerHTML = viewCheckout();
   else if(route === 'orders') app.innerHTML = viewOrders();
   else if(route === 'saved') app.innerHTML = viewSaved();
+  else if(route === 'account') app.innerHTML = viewAccount();
   $('#cartDrawer').hidden = !cartOpen;
   if(cartOpen) renderDrawer();
   renderMobileChrome(route, id);
@@ -2322,6 +2606,33 @@ document.addEventListener('click', e => {
   else if(a === 'open-cart'){ cartOpen = true; render(); }
   else if(a === 'close-cart'){ cartOpen = false; render(); }
   else if(a === 'open-settings'){ openSettingsSheet(); }
+  else if(a === 'auth-entry'){ if(state.user) location.hash = '#account'; else openAuthDialog('login'); }
+  else if(a === 'open-auth'){ openAuthDialog(el.dataset.v || 'login'); }
+  else if(a === 'auth-tab'){ authUi.tab = el.dataset.v; authUi.err = ''; renderAuthDialog(); }
+  else if(a === 'auth-subtab'){ authUi.loginMode = el.dataset.v; authUi.err = ''; renderAuthDialog(); }
+  else if(a === 'otp-change'){ authUi.otpSentTo = ''; authUi.otpCode = ''; authUi.err = ''; renderAuthDialog(); }
+  else if(a === 'resend-otp'){
+    authUi.otpCode = String(Math.floor(100000 + Math.random()*900000));
+    authUi.err = '';
+    renderAuthDialog();
+    toast(`New OTP sent to ${authUi.otpSentTo}`);
+  }
+  else if(a === 'toggle-pw'){
+    const inp = document.getElementById(el.dataset.target);
+    if(inp){
+      const show = inp.type === 'password';
+      inp.type = show ? 'text' : 'password';
+      el.textContent = show ? 'Hide' : 'Show';
+      el.setAttribute('aria-pressed', String(show));
+      el.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+    }
+  }
+  else if(a === 'logout'){
+    state.user = null;
+    saveState();
+    toast('Logged out');
+    render();
+  }
   else if(a === 'rzp-tab'){ rzpMethod = el.dataset.v; renderRazorpayDialog(); }
   else if(a === 'rzp-confirm'){
     if(!rzpPending) return;
@@ -2486,6 +2797,18 @@ document.addEventListener('input', e => {
   else if(t.id === 'setRzpKey'){ state.razorpayKey = t.value.trim(); saveState(); }
   else if(t.id === 'setRzpLink'){ state.razorpayLink = t.value.trim(); saveState(); }
   else if(t.id === 'setWaPhone'){ state.whatsappPhone = t.value.trim(); saveState(); }
+  else if(t.closest('#authDialog')){
+    if(t.id === 'loginId') authUi.loginId = t.value;
+    else if(t.id === 'otpId') authUi.otpId = t.value;
+    else if(t.id === 'regName') authUi.regName = t.value;
+    else if(t.id === 'regPhone') authUi.regPhone = t.value;
+    else if(t.id === 'regEmail') authUi.regEmail = t.value;
+    if(authUi.err){
+      authUi.err = '';
+      const errEl = $('#authDialog .err-box');
+      if(errEl) errEl.remove();
+    }
+  }
   else if(t.closest('#checkoutForm') && t.name){
     state.checkout[t.name] = t.value;
     if(state.checkout.err) state.checkout.err = '';
@@ -2498,10 +2821,136 @@ document.addEventListener('submit', e => {
     e.preventDefault();
     state.coupon = e.target.code.value.trim().toUpperCase();
     saveState(); renderDrawer();
+  } else if(e.target.id === 'registerForm'){
+    e.preventDefault();
+    const f = e.target;
+    const name = f.name.value.trim();
+    const phone = f.phone.value.trim();
+    const email = f.email.value.trim();
+    const pass = f.password.value;
+    authUi.regName = name; authUi.regPhone = phone; authUi.regEmail = email;
+
+    if(!name){ authUi.err = 'Please enter your full name.'; renderAuthDialog(); $('#regName')?.focus(); return; }
+    if(normDigits(phone).length < 7){ authUi.err = 'Please enter a valid mobile number (at least 7 digits).'; renderAuthDialog(); $('#regPhone')?.focus(); return; }
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ authUi.err = 'Please enter a valid email address.'; renderAuthDialog(); $('#regEmail')?.focus(); return; }
+    if(pass.length < 6){ authUi.err = 'Password must be at least 6 characters.'; renderAuthDialog(); $('#regPass')?.focus(); return; }
+
+    const dup = state.users.find(u => u.email.toLowerCase() === email.toLowerCase() || matchPhone(u.phone, phone));
+    if(dup){
+      authUi.err = 'An account with this mobile number or email already exists. Please sign in.';
+      authUi.loginId = email;
+      renderAuthDialog();
+      return;
+    }
+
+    const co = getCountry();
+    const newUser = {id:'u_' + Date.now(), name, phone, dial:co.dial, email, password:pass, mobileVerified:true, emailVerified:true, createdAt:new Date().toISOString()};
+    state.users.unshift(newUser);
+    state.user = {id:newUser.id, name:newUser.name, phone:newUser.phone, dial:newUser.dial, email:newUser.email, mobileVerified:true, emailVerified:true};
+    syncUserToCheckout(state.user);
+    authUi = {tab:'login', loginMode:'password', err:'', loginId:'', otpId:'', otpSentTo:'', otpCode:'', regName:'', regPhone:'', regEmail:'', verifiedChannel:''};
+    saveState();
+    $('#authDialog').close();
+    render();
+    toast(`Welcome, ${newUser.name}! Registered with mobile & email.`);
+  } else if(e.target.id === 'loginForm'){
+    e.preventDefault();
+    const f = e.target;
+    const idVal = f.identifier.value.trim();
+    const pass = f.password.value;
+    authUi.loginId = idVal;
+    if(!idVal || !pass){
+      authUi.err = 'Please enter your mobile number or email and password.';
+      renderAuthDialog();
+      (!idVal ? $('#loginId') : $('#loginPass'))?.focus();
+      return;
+    }
+    const found = findUserByIdentifier(idVal);
+    if(!found){
+      authUi.err = 'No account found for that mobile number or email. Please register first or try OTP Login.';
+      renderAuthDialog();
+      return;
+    }
+    if(found.password !== pass){
+      authUi.err = 'Incorrect password. Try again or use OTP Login.';
+      renderAuthDialog();
+      $('#loginPass')?.focus();
+      return;
+    }
+    state.user = {id:found.id, name:found.name, phone:found.phone, dial:found.dial || '+91', email:found.email, mobileVerified:true, emailVerified:true};
+    syncUserToCheckout(state.user);
+    authUi.err = '';
+    saveState();
+    $('#authDialog').close();
+    render();
+    toast(`Signed in as ${found.name}`);
+  } else if(e.target.id === 'otpSendForm'){
+    e.preventDefault();
+    const idVal = e.target.identifier.value.trim();
+    authUi.otpId = idVal;
+    const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(idVal);
+    const isPhone = normDigits(idVal).length >= 7;
+    if(!isEmail && !isPhone){
+      authUi.err = 'Enter a valid mobile number (7+ digits) or email address.';
+      renderAuthDialog();
+      $('#otpId')?.focus();
+      return;
+    }
+    authUi.otpSentTo = idVal;
+    authUi.otpCode = String(Math.floor(100000 + Math.random()*900000));
+    authUi.err = '';
+    renderAuthDialog();
+    $('#otpCodeInput')?.focus();
+    toast(`Demo OTP: ${authUi.otpCode}`);
+  } else if(e.target.id === 'otpVerifyForm'){
+    e.preventDefault();
+    stopSmsOtpListener();
+    const code = e.target.otp.value.trim();
+    if(code !== authUi.otpCode){
+      authUi.err = 'Incorrect OTP. Enter the 6-digit code shown above.';
+      renderAuthDialog();
+      $('#otpCodeInput')?.focus();
+      return;
+    }
+    const target = authUi.otpSentTo;
+    const existing = findUserByIdentifier(target);
+    if(existing){
+      state.user = {id:existing.id, name:existing.name, phone:existing.phone, dial:existing.dial || '+91', email:existing.email, mobileVerified:true, emailVerified:true};
+      syncUserToCheckout(state.user);
+      authUi.otpSentTo = ''; authUi.otpCode = ''; authUi.err = '';
+      saveState();
+      $('#authDialog').close();
+      render();
+      toast(`Signed in as ${existing.name}`);
+      return;
+    }
+    const isEmail = target.includes('@');
+    authUi.tab = 'register';
+    authUi.err = '';
+    if(isEmail) authUi.regEmail = target; else authUi.regPhone = target;
+    authUi.otpSentTo = ''; authUi.otpCode = '';
+    renderAuthDialog();
+    toast('OTP verified! Complete your registration.');
+  } else if(e.target.id === 'profileForm'){
+    e.preventDefault();
+    if(!state.user) return;
+    const f = e.target;
+    const name = f.name.value.trim(), phone = f.phone.value.trim(), email = f.email.value.trim();
+    if(!name || normDigits(phone).length < 7 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+      toast('Please enter a valid name, mobile number, and email.');
+      return;
+    }
+    state.user = Object.assign({}, state.user, {name, phone, email});
+    const idx = state.users.findIndex(u => u.id === state.user.id);
+    if(idx > -1) state.users[idx] = Object.assign({}, state.users[idx], {name, phone, email});
+    syncUserToCheckout(state.user);
+    saveState();
+    render();
+    toast('Profile updated');
   } else if(e.target.id === 'checkoutForm'){
     e.preventDefault();
     const f = e.target;
-    const vals = {name:f.name.value.trim(), phone:f.phone.value.trim(), address:f.address.value.trim(), pin:f.pin.value.trim(), city:f.city.value.trim(), state:f.state.value.trim(), pay:state.checkout.pay};
+    const vals = {name:f.name.value.trim(), phone:f.phone.value.trim(), email:(f.email?f.email.value.trim():''), address:f.address.value.trim(), pin:f.pin.value.trim(), city:f.city.value.trim(), state:f.state.value.trim(), pay:state.checkout.pay};
     if(!vals.name || !vals.phone || !vals.address || !vals.pin || !vals.city || !vals.state){
       state.checkout = Object.assign(state.checkout, vals, {err:'Please fill in all delivery fields.'});
       render(); return;
